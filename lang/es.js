@@ -709,6 +709,6 @@ imgErr:"No se pudo subir la imagen, así que la idea se publicó sin ella.",
 netErr:"No hay conexión. Revisa tu internet e inténtalo de nuevo.",
 rateErr:"Has llegado al límite de hoy. Inténtalo mañana.",
 endT:"🌱 Tamanna acaba de empezar…",
-endP:"Cuanto más se comparte y más participa la gente, más se animan las fábricas a fabricar. Sé parte de la historia: comparte la web con tus seguidores y acerca el día en que los deseos se conviertan en productos reales 😍",
+endP:"Cuanto más se comparte y más participa la gente, más se animan las fábricas a fabricar. Eres parte de la historia: comparte la web con tus seguidores y acerca el día en que los deseos se conviertan en productos reales 😍",
 endBtn:"Compartir Tamanna"
 };

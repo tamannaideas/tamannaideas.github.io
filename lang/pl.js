@@ -709,6 +709,6 @@ imgErr:"Nie udało się przesłać obrazu, więc pomysł opublikowano bez niego.
 netErr:"Brak połączenia. Sprawdź internet i spróbuj ponownie.",
 rateErr:"Osiągnąłeś dzisiejszy limit. Spróbuj jutro.",
 endT:"🌱 Tamanna dopiero się zaczyna…",
-endP:"Im więcej udostępnień i aktywności, tym chętniej fabryki biorą się do produkcji. Bądź częścią tej historii: udostępnij stronę obserwującym i przybliż dzień, w którym życzenia staną się prawdziwymi produktami 😍",
+endP:"Im więcej udostępnień i aktywności, tym chętniej fabryki biorą się do produkcji. Jesteś częścią tej historii: udostępnij stronę obserwującym i przybliż dzień, w którym życzenia staną się prawdziwymi produktami 😍",
 endBtn:"Udostępnij Tamanna"
 };

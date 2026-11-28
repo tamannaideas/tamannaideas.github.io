@@ -709,6 +709,6 @@ imgErr:"Gambar gagal diunggah, jadi ide diposting tanpa gambar.",
 netErr:"Tidak bisa terhubung. Periksa internetmu lalu coba lagi.",
 rateErr:"Kamu sudah mencapai batas hari ini. Coba lagi besok.",
 endT:"🌱 Tamanna baru saja dimulai…",
-endP:"Semakin banyak yang berbagi dan ikut serta, semakin semangat pabrik untuk membuat. Jadilah bagian dari ceritanya: bagikan situs ini ke pengikutmu dan dekatkan hari ketika keinginan menjadi produk nyata 😍",
+endP:"Semakin banyak yang berbagi dan ikut serta, semakin semangat pabrik untuk membuat. Kamu bagian dari ceritanya: bagikan situs ini ke pengikutmu dan dekatkan hari ketika keinginan menjadi produk nyata 😍",
 endBtn:"Bagikan Tamanna"
 };
