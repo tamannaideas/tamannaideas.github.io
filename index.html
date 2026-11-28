@@ -331,6 +331,7 @@ body.live .giftf,body.live .fld:has(#mk-c),body.live .fld:has(#mk-f),body.live d
 .end-box{margin:18px 0 8px;padding:22px 20px;border-radius:var(--r);background:var(--wish-soft);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 .end-box b{font-size:17px}.end-box p{color:var(--fg);line-height:1.7;max-width:540px;font-size:14.5px;text-wrap:balance}
 .end-box .btn{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:600px){.end-box{padding:16px 10px}.end-box b{font-size:15.5px}.end-box p{font-size:12.5px;line-height:1.65}}
 .sentinel{height:1px}.sentinel.busy{height:48px;background:radial-gradient(circle,var(--muted) 3px,transparent 4px) center/18px 18px no-repeat;opacity:.6;animation:pulse 1s infinite alternate}
 @keyframes pulse{to{opacity:.15}}
 .empty-box{background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:center}
@@ -986,7 +987,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202611282329',LOADING={};
+const LANGV='202611282332',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
