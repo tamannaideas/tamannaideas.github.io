@@ -707,5 +707,8 @@ facLogout:"Mag-log out",
 facNeed:"Gumawa muna ng factory account.",
 imgErr:"Hindi na-upload ang larawan, kaya na-post ang ideya nang wala ito.",
 netErr:"Hindi makakonekta. Tingnan ang internet mo at subukan ulit.",
-rateErr:"Naabot mo na ang limit ngayong araw. Subukan ulit bukas."
+rateErr:"Naabot mo na ang limit ngayong araw. Subukan ulit bukas.",
+endT:"🌱 Nagsisimula pa lang ang Tamanna…",
+endP:"Habang dumarami ang nagbabahagi at sumasali, lalong nagiging sabik ang mga pabrika na gumawa. Maging bahagi ng kuwento: ibahagi ang site sa mga followers mo at ilapit ang araw na magiging totoong produkto ang mga hiling 😍",
+endBtn:"Ibahagi ang Tamanna"
 };

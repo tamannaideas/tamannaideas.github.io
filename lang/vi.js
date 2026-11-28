@@ -707,5 +707,8 @@ facLogout:"Đăng xuất",
 facNeed:"Hãy tạo tài khoản nhà máy trước.",
 imgErr:"Không tải được ảnh nên ý tưởng được đăng không có ảnh.",
 netErr:"Không kết nối được. Kiểm tra internet và thử lại.",
-rateErr:"Bạn đã đạt giới hạn hôm nay. Hãy thử lại ngày mai."
+rateErr:"Bạn đã đạt giới hạn hôm nay. Hãy thử lại ngày mai.",
+endT:"🌱 Tamanna chỉ mới bắt đầu…",
+endP:"Càng nhiều người chia sẻ và tham gia, các nhà máy càng hào hứng sản xuất. Hãy là một phần của câu chuyện: chia sẻ trang với người theo dõi của bạn và đưa ngày những điều ước thành sản phẩm thật đến gần hơn 😍",
+endBtn:"Chia sẻ Tamanna"
 };

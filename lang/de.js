@@ -707,5 +707,8 @@ facLogout:"Abmelden",
 facNeed:"Erstelle zuerst ein Fabrikkonto.",
 imgErr:"Das Bild konnte nicht hochgeladen werden, daher wurde die Idee ohne Bild veröffentlicht.",
 netErr:"Keine Verbindung. Prüfe dein Internet und versuch es erneut.",
-rateErr:"Du hast das heutige Limit erreicht. Versuch es morgen wieder."
+rateErr:"Du hast das heutige Limit erreicht. Versuch es morgen wieder.",
+endT:"🌱 Tamanna fängt gerade erst an…",
+endP:"Je mehr Menschen teilen und mitmachen, desto mehr Lust bekommen Fabriken, loszulegen. Sei Teil der Geschichte: Teile die Seite mit deinen Followern und bring den Tag näher, an dem Wünsche echte Produkte werden 😍",
+endBtn:"Tamanna teilen"
 };
