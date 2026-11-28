@@ -29,7 +29,7 @@
   --like:#16A34A; --dislike:#DC2626; --on-solid:#FFFFFF;
   --verify:#0369A1; --verify-soft:#E0F2FE;
   --focus:#6366F1; --ai:#6D28D9; --ai-soft:#F3EEFF;
-  --font:system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic","Geeza Pro","PingFang SC","Microsoft YaHei","Noto Sans SC",Tahoma,Arial,sans-serif;
+  --font:system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic","Geeza Pro","PingFang SC","Microsoft YaHei","Noto Sans SC","Nirmala UI","Noto Sans Devanagari","Kohinoor Devanagari",Tahoma,Arial,sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -979,8 +979,15 @@ Object.assign(L.nl,{facJoinT:'Fabrieksaccount',facJoinSub:'Registreer je fabriek
 Object.assign(L.nl,{fImg:'Conceptafbeeldingen (max. 6, optioneel)'});
 Object.assign(L.nl,{imgErr:'De afbeelding kon niet worden geüpload, dus het idee is zonder afbeelding geplaatst.'});
 Object.assign(L.nl,{netErr:'Geen verbinding. Controleer je internet en probeer het opnieuw.',rateErr:'Je hebt de limiet voor vandaag bereikt. Probeer het morgen opnieuw.'});
-const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh','中文'],['tr','Türkçe']];
-const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR'};
+const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh','中文'],['tr','Türkçe'],['ru','Русский'],['pl','Polski'],['ur','اردو'],['hi','हिन्दी'],['fil','Filipino']];
+const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL'};
+/* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
+const LAZY=['ru','pl','ur','hi','fil'];LAZY.forEach(c=>{L[c]=L[c]||{}});
+const LANGV='202611282135',LOADING={};
+function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
+ return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
+  s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
+const RTL=new Set(['ar','ur']);
 Object.assign(L.ar,{fDescPh:'صف فكرتك: ماذا تفعل؟ وما المشكلة التي ستحلّها الفكرة؟ ومن سيستخدمها؟',descTip:'كلما كان الوصف أطول وأدق (الحجم، المواد، طريقة العمل، المشكلة التي تحلها)، فهمت المصانع والناس فكرتك أفضل، وزادت فرصة أن تُصنع كما تتخيلها بالضبط.',addBtn:'إضافة على الفكرة',addTitle:'إضافة من صاحب الفكرة بعد التصنيع',addNote:'المنتجات المصنوعة تُحاسَب على الوصف الأصلي أعلاه. الإضافات أمنيات للمصانع القادمة، وليست شرطاً على المنتجات الحالية.',addL:'ماذا تريد أن تضيف؟',addPh:'مثال: أتمنى نسخة تضيء في الظلام.',addWarn:'فكرتك صُنعت، لذلك يبقى وصفها الأصلي كما هو ولا يتغير. تظهر إضافتك تحته باسمك وتاريخها، ولا تُعتبر شرطاً على المصانع التي صنعتها.',addSave:'نشر الإضافة',addT:'نُشرت إضافتك تحت الوصف الأصلي',hAdd:'أضاف صاحب الفكرة ملاحظة بعد التصنيع'});
 Object.assign(L.en,{fDescPh:'Describe it: what does it do, what problem will the idea solve, and who would use it?',descTip:'The longer and more precise the description (size, materials, how it works, the problem it solves), the better factories and people understand your idea, and the more likely it gets made exactly as you imagine.',addBtn:'Add to idea',addTitle:'Added by the creator after manufacturing',addNote:'Products already made are judged against the original description above. Additions are wishes for future makers, not conditions on current products.',addL:'What would you like to add?',addPh:'e.g. I wish there were a glow-in-the-dark version.',addWarn:'Your idea has been made, so its original description stays as it is. Your addition appears below it with your name and date, and it isn’t a condition on factories that already made it.',addSave:'Publish addition',addT:'Your addition is published below the original description',hAdd:'The creator added a note after manufacturing'});
 Object.assign(L.zh,{fDescPh:'描述你的创意:它能做什么?它将解决什么问题?谁会用它?',descTip:'描述越详细越准确(尺寸、材料、工作方式、解决的问题),工厂和大家就越能理解你的创意,也越有可能按你的设想生产出来。',addBtn:'补充创意',addTitle:'作者在生产后的补充',addNote:'已生产的产品以上方原始描述为准。补充内容是给未来厂商的愿望,不是对现有产品的要求。',addL:'你想补充什么?',addPh:'例如:希望有夜光版本。',addWarn:'你的创意已投产,原始描述保持不变。你的补充会以你的名字和日期显示在下方,且不作为已生产工厂的要求。',addSave:'发布补充',addT:'补充已发布在原始描述下方',hAdd:'作者在生产后添加了补充'});
@@ -1013,9 +1020,9 @@ Object.assign(L.zh,{regL:'公司注册号',regHint:'你工厂的营业执照号(
 Object.assign(L.tr,{regL:'Şirket sicil numarası',regHint:'Fabrikanın ticaret sicil veya vergi numarası. Her numara yalnızca bir fabrika kaydedebilir ve herkese gösterilmez.',regTaken:'Bu şirket numarası başka bir fabrikaya kayıtlı. Her şirketin yalnızca bir fabrika hesabı olabilir.'});
 Object.assign(L.ar,{frT:'تنبيهات التلاعب',frHow:'ما ينحذف شي تلقائياً. «خلّ صوت واحد» يبقي أول حساب ويشيل الباقي. «طبيعي» إذا شكلها عائلة أو سكن يشتركون في نفس الإنترنت، وما ترجع لك إلا إذا زاد العدد.',frDev:(n,a)=>`${n} حسابات من نفس الجهاز سوّت «${a}»`,frNet:(n,a)=>`${n} حسابات من نفس الشبكة سوّت «${a}»`,frAct_wish:'أتمنى',frAct_like:'أعجبني',frAct_dislike:'لم يعجبني',frKeepOne:'خلّ صوت واحد',frFine:'طبيعي',frDup:'نفس صورة المنتج عند أكثر من مصنع',frRef:c=>`شخص جاء من رابط المروّج ${c} وهو على نفس شبكة المروّج`,frRefOrders:n=>`${n} طلبات انحسبت له`,frRefCancel:'إلغاء الإحالة',frNone:'ما فيه تنبيهات 👍',frSure:'نشيل الأصوات المكررة ونخلي صوت واحد؟',frRemoved:n=>`انشال ${n} من الأصوات المكررة`,frRefCancelT:'أُلغيت الإحالة ومكافأتها',frFineT:'تمام، علّمناها طبيعية'});
 Object.assign(L.en,{frT:'Manipulation alerts',frHow:'Nothing is removed automatically. “Keep one vote” keeps the first account and removes the rest. “Fine” if it looks like a family or a shared house on one connection; it only comes back if the number grows.',frDev:(n,a)=>`${n} accounts from one device chose “${a}”`,frNet:(n,a)=>`${n} accounts from one network chose “${a}”`,frAct_wish:'I wish',frAct_like:'Like',frAct_dislike:'Dislike',frKeepOne:'Keep one vote',frFine:'Fine',frDup:'The same product photo at more than one factory',frRef:c=>`Someone from promoter link ${c} is on the promoter’s network`,frRefOrders:n=>`${n} orders credited`,frRefCancel:'Cancel referral',frNone:'No alerts 👍',frSure:'Remove the duplicate votes and keep one?',frRemoved:n=>`${n} duplicate votes removed`,frRefCancelT:'Referral and its reward cancelled',frFineT:'Marked as fine'});
-const LOC={ar:'ar-u-nu-latn',en:'en-US',nl:'nl-NL',zh:'zh-CN',tr:'tr-TR'};
+const LOC={ar:'ar-u-nu-latn',en:'en-US',nl:'nl-NL',zh:'zh-CN',tr:'tr-TR',ru:'ru-RU',pl:'pl-PL',ur:'ur-PK-u-nu-latn',hi:'hi-IN-u-nu-latn',fil:'fil-PH'};
 /* The brand is transliterated, never translated */
-const BRAND={ar:'تَمَنّى',en:'Tamanna',nl:'Tamanna',zh:'Tamanna',tr:'Tamanna'};
+const BRAND={ar:'تَمَنّى',en:'Tamanna',nl:'Tamanna',zh:'Tamanna',tr:'Tamanna',ru:'Tamanna',pl:'Tamanna',ur:'تمنّا',hi:'तमन्ना',fil:'Tamanna'};
 /* AI translation targets (any language, incl. ones the UI doesn't offer) */
 const TL=['ar','en','zh','tr','nl','de','fr','es','it','pt','ru','uk','pl','hi','ur','bn','fa','id','ms','vi','th','ja','ko','sw'];
 const dnCache={};
@@ -1237,7 +1244,7 @@ function renderChrome(){
  const v=UI.view,n=wishIds().length,dot=(unseenAvail()||pendingPledges())?'<span class="dot"></span>':'';
  const nb=(view,ic,label)=>`<button data-act="nav" data-v="${view}" data-nav="${view}" title="${label}" class="${v===view?'on':''}" aria-current="${v===view?'page':'false'}">${ic}<span>${label}</span>${view==='wishlist'?`<span class="badge-n">${n||''}</span>${dot}`:''}${view==='mine'&&mineAlert()?'<span class="dot"></span>':''}${view==='inbox'?`<span class="badge-n">${inboxUnread()||''}</span>`:''}</button>`;
  $('#hdr').innerHTML=`<div class="hdr-in gut">
-  <a class="brand" href="#" data-act="nav" data-v="feed"><span class="logo">${I.logo}</span><b translate="no">${BRAND[S.me.lang]||'Tamanna'}</b>${S.me.lang==='ar'?'<small translate="no">Tamanna</small>':''}</a>
+  <a class="brand" href="#" data-act="nav" data-v="feed"><span class="logo">${I.logo}</span><b translate="no">${BRAND[S.me.lang]||'Tamanna'}</b>${(BRAND[S.me.lang]||'Tamanna')!=='Tamanna'?'<small translate="no">Tamanna</small>':''}</a>
   <nav class="dnav" aria-label="Sections">${nb('feed',I.home,T('navFeed'))}${nb('wishlist',I.star,T('navWishL'))}${nb('mine',I.bulb,T('navMine'))}${nb('inbox',I.chat,T('navMsgs'))}${nb('factory',I.factory,T('navFactoryL'))}</nav>
   <div class="hdr-act">
   <button class="icon-btn m-only nav-msg${v==='inbox'?' on':''}" data-act="nav" data-v="inbox" data-nav="inbox" aria-label="${T('navMsgs')}">${I.chat}<span class="badge-n">${inboxUnread()||''}</span></button>
@@ -1507,7 +1514,7 @@ function wrapLines(ctx,text,maxW,maxLines){const words=String(text).split(/\s+/)
 const shareImage=i=>drawCard({top:T('cardTop'),title:tx(i.title),desc:tx(i.desc),cta:T('cardCta'),link:refLink('#idea-'+i.id)});
 const inviteImage=()=>drawCard({top:T('invTop'),title:T('invBig'),sub:T('invSub'),cta:T('invCta'),link:refLink()});
 function drawCard(o){return new Promise(res=>{
- const W=1080,c=document.createElement('canvas');c.width=c.height=W;const ctx=c.getContext('2d'),rtl=S.me.lang==='ar',F2='system-ui,"Segoe UI","SF Arabic","Noto Sans Arabic","PingFang SC","Microsoft YaHei",Tahoma,sans-serif';
+ const W=1080,c=document.createElement('canvas');c.width=c.height=W;const ctx=c.getContext('2d'),rtl=RTL.has(S.me.lang),F2='system-ui,"Segoe UI","SF Arabic","Noto Sans Arabic","PingFang SC","Microsoft YaHei","Nirmala UI","Noto Sans Devanagari",Tahoma,sans-serif';
  ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';const X=rtl?W-90:90;
  ctx.fillStyle='#1E1B4B';ctx.fillRect(0,0,W,W);
  ctx.fillStyle='#2A2660';ctx.beginPath();ctx.arc(rtl?120:W-120,W-140,260,0,Math.PI*2);ctx.fill();
@@ -1798,14 +1805,14 @@ const VIEWS=['wishlist','factory','mine','inbox'];
 function setView(v){UI.view=VIEWS.includes(v)?v:'feed';renderChrome();renderView()}
 function renderView(){if(io)io.disconnect();const v=UI.view;if(v==='feed')renderFeed();else if(v==='wishlist')renderWish();else if(v==='mine')renderMine();else if(v==='inbox')renderInbox();else renderFactory()}
 function applyTheme(){const t=S.me.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
-function render(){applyTheme();document.documentElement.lang=S.me.lang;document.title=S.me.lang==='ar'?'تَمَنّى Tamanna':'Tamanna';document.documentElement.dir=S.me.lang==='ar'?'rtl':'ltr';renderChrome();renderView()}
+function render(){applyTheme();document.documentElement.lang=S.me.lang;document.title=S.me.lang==='ar'?'تَمَنّى Tamanna':'Tamanna';document.documentElement.dir=RTL.has(S.me.lang)?'rtl':'ltr';renderChrome();renderView()}
 function go(v){const h=v==='feed'?'':'#'+v;if(location.hash!==h){if(h)location.hash=h;else history.replaceState(null,'',location.pathname+location.search)}setView(v);window.scrollTo(0,0)}
 function openCompose(){UI.composeOpen=true;if(UI.view!=='feed')go('feed');else renderView();window.scrollTo(0,0);setTimeout(()=>{const t=$('#c-title');if(t)t.focus()},40)}
 let resetArmed=false;
 function closeLang(){if(!UI.langOpen)return;UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);if(!S.me.langSeen){S.me.langSeen=true;save()}renderChrome()}
 /* "Match my device": UI uses the device language when the site offers it, else English; AI translation still targets the device language */
-const deviceUiLang=()=>L[autoCode()]?autoCode():'en';
-function setLang(l){if(l==='auto'){S.me.langAuto=true;l=deviceUiLang()}else S.me.langAuto=false;if(!L[l])return;S.me.lang=l;S.me.langSeen=true;UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);save();render();if(UI.modal==='more')$('#mc').innerHTML=moreHTML();else if(!$('#modal').hidden){const m=location.hash.match(/^#idea-(.+)$/),i=m&&byId(m[1]);if(i&&UI.modal==='idea')openIdea(i);else closeModal()}}
+const deviceUiLang=()=>{const c=autoCode()==='tl'?'fil':autoCode();return L[c]?c:'en'};
+async function setLang(l){if(l==='auto'){S.me.langAuto=true;l=deviceUiLang()}else S.me.langAuto=false;if(!L[l])return;await langReady(l);S.me.lang=l;S.me.langSeen=true;UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);save();render();if(UI.modal==='more')$('#mc').innerHTML=moreHTML();else if(!$('#modal').hidden){const m=location.hash.match(/^#idea-(.+)$/),i=m&&byId(m[1]);if(i&&UI.modal==='idea')openIdea(i);else closeModal()}}
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
@@ -2772,6 +2779,8 @@ Object.assign(L.tr,{netErr:'Bağlanılamadı. İnternetini kontrol edip tekrar d
 
 /* ---------- boot ---------- */
 if(S.me.langAuto)S.me.lang=deviceUiLang();
+if(!L[S.me.lang])S.me.lang='en';
+if(LAZY.includes(S.me.lang))langReady(S.me.lang).then(()=>{try{render()}catch(e){}});
 enforce();
 /* Password reset: the emailed link comes back here with "#access_token=…&type=recovery" (or "#error=…" if it expired) */
 const RECOVERY=(()=>{const h=location.hash.slice(1);if(!/(^|&)(type=recovery|error=)/.test(h))return null;const p=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);return p})();
