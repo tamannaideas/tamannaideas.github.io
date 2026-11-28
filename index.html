@@ -986,7 +986,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202611282321',LOADING={};
+const LANGV='202611282324',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1011,11 +1011,11 @@ Object.assign(L.ar,{price:'سعر المنتج',shipping:'الشحن',sellCur:'�
 Object.assign(L.en,{price:'Product price',shipping:'Shipping',sellCur:'Selling currency',curL:'Currency',curAuto:c=>`Automatic for your location (${c})`,curNote:'All prices show in your currency. Rates here are approximate; the real version updates them daily.',fxNote:'Price converted to your currency (approximate). You pay in the seller’s currency, so the final amount may differ slightly with your bank’s rate.'});
 Object.assign(L.zh,{price:'产品价格',shipping:'运费',sellCur:'销售货币',curL:'货币',curAuto:c=>`按所在地自动 (${c})`,curNote:'所有价格均以你的货币显示。此处汇率为近似值,正式版每日更新。',fxNote:'价格已按近似汇率换算为你的货币。实际以卖家货币付款,最终金额可能因银行汇率略有不同。'});
 Object.assign(L.tr,{price:'Ürün fiyatı',shipping:'Kargo',sellCur:'Satış para birimi',curL:'Para birimi',curAuto:c=>`Konumuna göre otomatik (${c})`,curNote:'Tüm fiyatlar senin para biriminde görünür. Buradaki kurlar yaklaşıktır; gerçek sürümde her gün güncellenir.',fxNote:'Fiyat yaklaşık olarak senin para birimine çevrildi. Ödeme satıcının para biriminde yapılır; bankanın kuruna göre tutar biraz değişebilir.'});
-Object.assign(L.ar,{endT:'🌱 تمنّى لسّه في بدايته…',endP:'كل ما زادت المشاركات وزاد التفاعل، تتحمّس المصانع أكثر للتصنيع. خلّك جزء من القصة وشارك رابط الموقع لمتابعينك، عشان تقرّب اليوم اللي تصير فيه الأمنيات منتجات حقيقية 😍',endBtn:'شارك تمنّى'});
-Object.assign(L.en,{endT:'🌱 Tamanna is just getting started…',endP:'The more people share and take part, the more factories get excited to make things. Be part of the story: share the site with your followers and bring closer the day wishes become real products 😍',endBtn:'Share Tamanna'});
-Object.assign(L.nl,{endT:'🌱 Tamanna is net begonnen…',endP:'Hoe meer mensen delen en meedoen, hoe enthousiaster fabrieken worden om te gaan maken. Wees deel van het verhaal: deel de site met je volgers en breng de dag dichterbij waarop wensen echte producten worden 😍',endBtn:'Deel Tamanna'});
-Object.assign(L.zh,{endT:'🌱 Tamanna 才刚刚起步…',endP:'分享和参与的人越多,工厂就越有动力去生产。成为这个故事的一部分:把网站分享给你的关注者,让愿望变成真实产品的那一天早点到来 😍',endBtn:'分享 Tamanna'});
-Object.assign(L.tr,{endT:'🌱 Tamanna daha yeni başlıyor…',endP:'Ne kadar çok paylaşım ve etkileşim olursa, fabrikalar üretmeye o kadar hevesli olur. Hikâyenin parçası ol: siteyi takipçilerinle paylaş ve dileklerin gerçek ürünlere dönüştüğü günü yaklaştır 😍',endBtn:'Tamanna’yı paylaş'});
+Object.assign(L.ar,{endT:'🌱 تمنّى لسّه في بدايته…',endP:'إذا زادت المشاركات وزاد التفاعل، المصانع تبدأ تتحفّز على الصنع. أنت جزء من القصة، شارك رابط الموقع لمتابعينك عشان تقرّب اليوم اللي تصير فيه الأمنيات منتجات حقيقية 😍',endBtn:'شارك تمنّى'});
+Object.assign(L.en,{endT:'🌱 Tamanna is just getting started…',endP:'The more people share and take part, the more factories get excited to make things. You’re part of the story: share the site with your followers and bring closer the day wishes become real products 😍',endBtn:'Share Tamanna'});
+Object.assign(L.nl,{endT:'🌱 Tamanna is net begonnen…',endP:'Hoe meer mensen delen en meedoen, hoe enthousiaster fabrieken worden om te gaan maken. Jij bent deel van het verhaal: deel de site met je volgers en breng de dag dichterbij waarop wensen echte producten worden 😍',endBtn:'Deel Tamanna'});
+Object.assign(L.zh,{endT:'🌱 Tamanna 才刚刚起步…',endP:'分享和参与的人越多,工厂就越有动力去生产。你就是这个故事的一部分:把网站分享给你的关注者,让愿望变成真实产品的那一天早点到来 😍',endBtn:'分享 Tamanna'});
+Object.assign(L.tr,{endT:'🌱 Tamanna daha yeni başlıyor…',endP:'Ne kadar çok paylaşım ve etkileşim olursa, fabrikalar üretmeye o kadar hevesli olur. Sen de bu hikâyenin parçasısın: siteyi takipçilerinle paylaş ve dileklerin gerçek ürünlere dönüştüğü günü yaklaştır 😍',endBtn:'Tamanna’yı paylaş'});
 Object.assign(L.ar,{themeL:'المظهر',themeAuto:'حسب الجهاز',themeLight:'فاتح',themeDark:'داكن'});
 Object.assign(L.en,{themeL:'Appearance',themeAuto:'Device',themeLight:'Light',themeDark:'Dark'});
 Object.assign(L.nl,{themeL:'Weergave',themeAuto:'Apparaat',themeLight:'Licht',themeDark:'Donker'});
