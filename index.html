@@ -979,11 +979,11 @@ Object.assign(L.nl,{facJoinT:'Fabrieksaccount',facJoinSub:'Registreer je fabriek
 Object.assign(L.nl,{fImg:'Conceptafbeeldingen (max. 6, optioneel)'});
 Object.assign(L.nl,{imgErr:'De afbeelding kon niet worden geüpload, dus het idee is zonder afbeelding geplaatst.'});
 Object.assign(L.nl,{netErr:'Geen verbinding. Controleer je internet en probeer het opnieuw.',rateErr:'Je hebt de limiet voor vandaag bereikt. Probeer het morgen opnieuw.'});
-const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh','中文'],['tr','Türkçe'],['ru','Русский'],['pl','Polski'],['ur','اردو'],['hi','हिन्दी'],['fil','Filipino']];
-const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL'};
+const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh','中文'],['tr','Türkçe'],['ru','Русский'],['pl','Polski'],['ur','اردو'],['hi','हिन्दी'],['fil','Filipino'],['es','Español'],['de','Deutsch'],['vi','Tiếng Việt'],['id','Bahasa Indonesia']];
+const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
-const LAZY=['ru','pl','ur','hi','fil'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202611282135',LOADING={};
+const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
+const LANGV='202611282155',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1020,9 +1020,9 @@ Object.assign(L.zh,{regL:'公司注册号',regHint:'你工厂的营业执照号(
 Object.assign(L.tr,{regL:'Şirket sicil numarası',regHint:'Fabrikanın ticaret sicil veya vergi numarası. Her numara yalnızca bir fabrika kaydedebilir ve herkese gösterilmez.',regTaken:'Bu şirket numarası başka bir fabrikaya kayıtlı. Her şirketin yalnızca bir fabrika hesabı olabilir.'});
 Object.assign(L.ar,{frT:'تنبيهات التلاعب',frHow:'ما ينحذف شي تلقائياً. «خلّ صوت واحد» يبقي أول حساب ويشيل الباقي. «طبيعي» إذا شكلها عائلة أو سكن يشتركون في نفس الإنترنت، وما ترجع لك إلا إذا زاد العدد.',frDev:(n,a)=>`${n} حسابات من نفس الجهاز سوّت «${a}»`,frNet:(n,a)=>`${n} حسابات من نفس الشبكة سوّت «${a}»`,frAct_wish:'أتمنى',frAct_like:'أعجبني',frAct_dislike:'لم يعجبني',frKeepOne:'خلّ صوت واحد',frFine:'طبيعي',frDup:'نفس صورة المنتج عند أكثر من مصنع',frRef:c=>`شخص جاء من رابط المروّج ${c} وهو على نفس شبكة المروّج`,frRefOrders:n=>`${n} طلبات انحسبت له`,frRefCancel:'إلغاء الإحالة',frNone:'ما فيه تنبيهات 👍',frSure:'نشيل الأصوات المكررة ونخلي صوت واحد؟',frRemoved:n=>`انشال ${n} من الأصوات المكررة`,frRefCancelT:'أُلغيت الإحالة ومكافأتها',frFineT:'تمام، علّمناها طبيعية'});
 Object.assign(L.en,{frT:'Manipulation alerts',frHow:'Nothing is removed automatically. “Keep one vote” keeps the first account and removes the rest. “Fine” if it looks like a family or a shared house on one connection; it only comes back if the number grows.',frDev:(n,a)=>`${n} accounts from one device chose “${a}”`,frNet:(n,a)=>`${n} accounts from one network chose “${a}”`,frAct_wish:'I wish',frAct_like:'Like',frAct_dislike:'Dislike',frKeepOne:'Keep one vote',frFine:'Fine',frDup:'The same product photo at more than one factory',frRef:c=>`Someone from promoter link ${c} is on the promoter’s network`,frRefOrders:n=>`${n} orders credited`,frRefCancel:'Cancel referral',frNone:'No alerts 👍',frSure:'Remove the duplicate votes and keep one?',frRemoved:n=>`${n} duplicate votes removed`,frRefCancelT:'Referral and its reward cancelled',frFineT:'Marked as fine'});
-const LOC={ar:'ar-u-nu-latn',en:'en-US',nl:'nl-NL',zh:'zh-CN',tr:'tr-TR',ru:'ru-RU',pl:'pl-PL',ur:'ur-PK-u-nu-latn',hi:'hi-IN-u-nu-latn',fil:'fil-PH'};
+const LOC={ar:'ar-u-nu-latn',en:'en-US',nl:'nl-NL',zh:'zh-CN',tr:'tr-TR',ru:'ru-RU',pl:'pl-PL',ur:'ur-PK-u-nu-latn',hi:'hi-IN-u-nu-latn',fil:'fil-PH',es:'es-ES',de:'de-DE',vi:'vi-VN',id:'id-ID'};
 /* The brand is transliterated, never translated */
-const BRAND={ar:'تَمَنّى',en:'Tamanna',nl:'Tamanna',zh:'Tamanna',tr:'Tamanna',ru:'Tamanna',pl:'Tamanna',ur:'تمنّا',hi:'तमन्ना',fil:'Tamanna'};
+const BRAND={ar:'تَمَنّى',en:'Tamanna',nl:'Tamanna',zh:'Tamanna',tr:'Tamanna',ru:'Tamanna',pl:'Tamanna',ur:'تمنّا',hi:'तमन्ना',fil:'Tamanna',es:'Tamanna',de:'Tamanna',vi:'Tamanna',id:'Tamanna'};
 /* AI translation targets (any language, incl. ones the UI doesn't offer) */
 const TL=['ar','en','zh','tr','nl','de','fr','es','it','pt','ru','uk','pl','hi','ur','bn','fa','id','ms','vi','th','ja','ko','sw'];
 const dnCache={};
@@ -1811,7 +1811,7 @@ function openCompose(){UI.composeOpen=true;if(UI.view!=='feed')go('feed');else r
 let resetArmed=false;
 function closeLang(){if(!UI.langOpen)return;UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);if(!S.me.langSeen){S.me.langSeen=true;save()}renderChrome()}
 /* "Match my device": UI uses the device language when the site offers it, else English; AI translation still targets the device language */
-const deviceUiLang=()=>{const c=autoCode()==='tl'?'fil':autoCode();return L[c]?c:'en'};
+const deviceUiLang=()=>{const a=autoCode(),c=a==='tl'?'fil':a==='in'?'id':a;return L[c]?c:'en'};
 async function setLang(l){if(l==='auto'){S.me.langAuto=true;l=deviceUiLang()}else S.me.langAuto=false;if(!L[l])return;await langReady(l);S.me.lang=l;S.me.langSeen=true;UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);save();render();if(UI.modal==='more')$('#mc').innerHTML=moreHTML();else if(!$('#modal').hidden){const m=location.hash.match(/^#idea-(.+)$/),i=m&&byId(m[1]);if(i&&UI.modal==='idea')openIdea(i);else closeModal()}}
 
 /* ---------- events ---------- */
