@@ -1328,7 +1328,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011708',LOADING={};
+const LANGV='202612011714',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1767,7 +1767,14 @@ function lzFilter(W,H,w,calm){
  if(LZ_FILTERS.size>200){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
  return id;
 }
+let HERO_LZ=null;
 function lensOn(host){
+ /* The welcome block re-opens from zero height: it takes its last glass at once (the bend maps stretch with the box), so
+    the glass grows together with the block instead of following it; an exact one replaces it once it is open */
+ if(host.classList.contains('hero')&&HERO_LZ&&document.getElementById(HERO_LZ)&&!host.classList.contains('lens-on')){
+  let q=host.querySelector(':scope>.lz');if(!q){host.insertAdjacentHTML('afterbegin','<i class="lz lz-a" aria-hidden="true"></i>');q=host.querySelector(':scope>.lz')}
+  q.style.setProperty('--lz','url(#'+HERO_LZ+')');q.style.transition='none';host.classList.add('lens-on');
+ }
  const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<24||H<24)return;
  /* a wide bending edge (up to 70px, about three rows of dots) so the bend is easy to see on the sparse dot pattern */
  const w=Math.max(6,Math.min(80,Math.floor(Math.min(W,H)/3))); /* wider band: dots get pulled longer towards the edges */
@@ -1780,6 +1787,7 @@ function lensOn(host){
  lzReady(id).then(()=>{
   if(!host.isConnected||host.dataset.lzWant!==id)return;
   layer.style.setProperty('--lz','url(#'+id+')');
+  if(host.classList.contains('hero')&&H>200)HERO_LZ=id;
   if(host.classList.contains('lens-on'))return;
   /* a layer created and switched on in the same moment skips its fade (the browser has no "before" to fade from):
      let it be drawn invisible first, then switch it on */
