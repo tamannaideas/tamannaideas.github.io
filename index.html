@@ -1317,7 +1317,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011550',LOADING={};
+const LANGV='202612011552',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1723,7 +1723,9 @@ function lzFilter(W,H,w){
  /* Real-glass recipe: the picture behind bends and magnifies towards the edges, and red, green and blue bend by
     different amounts (red most, blue least). So the rainbow appears only where the glass bends (the edges) and the
     middle of the box stays clean. A tiny blur at the end smooths the stair-steps the bending leaves on edges. */
- const S=1.2*w,NS='http://www.w3.org/2000/svg';
+ /* bend strength stays below the point where the picture folds back on itself at the very edge (that fold smeared the
+    dots into broken, pixel-looking streaks): with red bent most (1.3x) the steepest pull is about 0.85, still ~6x magnified */
+ const S=0.65*w,NS='http://www.w3.org/2000/svg';
  const f=document.createElementNS(NS,'filter');f.id=id;
  ['x','y','width','height'].forEach((a,i)=>f.setAttribute(a,['0','0','100%','100%'][i]));f.setAttribute('color-interpolation-filters','sRGB');
  const img=(h,r)=>`<feImage href="${h}" preserveAspectRatio="none" result="${r}"/>`;
