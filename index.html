@@ -918,15 +918,19 @@ select option{background:var(--surface);color:var(--fg)}
 /* Full glass layer (added by script to glass boxes on screen): bends, magnifies and splits the colours of what is behind
    the whole box, like the language panel. It sits under the box's own content. */
 html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box,.icon-btn,.ab,.tr-dd){position:relative;isolation:isolate}
-.lz{position:absolute;display:block;pointer-events:none;z-index:-1}
+.lz{position:absolute;display:block;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s ease}
+/* the glass fades in when it switches on (a box that just opened used to jump from plain colour to glass in one frame) */
+.lens-on .lz{opacity:1}
 .lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(150%);backdrop-filter:var(--lz) saturate(150%)}
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
-.hero.lens-on>.lz,.poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(115%);backdrop-filter:var(--lz) saturate(115%)}
+.poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(115%);backdrop-filter:var(--lz) saturate(115%)}
+.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(85%);backdrop-filter:var(--lz) saturate(85%)}
+.hero{transition:background-color .45s ease}
 .lz-a{inset:0;border-radius:inherit}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
 :root{--glass-warm:rgba(255,248,240,.20);--hero-glass:rgba(238,212,188,.36)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(56,38,26,.40)}}
-:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(56,38,26,.40)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(44,38,34,.42)}}
+:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(44,38,34,.42)}
 /* Cards: the whole card is the glass. The inner panel is gone; its rim light moves to the outer edge. */
 html.lg .card::before{background:none!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important}
 html.lg .card::after{inset:0!important;border-radius:inherit!important;background:var(--glass-warm)!important;
@@ -1307,7 +1311,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011516',LOADING={};
+const LANGV='202612011518',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
