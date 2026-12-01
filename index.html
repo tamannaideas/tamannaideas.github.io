@@ -1328,7 +1328,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011714',LOADING={};
+const LANGV='202612011717',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1713,6 +1713,11 @@ function applyLens(el,fid){
  if(!document.documentElement.classList.contains('lg')||!el)return;
  const f=document.getElementById(fid);if(!f)return;
  const W=Math.round(el.offsetWidth),H=Math.round(el.offsetHeight);if(W<40||H<40)return;
+ /* once per filter: at the panel's own left/right edge the shifted red or blue had nothing to take from and left a solid
+    yellow or cyan line down the side - fill that gap with the same colour unshifted, as on the cards */
+ if(!f.dataset.edgeFix){f.dataset.edgeFix=1;f.querySelectorAll('feOffset').forEach(o=>{const res=o.getAttribute('result'),src=o.getAttribute('in');
+  o.setAttribute('result',res+'s');const c=document.createElementNS('http://www.w3.org/2000/svg','feComposite');
+  c.setAttribute('in',res+'s');c.setAttribute('in2',src);c.setAttribute('operator','over');c.setAttribute('result',res);o.after(c)})}
  const key=W+'x'+H;if(f.dataset.key===key)return;f.dataset.key=key;
  const w=Math.min(LENS_RING[fid]||20,Math.floor(Math.min(W,H)/3)),im=f.querySelectorAll('feImage');
  im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
