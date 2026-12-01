@@ -13,35 +13,38 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2E2A6E">
+<meta name="theme-color" content="#1B1814">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body><title>تَمَنّى Tamanna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23DCD3FB'/%3E%3Cpath d='M26.7 26.5A10 10 0 1 1 37.3 26.5V47H26.7Z' fill='%23F59E0B'/%3E%3Cpath d='M16 38l16 6 16-6v13l-16 6-16-6z' fill='%23DCD3FB' stroke='%232E2A6E' stroke-width='5' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F2EADC' stroke='%231B1814' stroke-width='1.5'/%3E%3Cpath d='M26.7 26.5A10 10 0 1 1 37.3 26.5V47H26.7Z' fill='%23B8893F'/%3E%3Cpath d='M16 38l16 6 16-6v13l-16 6-16-6z' fill='%23F2EADC' stroke='%231B1814' stroke-width='5' stroke-linejoin='miter'/%3E%3C/svg%3E">
 <meta name="description" content="Tamanna: an open idea platform where people post products they wish existed and factories build them.">
 <style>
 /* Layout: sticky header + single centered feed column (users, mobile-first); wide table + side panel in Factory mode (desktop-first). */
 :root{
-  --bg:#F7F7F4; --surface:#FFFFFF; --surface-2:#F2F1F7; --fg:#1B1A2E; --muted:#67667B; --line:#E5E4EE;
-  --pri:#1E1B4B; --on-pri:#FFFFFF; --pri-soft:#EAE9F8;
-  --wish:#F59E0B; --on-wish:#3A2300; --wish-ink:#8A4B06; --wish-soft:#FEF4DA;
-  --like:#16A34A; --dislike:#DC2626; --on-solid:#FFFFFF;
-  --verify:#0369A1; --verify-soft:#E0F2FE;
-  --focus:#6366F1; --ai:#6D28D9; --ai-soft:#F3EEFF;
+  /* Ivory paper, ink and brass: flat colours with clear borders, no gradients or glows */
+  --bg:#F6F1E8; --surface:#FFFCF6; --surface-2:#EFE8DC; --fg:#1B1814; --muted:#6A6257; --line:#D9D0C1;
+  --pri:#1B1814; --on-pri:#F6F1E8; --pri-soft:#EAE3D6;
+  --wish:#B8893F; --on-wish:#1B1206; --wish-ink:#7A5520; --wish-soft:#F2E7D3;
+  --like:#2F6B4F; --dislike:#A13A2E; --on-solid:#FFFFFF;
+  --verify:#2B5874; --verify-soft:#E2EAEE;
+  --focus:#8A6430; --ai:#3D4A66; --ai-soft:#E7E8EC;
   --font:system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic","Geeza Pro","PingFang SC","Microsoft YaHei","Noto Sans SC","Nirmala UI","Noto Sans Devanagari","Kohinoor Devanagari",Tahoma,Arial,sans-serif;
   --r:14px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#100F1E; --surface:#1A1930; --surface-2:#22213B; --fg:#ECEBF7; --muted:#A3A1BD; --line:#2D2B4B;
-  --pri:#C9C6FF; --on-pri:#15133A; --pri-soft:#2A2852;
-  --wish:#FBBF24; --on-wish:#2B1A00; --wish-ink:#FCD34D; --wish-soft:#33270D;
-  --verify:#7DD3FC; --verify-soft:#0B2A3D; --focus:#A5B4FC; --ai:#C4B5FD; --ai-soft:#2A2145; color-scheme:dark}}
+  --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
+  --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
+  --wish:#C9A063; --on-wish:#1A1209; --wish-ink:#E0C28E; --wish-soft:#2D2418;
+  --like:#6FB08E; --dislike:#D9776A;
+  --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#C9A063; --ai:#AEB7CF; --ai-soft:#23262E; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#100F1E; --surface:#1A1930; --surface-2:#22213B; --fg:#ECEBF7; --muted:#A3A1BD; --line:#2D2B4B;
-  --pri:#C9C6FF; --on-pri:#15133A; --pri-soft:#2A2852;
-  --wish:#FBBF24; --on-wish:#2B1A00; --wish-ink:#FCD34D; --wish-soft:#33270D;
-  --verify:#7DD3FC; --verify-soft:#0B2A3D; --focus:#A5B4FC; --ai:#C4B5FD; --ai-soft:#2A2145; color-scheme:dark}
+  --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
+  --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
+  --wish:#C9A063; --on-wish:#1A1209; --wish-ink:#E0C28E; --wish-soft:#2D2418;
+  --like:#6FB08E; --dislike:#D9776A;
+  --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#C9A063; --ai:#AEB7CF; --ai-soft:#23262E; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -118,7 +121,7 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 @keyframes unfold{from{opacity:0;transform:scaleY(.85)}}
 @keyframes foldup{to{opacity:0;transform:scaleY(.85)}}
 /* Share, demand, pledges */
-.share-img{width:100%;max-width:420px;align-self:center;border-radius:16px;display:block;box-shadow:0 6px 24px rgba(10,9,25,.25)}
+.share-img{width:100%;max-width:420px;align-self:center;border-radius:12px;display:block;border:1px solid var(--line)}
 .demand{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:12px 14px}
 .demand h3{display:flex;gap:6px;align-items:center;margin:0 0 2px}
 .bar-row{display:grid;grid-template-columns:minmax(80px,120px) 1fr 40px;gap:8px;align-items:center;font-size:13px}
@@ -140,7 +143,7 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .wa-btn{background:#25D366;border-color:#25D366;color:#FFFFFF;text-decoration:none}
 .x-btn{background:#000000;border-color:#3A3A3A;color:#FFFFFF;text-decoration:none}
 .snap-btn{background:#FFFC00;border-color:#FFFC00;color:#111111;text-decoration:none}
-.ig-btn{background:linear-gradient(45deg,#F58529,#DD2A7B 55%,#8134AF);border-color:transparent;color:#FFFFFF}
+.ig-btn{background:#C13584;border-color:#C13584;color:#FFFFFF}
 .ig-btn:hover{filter:brightness(1.08)}
 .ig-step{font-size:13.5px;background:var(--surface-2);border-radius:10px;padding:10px 12px;font-weight:600}
 .wa-btn:hover,.x-btn:hover,.snap-btn:hover{filter:brightness(1.08)}
@@ -228,7 +231,7 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .rep{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .rep-imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rep-imgs a{display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}.rep-imgs img{width:100%;height:150px;object-fit:cover;border-radius:8px;background:var(--surface-2)}
 .qr-safe{margin:4px 0 0;font-size:13px;line-height:1.6;font-weight:600;color:#16A34A}
-.notify-h{border:1.5px solid #F59E0B;background:rgba(245,158,11,.1);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:0}
+.notify-h{border:1.5px solid var(--wish);background:var(--wish-soft);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;margin:0}
 .soon-n{background:var(--surface-2);border-radius:10px;padding:8px 12px;font-size:13px;margin:0}
 .acct{border:1.5px solid var(--pri);background:var(--pri-soft);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
 .acct.ok{border-color:var(--line);background:var(--surface);flex-direction:row;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px}
@@ -333,6 +336,15 @@ body.live .giftf,body.live .fld:has(#mk-c),body.live .fld:has(#mk-f),body.live d
 .end-box .btn{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:600px){.end-box{padding:16px 10px}.end-box b{font-size:15.5px}.end-box p{font-size:12.5px;line-height:1.65}}
 .biz-line{font-size:12px;margin:0;text-align:center}
+.ex-box{border:1px solid var(--fg);border-radius:12px;background:var(--surface);padding:16px;display:flex;flex-direction:column;gap:12px}
+.ex-head h2{font-size:17px;font-weight:800}.ex-head p{color:var(--muted);font-size:14px;margin-top:4px;text-wrap:pretty}
+.ex-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.ex-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.ex-card{scroll-snap-align:start}}
+.ex-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:10px;padding:10px;text-decoration:none;color:var(--fg);background:var(--bg)}
+.ex-card:hover{border-color:var(--fg)}
+.ex-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;border:1px solid var(--line)}
+.ex-card b{font-size:14px;line-height:1.4}.ex-card .chip{align-self:flex-start}
+.ex-go{font-size:13px;font-weight:700;color:var(--wish-ink);margin-top:auto}
 .sentinel{height:1px}.sentinel.busy{height:48px;background:radial-gradient(circle,var(--muted) 3px,transparent 4px) center/18px 18px no-repeat;opacity:.6;animation:pulse 1s infinite alternate}
 @keyframes pulse{to{opacity:.15}}
 .empty-box{background:var(--surface);border:1.5px dashed var(--line);border-radius:16px;padding:28px 18px;text-align:center;color:var(--muted);display:flex;flex-direction:column;gap:12px;align-items:center}
@@ -373,7 +385,7 @@ body.live .giftf,body.live .fld:has(#mk-c),body.live .fld:has(#mk-f),body.live d
 .rate label{font-size:32px;line-height:1;color:var(--muted);opacity:.35;cursor:pointer;padding:2px}
 .rate input:checked~label,.rate label:hover,.rate label:hover~label{color:#E39B12;opacity:1}
 .rate input:focus-visible+label{outline:2px solid var(--fg);border-radius:6px}
-.seg button.on{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg button.on{background:var(--surface);color:var(--fg);outline:1px solid var(--line)}
 .srch{position:relative}
 .srch svg{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:10px;color:var(--muted)}
 .srch input{padding-inline-start:34px;min-width:220px;min-height:40px;background:var(--surface)}
@@ -627,7 +639,7 @@ details.fld summary{cursor:pointer;color:var(--pri)}
 .lang-wrap{position:relative}
 .lang-btn{display:inline-flex;align-items:center;gap:5px}
 .lang-btn svg{width:16px;height:16px}
-.lang-pop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(10,9,25,.2);padding:8px;width:230px;display:flex;flex-direction:column;gap:2px;animation:up .18s ease-out}
+.lang-pop{position:absolute;top:calc(100% + 8px);inset-inline-end:0;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;border-color:var(--fg);padding:8px;width:230px;display:flex;flex-direction:column;gap:2px;animation:up .18s ease-out}
 .lang-pop p{font-size:12px;color:var(--muted);padding:4px 8px 6px;line-height:1.5}
 .lang-pop button{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:9px;font-weight:700;text-align:start}
 .lang-pop button:hover{background:var(--surface-2)}
@@ -660,7 +672,7 @@ details.fld summary{cursor:pointer;color:var(--pri)}
   .bnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;font-size:11px;font-weight:700;color:var(--muted);position:relative}
   .bnav button.on{color:var(--pri)}
   .bnav button svg{width:22px;height:22px}
-  .bnav .bpost span.pl{width:46px;height:46px;border-radius:15px;background:var(--wish);color:var(--on-wish);display:grid;place-items:center;margin-top:-18px;box-shadow:0 4px 12px rgba(245,158,11,.35)}
+  .bnav .bpost span.pl{width:46px;height:46px;border-radius:15px;background:var(--wish);color:var(--on-wish);display:grid;place-items:center;margin-top:-18px;border:2px solid var(--bg)}
   .bnav .badge-n{position:absolute;top:3px;inset-inline-start:calc(50% + 4px)}
   .bnav .dot{top:4px;inset-inline-end:calc(50% - 16px)}
   .hdr-in{min-height:52px}
@@ -669,7 +681,7 @@ details.fld summary{cursor:pointer;color:var(--pri)}
 .bump{animation:pop .35s}
 .flystar{position:fixed;z-index:60;color:var(--wish);pointer-events:none;width:24px;height:24px}
 .flystar svg{width:24px;height:24px;fill:var(--wish)}
-.toast{position:fixed;z-index:70;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:opacity .2s,transform .2s}
+.toast{position:fixed;z-index:70;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;text-align:center;border:1px solid var(--line);transition:opacity .2s,transform .2s}
 .toast[hidden]{display:block!important;opacity:0;transform:translateY(10px);pointer-events:none}
 @media (min-width:761px){.toast{bottom:28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -988,7 +1000,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612010355',LOADING={};
+const LANGV='202612010404',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1013,6 +1025,11 @@ Object.assign(L.ar,{price:'سعر المنتج',shipping:'الشحن',sellCur:'�
 Object.assign(L.en,{price:'Product price',shipping:'Shipping',sellCur:'Selling currency',curL:'Currency',curAuto:c=>`Automatic for your location (${c})`,curNote:'All prices show in your currency. Rates here are approximate; the real version updates them daily.',fxNote:'Price converted to your currency (approximate). You pay in the seller’s currency, so the final amount may differ slightly with your bank’s rate.'});
 Object.assign(L.zh,{price:'产品价格',shipping:'运费',sellCur:'销售货币',curL:'货币',curAuto:c=>`按所在地自动 (${c})`,curNote:'所有价格均以你的货币显示。此处汇率为近似值,正式版每日更新。',fxNote:'价格已按近似汇率换算为你的货币。实际以卖家货币付款,最终金额可能因银行汇率略有不同。'});
 Object.assign(L.tr,{price:'Ürün fiyatı',shipping:'Kargo',sellCur:'Satış para birimi',curL:'Para birimi',curAuto:c=>`Konumuna göre otomatik (${c})`,curNote:'Tüm fiyatlar senin para biriminde görünür. Buradaki kurlar yaklaşıktır; gerçek sürümde her gün güncellenir.',fxNote:'Fiyat yaklaşık olarak senin para birimine çevrildi. Ödeme satıcının para biriminde yapılır; bankanın kuruna göre tutar biraz değişebilir.'});
+Object.assign(L.ar,{exT:'🧪 أمثلة توضيحية: كذا تشتغل تمنّى',exP:'منتجات تجريبية توضّح الرحلة كاملة: فكرة، ثم تصويت، ثم مصنع، ثم منتج تقدر تشتريه. افتح أي مثال وجرّب، وبعدها انزل للأفكار الحقيقية.',exGo:'افتح المثال'});
+Object.assign(L.en,{exT:'🧪 Examples: how Tamanna works',exP:'Sample products that show the whole journey: an idea, then votes, then a factory, then a product you can buy. Open any example and try it, then scroll down to the real ideas.',exGo:'Open example'});
+Object.assign(L.nl,{exT:'🧪 Voorbeelden: zo werkt Tamanna',exP:'Voorbeeldproducten die de hele reis laten zien: een idee, dan stemmen, dan een fabriek, dan een product dat je kunt kopen. Open een voorbeeld en probeer het, en scroll daarna naar de echte ideeën.',exGo:'Open voorbeeld'});
+Object.assign(L.zh,{exT:'🧪 示例:Tamanna 如何运作',exP:'示例产品展示完整流程:创意、投票、工厂,再到你能买到的产品。打开任意示例试试,然后往下看真实的创意。',exGo:'打开示例'});
+Object.assign(L.tr,{exT:'🧪 Örnekler: Tamanna nasıl çalışır',exP:'Tüm yolculuğu gösteren örnek ürünler: bir fikir, sonra oylar, sonra bir fabrika, sonra satın alabileceğin bir ürün. Bir örneği açıp dene, sonra gerçek fikirlere in.',exGo:'Örneği aç'});
 Object.assign(L.ar,{endT:'🌱 تمنّى لسّه في بدايته…',endP:'إذا زادت المشاركات وزاد التفاعل، المصانع تبدأ تتحفّز على الصنع. أنت جزء من القصة، شارك رابط الموقع لمتابعينك عشان تقرّب اليوم اللي تصير فيه الأمنيات منتجات حقيقية 😍',endBtn:'شارك تمنّى'});
 Object.assign(L.en,{endT:'🌱 Tamanna is just getting started…',endP:'The more people share and take part, the more factories get excited to make things. You’re part of the story: share the site with your followers and bring closer the day wishes become real products 😍',endBtn:'Share Tamanna'});
 Object.assign(L.nl,{endT:'🌱 Tamanna is net begonnen…',endP:'Hoe meer mensen delen en meedoen, hoe enthousiaster fabrieken worden om te gaan maken. Jij bent deel van het verhaal: deel de site met je volgers en breng de dag dichterbij waarop wensen echte producten worden 😍',endBtn:'Deel Tamanna'});
@@ -1065,7 +1082,7 @@ const I={
  spark:sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'),search:sv('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
  img:sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/>'),copy:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
  /* Brand mark: a lit idea rising out of a product box. Full-colour tile for the header, one-colour stamp for badges. */
- logo:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="16" fill="#DCD3FB" stroke="#BFB0F2" stroke-width="1.5"/><path d="M14 13.5l3.5 1.8M50 13.5l-3.5 1.8M32 2.6v1.8" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/><path d="M16 38l16-6 16 6" fill="none" stroke="#2E2A6E" stroke-width="3"/><path d="M16 38l-4-5 14-3.6M48 38l4-5-14-3.6" fill="none" stroke="#2E2A6E" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M26.7 26.5A10 10 0 1 1 37.3 26.5V47H26.7Z" fill="#F59E0B"/><path d="M26.7 31.5h10.6M26.7 35h10.6" stroke="#DCD3FB" stroke-width="1.6"/><path d="M16 38l16 6 16-6v13l-16 6-16-6z" fill="#DCD3FB" stroke="#2E2A6E" stroke-width="4" stroke-linejoin="miter"/><path d="M32 44v13" stroke="#2E2A6E" stroke-width="3"/></svg>',
+ logo:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="14" fill="#F2EADC" stroke="#1B1814" stroke-width="1.5"/><path d="M14 13.5l3.5 1.8M50 13.5l-3.5 1.8M32 2.6v1.8" stroke="#B8893F" stroke-width="3" stroke-linecap="round"/><path d="M16 38l16-6 16 6" fill="none" stroke="#1B1814" stroke-width="3"/><path d="M16 38l-4-5 14-3.6M48 38l4-5-14-3.6" fill="none" stroke="#1B1814" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M26.7 26.5A10 10 0 1 1 37.3 26.5V47H26.7Z" fill="#B8893F"/><path d="M26.7 31.5h10.6M26.7 35h10.6" stroke="#F2EADC" stroke-width="1.6"/><path d="M16 38l16 6 16-6v13l-16 6-16-6z" fill="#F2EADC" stroke="#1B1814" stroke-width="4" stroke-linejoin="miter"/><path d="M32 44v13" stroke="#1B1814" stroke-width="3"/></svg>',
  mark:'<svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M32 4a12 12 0 0 0-7.2 21.6c1.1.9 1.6 2.1 1.6 3.4V31h11.2v-2c0-1.3.5-2.5 1.6-3.4A12 12 0 0 0 32 4z" fill="currentColor"/><path d="M13 38l19 7 19-7v15l-19 7-19-7z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/></svg>',
  share:sv('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>'),
  globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),
@@ -1379,7 +1396,7 @@ const riseTs=i=>Math.max(i.madeTs||madeAt(i)||0,...(i.rises||[]).filter(t=>t<=Da
    everything else in every list, and the more net dislikes the lower it goes (same rule as ideas.sink in the database) */
 const SINK_MIN=3,sinkOf=i=>{if(i.modOk)return 0;const d=disN(i),up=likeN(i)+yesN(i);return d>=SINK_MIN&&d>up?d-up:0};/* modOk: the team reviewed it and kept it */
 const sinkCmp=(a,b)=>sinkOf(a)-sinkOf(b);
-function sortedFeed(){let l=S.ideas.slice();const tab=UI.tab==='top'||UI.tab==='made'?UI.tab:'new';
+function sortedFeed(){let l=S.ideas.filter(i=>!i.demo);const tab=UI.tab==='top'||UI.tab==='made'?UI.tab:'new';
  if(tab==='top')l=l.filter(i=>!isMadeIdea(i)).sort((a,b)=>sinkCmp(a,b)||yesN(b)-yesN(a));
  else if(tab==='made')l=l.filter(isMadeIdea).sort((a,b)=>sinkCmp(a,b)||riseTs(b)-riseTs(a));
  else l=l.sort((a,b)=>sinkCmp(a,b)||b.created-a.created);
@@ -1387,12 +1404,16 @@ function sortedFeed(){let l=S.ideas.slice();const tab=UI.tab==='top'||UI.tab==='
  const p=LIVE&&PG[tab];if(p&&!p.done&&p.edge!==null)l=l.filter(i=>{if(!i.live)return true;const s=sinkOf(i);return s<p.edge.s||(s===p.edge.s&&pgKey[tab](i)>=p.edge.k)});
  return l}
 const moreOnServer=()=>LIVE&&!PG[UI.tab==='top'||UI.tab==='made'?UI.tab:'new'].done;
+/* Top of the page: the example products explain the site before people read the real ideas */
+function examplesHTML(){const d=S.ideas.filter(i=>i.demo);if(!d.length)return '';
+ return `<section class="ex-box" aria-labelledby="ex-h"><div class="ex-head"><h2 id="ex-h">${T('exT')}</h2><p>${T('exP')}</p></div><div class="ex-row">${d.map(i=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
+  return `<a class="ex-card" href="#idea-${i.id}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<span class="chip demo">🧪 ${T('demoL')}</span><b>${esc(tx(i.title))}</b><span class="ex-go">${T('exGo')} ${RTL.has(S.me.lang)?'←':'→'}</span></a>`}).join('')}</div></section>`}
 /* Bottom of the list: the site is new, invite people to share it */
 const endBoxHTML=()=>`<div class="end-box"><b>${T('endT')}</b><p>${T('endP')}</p><button class="btn pri" data-act="invite">${I.share}${T('endBtn')}</button></div>`;
 let io;
 function renderFeed(){
  const list=sortedFeed();
- $('#view').innerHTML=`<div class="col">${heroHTML()}${composeHTML()}<div class="feed" id="feed">${list.length?list.slice(0,UI.limit).map(cardHTML).join(''):UI.tab==='made'?`<div class="empty-box">🏭<p>${T('madeEmpty')}</p></div>`:''}</div>${list.length>UI.limit||moreOnServer()?'<div id="sentinel" class="sentinel"></div>':list.length?endBoxHTML():''}</div>`;
+ $('#view').innerHTML=`<div class="col">${heroHTML()}${examplesHTML()}${composeHTML()}<div class="feed" id="feed">${list.length?list.slice(0,UI.limit).map(cardHTML).join(''):UI.tab==='made'?`<div class="empty-box">🏭<p>${T('madeEmpty')}</p></div>`:''}</div>${list.length>UI.limit||moreOnServer()?'<div id="sentinel" class="sentinel"></div>':list.length?endBoxHTML():''}</div>`;
  const s=$('#sentinel');if(io)io.disconnect();
  if(s&&'IntersectionObserver' in window){let busy=false,stop=false;const tab=UI.tab;
   const ob=io=new IntersectionObserver(async es=>{if(!es[0].isIntersecting||busy||stop)return;busy=true;
@@ -1529,21 +1550,22 @@ const inviteImage=()=>drawCard({top:T('invTop'),title:T('invBig'),sub:T('invSub'
 function drawCard(o){return new Promise(res=>{
  const W=1080,c=document.createElement('canvas');c.width=c.height=W;const ctx=c.getContext('2d'),rtl=RTL.has(S.me.lang),F2='system-ui,"Segoe UI","SF Arabic","Noto Sans Arabic","PingFang SC","Microsoft YaHei","Nirmala UI","Noto Sans Devanagari",Tahoma,sans-serif';
  ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';const X=rtl?W-90:90;
- ctx.fillStyle='#1E1B4B';ctx.fillRect(0,0,W,W);
- ctx.fillStyle='#2A2660';ctx.beginPath();ctx.arc(rtl?120:W-120,W-140,260,0,Math.PI*2);ctx.fill();
+ /* flat ink card with a thin brass frame (no gradients) */
+ ctx.fillStyle='#1B1814';ctx.fillRect(0,0,W,W);
+ ctx.strokeStyle='#B8893F';ctx.lineWidth=4;ctx.strokeRect(36,36,W-72,W-72);
  const draw=logo=>{
   if(logo)ctx.drawImage(logo,rtl?W-90-110:90,90,110,110);
-  ctx.fillStyle='#FFFFFF';ctx.font=`800 52px ${F2}`;ctx.fillText(BRAND[S.me.lang]||'Tamanna',rtl?W-90-140:90+140,165);
-  ctx.fillStyle='#FBBF24';ctx.font=`700 40px ${F2}`;wrapLines(ctx,o.top,W-180,2).forEach((l,k)=>ctx.fillText(l,X,330+k*54));
-  ctx.fillStyle='#FFFFFF';ctx.font=`800 72px ${F2}`;const lines=wrapLines(ctx,o.title,W-180,3);lines.forEach((l,k)=>ctx.fillText(l,X,440+k*94));
+  ctx.fillStyle='#F6F1E8';ctx.font=`800 52px ${F2}`;ctx.fillText(BRAND[S.me.lang]||'Tamanna',rtl?W-90-140:90+140,165);
+  ctx.fillStyle='#C9A063';ctx.font=`700 40px ${F2}`;wrapLines(ctx,o.top,W-180,2).forEach((l,k)=>ctx.fillText(l,X,330+k*54));
+  ctx.fillStyle='#F6F1E8';ctx.font=`800 72px ${F2}`;const lines=wrapLines(ctx,o.title,W-180,3);lines.forEach((l,k)=>ctx.fillText(l,X,440+k*94));
   const after=440+(lines.length-1)*94;
   if(o.desc){/* description in a smaller, softer type, filling the space down to the button */
-   const start=after+72,maxL=Math.max(1,Math.min(4,Math.floor((770-start)/52)+1));ctx.fillStyle='#D9D4F7';ctx.font=`500 38px ${F2}`;wrapLines(ctx,o.desc.replace(/\s+/g,' '),W-180,maxL).forEach((l,k)=>ctx.fillText(l,X,start+k*52));
-  }else if(o.sub){ctx.fillStyle='#FBBF24';ctx.font=`800 50px ${F2}`;ctx.fillText(o.sub,X,after+86)}
-  ctx.fillStyle='#F59E0B';ctx.beginPath();ctx.roundRect?ctx.roundRect(90,800,W-180,104,28):ctx.rect(90,800,W-180,104);ctx.fill();
-  ctx.fillStyle='#2B1A00';ctx.font=`800 44px ${F2}`;ctx.textAlign='center';ctx.fillText(o.cta,W/2,867);
+   const start=after+72,maxL=Math.max(1,Math.min(4,Math.floor((770-start)/52)+1));ctx.fillStyle='#CFC6B8';ctx.font=`500 38px ${F2}`;wrapLines(ctx,o.desc.replace(/\s+/g,' '),W-180,maxL).forEach((l,k)=>ctx.fillText(l,X,start+k*52));
+  }else if(o.sub){ctx.fillStyle='#C9A063';ctx.font=`800 50px ${F2}`;ctx.fillText(o.sub,X,after+86)}
+  ctx.fillStyle='#B8893F';ctx.beginPath();ctx.roundRect?ctx.roundRect(90,800,W-180,104,14):ctx.rect(90,800,W-180,104);ctx.fill();
+  ctx.fillStyle='#1B1206';ctx.font=`800 44px ${F2}`;ctx.textAlign='center';ctx.fillText(o.cta,W/2,867);
   /* The link is printed as plain text so phones (e.g. iPhone Live Text) can detect it and open it straight from the image */
-  if(o.link){ctx.direction='ltr';ctx.fillStyle='#E4DEFF';let fs=32;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`;while(ctx.measureText(o.link).width>W-140&&fs>20){fs-=2;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`}ctx.fillText(o.link,W/2,980)}
+  if(o.link){ctx.direction='ltr';ctx.fillStyle='#E8E0D2';let fs=32;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`;while(ctx.measureText(o.link).width>W-140&&fs>20){fs-=2;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`}ctx.fillText(o.link,W/2,980)}
   res(c.toDataURL('image/png'));
  };
  const img=new Image(),u=URL.createObjectURL(new Blob([I.logo.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}));
@@ -2110,7 +2132,8 @@ let liveAt=0;
    ideas down to the last row its own pages reached, so nothing appears out of order before its turn. */
 const PAGE=Math.min(200,Math.max(2,+new URLSearchParams(location.search).get('pg')||48)),IDS_CHUNK=80;/* ?pg=N only for testing paging */
 const PG={new:{n:0,done:false,edge:null},top:{n:0,done:false,edge:null},made:{n:0,done:false,edge:null}};
-const PG_Q={new:'order=sink.asc,created_at.desc,id.desc',top:'made_at=is.null&order=sink.asc,yes_count.desc,created_at.desc,id.desc',made:'made_at=not.is.null&order=sink.asc,made_at.desc,id.desc'};
+/* Example (demo) ideas are loaded on their own and shown at the top, so the lists page through real ideas only */
+const PG_Q={new:'demo=is.null&order=sink.asc,created_at.desc,id.desc',top:'demo=is.null&made_at=is.null&order=sink.asc,yes_count.desc,created_at.desc,id.desc',made:'demo=is.null&made_at=not.is.null&order=sink.asc,made_at.desc,id.desc'};
 const pgKey={new:i=>i.created,top:i=>yesN(i),made:i=>riseTs(i)};
 let STATS=null,RANKS={},mineSet=new Set(),RISEMAP={};
 const chunks=(a,n)=>{const o=[];for(let k=0;k<a.length;k+=n)o.push(a.slice(k,k+n));return o};
@@ -2146,15 +2169,16 @@ async function liveLoad(){
  /* Each list reloads as far as the person had already scrolled */
  const want={};Object.keys(PG).forEach(t=>{want[t]=Math.max(PAGE,PG[t].n)});
  const since=new Date(Date.now()-30*864e5).toISOString();
- const [pn,pt,pm,stats,rs]=await Promise.all([pageRows('new',0,want.new),pageRows('top',0,want.top),pageRows('made',0,want.made),rest('POST','rpc/site_stats',{}).catch(()=>null),
-  restAll(`rises?select=idea_id,at&at=gte.${since}&order=at`).catch(()=>[])]);
+ const [pn,pt,pm,stats,rs,pd]=await Promise.all([pageRows('new',0,want.new),pageRows('top',0,want.top),pageRows('made',0,want.made),rest('POST','rpc/site_stats',{}).catch(()=>null),
+  restAll(`rises?select=idea_id,at&at=gte.${since}&order=at`).catch(()=>[]),
+  rest('GET',`ideas?select=${IDEA_COLS}&demo=not.is.null&order=created_at.asc`).catch(()=>[])]);
  /* paid rises of the last 30 days (future ones too: each counts once its time comes) */
  RISEMAP={};(rs||[]).forEach(r=>{(RISEMAP[r.idea_id]||(RISEMAP[r.idea_id]=[])).push(Date.parse(r.at))});
  const got=new Set([...pn,...pt,...pm].map(r=>r.id));
  const extra=[...new Set([...mineSet,...Object.keys(S.me.votes),...Object.keys(S.me.reacts).filter(k=>S.me.reacts[k]===1)])].filter(id=>!got.has(id));
  const ex=extra.length?await rowsByIds(extra):[];
  /* Start the cache again from what the database has now (removed ideas disappear), keeping ideas still being saved */
- const all=[...pn,...pt,...pm,...ex],seen=new Set(),uniq=all.filter(r=>!seen.has(r.id)&&seen.add(r.id));
+ const all=[...pn,...pt,...pm,...(pd||[]),...ex],seen=new Set(),uniq=all.filter(r=>!seen.has(r.id)&&seen.add(r.id));
  S.ideas=S.ideas.filter(i=>seen.has(i.id));
  await mergeRows(uniq);
  Object.keys(PG).forEach(t=>{PG[t]={n:0,done:false,edge:null}});notePage('new',pn,want.new);notePage('top',pt,want.top);notePage('made',pm,want.made);
@@ -2352,9 +2376,9 @@ async function myBadgesHTML(){let l=[];try{l=await rest('POST','rpc/my_licenses'
  const buy=can.length?`<section class="adm"><h3>🛒 ${T('buyBadge')} · ${moneyIn(49,'EUR')}</h3><ul class="lic-l">${can.map(i=>`<li><b>${esc(tx(i.title))}</b><button class="btn sm pri" data-act="buy-badge" data-pid="${i.id}">${T('planBuy')}</button></li>`).join('')}</ul></section>`:'';
  return `<h2>🏷️ ${T('myBadges')}</h2>${buy}${l.length?`<ul class="lic-l">${l.map(x=>`<li><b>${esc(x.title)}</b><small class="muted" dir="ltr">TM-${esc(x.code)}</small>${x.status==='active'?`<button class="btn sm pri" data-act="badge-dl" data-c="${esc(x.code)}" data-w="${x.wishes}">⬇️ ${T('badgeDl')}</button>`:`<span class="late-t">${T('vRevT')}</span>`}</li>`).join('')}</ul>`:`<p class="muted">${T('noBadges')}</p><button class="btn sm" data-act="plans">📦 ${T('subL')}</button>`}`}
 async function downloadBadge(code,wishes){await loadQR();const W=900,H=1150,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif';
- x.fillStyle='#FFFFFF';x.fillRect(0,0,W,H);x.strokeStyle='#2E2A6E';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);
+ x.fillStyle='#FFFFFF';x.fillRect(0,0,W,H);x.strokeStyle='#1B1814';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);
  const fit=(t,w,s,wt)=>{let z=s;do{x.font=`${wt} ${z}px ${F}`;z-=2}while(x.measureText(t).width>w&&z>18)};
- x.fillStyle='#2E2A6E';x.fillRect(0,0,W,170);x.fillStyle='#FBBF24';x.textAlign='center';fit('✓ Original idea from Tamanna',W-90,60,800);x.fillText('✓ Original idea from Tamanna',W/2,98);x.fillStyle='#FFFFFF';x.direction='rtl';fit('فكرة أصلية من تمنّى',W-90,42,700);x.fillText('فكرة أصلية من تمنّى',W/2,150);x.direction='ltr';
+ x.fillStyle='#1B1814';x.fillRect(0,0,W,170);x.fillStyle='#C9A063';x.textAlign='center';fit('✓ Original idea from Tamanna',W-90,60,800);x.fillText('✓ Original idea from Tamanna',W/2,98);x.fillStyle='#FFFFFF';x.direction='rtl';fit('فكرة أصلية من تمنّى',W-90,42,700);x.fillText('فكرة أصلية من تمنّى',W/2,150);x.direction='ltr';
  x.fillStyle='#1B1A2E';if(+wishes>0){fit(`⭐ ${Number(wishes).toLocaleString('en')} people wished for it`,W-90,40,700);x.fillText(`⭐ ${Number(wishes).toLocaleString('en')} people wished for it`,W/2,240)}
  const q=qrcode(0,'M');q.addData(VERIFY_URL(code));q.make();const n=q.getModuleCount(),cell=Math.floor(600/n),sz=cell*n,ox=(W-sz)/2,oy=290;x.fillStyle='#1B1A2E';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+k*cell,oy+r*cell,cell,cell);
  x.font=`800 46px ui-monospace,Consolas,monospace`;x.fillText('TM-'+code,W/2,oy+sz+75);x.fillStyle='#67667B';x.font=`500 34px ${F}`;x.fillText('Scan to verify  ·  امسح للتحقق',W/2,oy+sz+130);x.font=`600 28px ui-monospace,Consolas,monospace`;x.fillText('tamannaideas.github.io',W/2,H-40);
