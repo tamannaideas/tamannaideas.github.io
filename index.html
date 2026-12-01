@@ -14,11 +14,19 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1B1814">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tamanna">
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body><title>تَمَنّى Tamanna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F2EADC' stroke='%231B1814' stroke-width='1.5'/%3E%3Cpath d='M26.7 26.5A10 10 0 1 1 37.3 26.5V47H26.7Z' fill='%23B8893F'/%3E%3Cpath d='M16 38l16 6 16-6v13l-16 6-16-6z' fill='%23F2EADC' stroke='%231B1814' stroke-width='5' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23C47433'/%3E%3Cpath d='M24 46Q24 76 50 76Q76 76 76 46' fill='none' stroke='%23FFFCF6' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z' fill='%231C1916'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
 <meta name="description" content="Tamanna: an open idea platform where people post products they wish existed and factories build them.">
 <style>
 /* Layout: sticky header + single centered feed column (users, mobile-first); wide table + side panel in Factory mode (desktop-first). */
@@ -26,25 +34,37 @@
   /* Ivory paper, ink and brass: flat colours with clear borders, no gradients or glows */
   --bg:#F6F1E8; --surface:#FFFCF6; --surface-2:#EFE8DC; --fg:#1B1814; --muted:#6A6257; --line:#D9D0C1;
   --pri:#1B1814; --on-pri:#F6F1E8; --pri-soft:#EAE3D6;
-  --wish:#B8893F; --on-wish:#1B1206; --wish-ink:#7A5520; --wish-soft:#F2E7D3;
+  --wish:#C47433; --on-wish:#1F1006; --wish-ink:#854816; --wish-soft:#F8E2CF;
   --like:#2F6B4F; --dislike:#A13A2E; --on-solid:#FFFFFF;
   --verify:#2B5874; --verify-soft:#E2EAEE;
-  --focus:#8A6430; --ai:#3D4A66; --ai-soft:#E7E8EC;
-  --font:system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic","Geeza Pro","PingFang SC","Microsoft YaHei","Noto Sans SC","Nirmala UI","Noto Sans Devanagari","Kohinoor Devanagari",Tahoma,Arial,sans-serif;
-  --r:14px;
+  --focus:#A85F25; --ai:#3D4A66; --ai-soft:#E7E8EC;
+  /* IBM Plex (free, open licence) for Arabic + Latin/Cyrillic/Vietnamese + Devanagari; Noto for Chinese; Urdu gets Nastaliq below */
+  --font:"IBM Plex Sans Arabic","IBM Plex Sans","IBM Plex Sans Devanagari","Noto Sans SC",system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic","PingFang SC","Microsoft YaHei","Nirmala UI",Tahoma,Arial,sans-serif;
+  --r:18px;
+  /* Clear "liquid glass": see-through, barely blurred, with a bright rim like Apple's glass */
+  --glass:rgba(255,252,246,.52); --glass-rim:rgba(255,255,255,.75); --glass-hi:rgba(255,255,255,.9); --glass-lo:rgba(255,255,255,.25); --glass-line:rgba(60,40,20,.10);
+  --sh-card:0 1px 2px rgba(60,35,10,.05),0 12px 32px -16px rgba(60,35,10,.24);
+  --sh-hover:0 2px 6px rgba(60,35,10,.07),0 22px 44px -18px rgba(60,35,10,.34);
+  --glow-a:rgba(214,128,60,.16); --glow-b:rgba(255,190,120,.14);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
   --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
-  --wish:#C9A063; --on-wish:#1A1209; --wish-ink:#E0C28E; --wish-soft:#2D2418;
+  --wish:#D8904F; --on-wish:#1F1006; --wish-ink:#F0B582; --wish-soft:#33221A;
   --like:#6FB08E; --dislike:#D9776A;
-  --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#C9A063; --ai:#AEB7CF; --ai-soft:#23262E; color-scheme:dark}}
+  --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#D8904F; --ai:#AEB7CF; --ai-soft:#23262E;
+  --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
+  --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
+  --glow-a:rgba(216,144,79,.14); --glow-b:rgba(255,170,90,.08); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
   --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
-  --wish:#C9A063; --on-wish:#1A1209; --wish-ink:#E0C28E; --wish-soft:#2D2418;
+  --wish:#D8904F; --on-wish:#1F1006; --wish-ink:#F0B582; --wish-soft:#33221A;
   --like:#6FB08E; --dislike:#D9776A;
-  --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#C9A063; --ai:#AEB7CF; --ai-soft:#23262E; color-scheme:dark}
+  --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#D8904F; --ai:#AEB7CF; --ai-soft:#23262E;
+  --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
+  --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
+  --glow-a:rgba(216,144,79,.14); --glow-b:rgba(255,170,90,.08); color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -677,7 +697,6 @@ details.fld summary{cursor:pointer;color:var(--pri)}
   .bnav .badge-n{position:absolute;top:3px;inset-inline-start:calc(50% + 4px)}
   .bnav .dot{top:4px;inset-inline-end:calc(50% - 16px)}
   .hdr-in{min-height:52px}
-  .brand small{display:none}
 }
 .bump{animation:pop .35s}
 .flystar{position:fixed;z-index:60;color:var(--wish);pointer-events:none;width:24px;height:24px}
@@ -685,6 +704,83 @@ details.fld summary{cursor:pointer;color:var(--pri)}
 .toast{position:fixed;z-index:70;inset-inline:0;bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0 auto;width:max-content;max-width:calc(100% - 32px);background:var(--fg);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:14px;text-align:center;border:1px solid var(--line);transition:opacity .2s,transform .2s}
 .toast[hidden]{display:block!important;opacity:0;transform:translateY(10px);pointer-events:none}
 @media (min-width:761px){.toast{bottom:28px}}
+/* ===== Look 2 (Dec 2026): Plex type, warmer orange, clear Apple-style glass, calmer cards, gentle motion ===== */
+body{font-size:15.5px;line-height:1.65;font-feature-settings:"kern" 1;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 520px at 88% -8%,var(--glow-a),transparent 70%),radial-gradient(760px 480px at 6% 4%,var(--glow-b),transparent 72%),var(--bg);background-attachment:fixed}
+:lang(ur) body,:lang(ur) button,:lang(ur) input,:lang(ur) textarea{font-family:"Noto Nastaliq Urdu",var(--font);line-height:2.1}
+:lang(zh) body{font-family:"Noto Sans SC","IBM Plex Sans",var(--font)}
+:lang(hi) body{font-family:"IBM Plex Sans Devanagari","IBM Plex Sans",var(--font)}
+h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
+/* Glass: see-through with a light touch of blur (not frosted), a bright rim on top and a soft edge */
+.glass,.hdr,.bnav,.hero-mini,.compose-bar,.invite-btn,.sheet,.tr-dd[open]{background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);
+ border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),0 8px 30px -12px rgba(40,20,5,.18)}
+.hdr{border-width:0 0 1px;border-bottom-color:var(--glass-line);box-shadow:inset 0 -1px 0 var(--glass-lo)}
+body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bnav{border-width:1px 0 0}
+@media (max-width:760px){.bnav{background:var(--glass)}}
+.sheet{border-radius:24px}
+/* Brand: name in the visitor's language, with "Tamanna" in English beside it */
+.logo,.logo svg{width:36px;height:36px}
+.logo svg{border-radius:10px;box-shadow:0 4px 14px -6px rgba(196,116,51,.7)}
+.brand{gap:10px}
+.brand b{font-size:21px;font-weight:700}
+.brand small{font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-top:2px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
+.dnav button{border-radius:12px;font-weight:600;transition:background .2s,color .2s}
+.dnav button.on{background:var(--wish-soft);color:var(--wish-ink)}
+.icon-btn{border-radius:12px;background:var(--glass);border-color:var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi)}
+.tab{font-weight:600;transition:color .2s}
+.tab.on::after{inset-inline:30%;height:3px;border-radius:3px}
+/* Welcome block: big clear headline */
+.hero{border:1px solid var(--glass-rim);background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);box-shadow:inset 0 1px 0 var(--glass-hi),var(--sh-card);border-radius:26px;padding:34px 28px 22px;gap:24px}
+.hero h1{font-size:clamp(28px,5.2vw,44px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+.hero h1::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--wish),#E9A66B)}
+.hero-t p{font-size:16.5px}
+.hero-mini{border-radius:18px;padding:12px 16px}
+/* Cards: no heavy frames, a soft shadow, and a small lift on hover */
+.card{border:1px solid var(--glass-line);border-radius:22px;box-shadow:var(--sh-card);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+@media (hover:hover){.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover)}}
+.c-side{border-inline-start:1px solid var(--glass-line)}
+.c-title{font-size:20px;font-weight:700;line-height:1.35}
+.c-title a{color:inherit;text-decoration:none}
+.c-desc{color:color-mix(in srgb,var(--fg) 82%,var(--muted))}
+.av{width:30px;height:30px;background:linear-gradient(135deg,var(--wish),#E9A66B);color:#fff;font-weight:700}
+.poll{background:linear-gradient(180deg,var(--wish-soft),color-mix(in srgb,var(--wish-soft) 55%,transparent));border:1px solid color-mix(in srgb,var(--wish) 18%,transparent);border-radius:18px}
+.pb{border-radius:14px;transition:transform .15s,box-shadow .2s,filter .2s}
+.pb.y{background:linear-gradient(180deg,color-mix(in srgb,var(--wish) 88%,#fff),var(--wish));border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -10px var(--wish)}
+.pb.n{background:var(--glass);border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi)}
+@media (hover:hover){.pb:hover{transform:translateY(-1px);filter:brightness(1.04)}}
+.pb:active,.btn:active{transform:scale(.98)}
+.ab{transition:background .2s,color .2s}
+.chip{font-weight:600}
+/* Buttons */
+.btn{border-radius:13px;font-weight:600;transition:transform .15s,filter .2s,box-shadow .2s,border-color .2s}
+.btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px -12px rgba(0,0,0,.5)}
+.compose-bar{border-style:solid;border-radius:18px;font-weight:500}
+.compose-bar .pl{background:linear-gradient(180deg,#E9A66B,var(--wish));color:#fff}
+/* Translate: one quiet line that opens */
+.tr-dd{flex-basis:100%}
+.tr-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:4px 10px;border-radius:99px;border:1px solid var(--glass-line)}
+.tr-dd summary::-webkit-details-marker{display:none}
+.tr-dd summary svg{width:15px;height:15px}
+.tr-dd summary:hover{color:var(--fg)}
+.tr-dd[open]{border-radius:16px;padding:8px 10px}
+.tr-dd[open] summary{border:0;padding-inline:2px}
+.tr-dd .ai-row{margin-top:6px}
+/* Examples box and small cards */
+.ex-box{border:1px solid var(--glass-line);border-radius:24px;box-shadow:var(--sh-card);padding:20px}
+.ex-card{border-color:var(--glass-line);border-radius:16px;transition:transform .25s,box-shadow .25s}
+@media (hover:hover){.ex-card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);border-color:var(--glass-line)}}
+.ex-card img{border:0;border-radius:12px}
+/* Page changes fade in softly */
+#view.enter>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+#view.enter>*:nth-child(2){animation-delay:.04s}#view.enter>*:nth-child(3){animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+/* Install-the-app box */
+.app-box{border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.app-h{display:flex;gap:12px;align-items:center}
+.app-h b{font-size:15px}.app-h p{font-size:13px;margin-top:2px}
+.msec .app-h{margin-bottom:8px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.hdr,.bnav,.hero,.hero-mini,.compose-bar,.sheet{background:var(--surface)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 
@@ -1001,7 +1097,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612010758',LOADING={};
+const LANGV='202612011142',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1050,7 +1146,7 @@ Object.assign(L.ar,{frT:'تنبيهات التلاعب',frHow:'ما ينحذف �
 Object.assign(L.en,{frT:'Manipulation alerts',frHow:'Nothing is removed automatically. “Keep one vote” keeps the first account and removes the rest. “Fine” if it looks like a family or a shared house on one connection; it only comes back if the number grows.',frDev:(n,a)=>`${n} accounts from one device chose “${a}”`,frNet:(n,a)=>`${n} accounts from one network chose “${a}”`,frAct_wish:'I wish',frAct_like:'Like',frAct_dislike:'Dislike',frKeepOne:'Keep one vote',frFine:'Fine',frDup:'The same product photo at more than one factory',frRef:c=>`Someone from promoter link ${c} is on the promoter’s network`,frRefOrders:n=>`${n} orders credited`,frRefCancel:'Cancel referral',frNone:'No alerts 👍',frSure:'Remove the duplicate votes and keep one?',frRemoved:n=>`${n} duplicate votes removed`,frRefCancelT:'Referral and its reward cancelled',frFineT:'Marked as fine'});
 const LOC={ar:'ar-u-nu-latn',en:'en-US',nl:'nl-NL',zh:'zh-CN',tr:'tr-TR',ru:'ru-RU',pl:'pl-PL',ur:'ur-PK-u-nu-latn',hi:'hi-IN-u-nu-latn',fil:'fil-PH',es:'es-ES',de:'de-DE',vi:'vi-VN',id:'id-ID'};
 /* The brand is transliterated, never translated */
-const BRAND={ar:'تَمَنّى',en:'Tamanna',nl:'Tamanna',zh:'Tamanna',tr:'Tamanna',ru:'Tamanna',pl:'Tamanna',ur:'تمنّا',hi:'तमन्ना',fil:'Tamanna',es:'Tamanna',de:'Tamanna',vi:'Tamanna',id:'Tamanna'};
+const BRAND={ar:'تَمَنّى',en:'Tamanna',nl:'Tamanna',zh:'塔曼娜',tr:'Tamanna',ru:'Таманна',pl:'Tamanna',ur:'تمنّا',hi:'तमन्ना',fil:'Tamanna',es:'Tamanna',de:'Tamanna',vi:'Tamanna',id:'Tamanna'};
 /* AI translation targets (any language, incl. ones the UI doesn't offer) */
 const TL=['ar','en','zh','tr','nl','de','fr','es','it','pt','ru','uk','pl','hi','ur','bn','fa','id','ms','vi','th','ja','ko','sw'];
 const dnCache={};
@@ -1083,7 +1179,7 @@ const I={
  spark:sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'),search:sv('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
  img:sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/>'),copy:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
  /* Brand mark: a lit idea rising out of a product box. Full-colour tile for the header, one-colour stamp for badges. */
- logo:'<svg viewBox="0 0 64 64" aria-hidden="true"><rect x=".75" y=".75" width="62.5" height="62.5" rx="14" fill="#F2EADC" stroke="#1B1814" stroke-width="1.5"/><path d="M14 13.5l3.5 1.8M50 13.5l-3.5 1.8M32 2.6v1.8" stroke="#B8893F" stroke-width="3" stroke-linecap="round"/><path d="M16 38l16-6 16 6" fill="none" stroke="#1B1814" stroke-width="3"/><path d="M16 38l-4-5 14-3.6M48 38l4-5-14-3.6" fill="none" stroke="#1B1814" stroke-width="3" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M26.7 26.5A10 10 0 1 1 37.3 26.5V47H26.7Z" fill="#B8893F"/><path d="M26.7 31.5h10.6M26.7 35h10.6" stroke="#F2EADC" stroke-width="1.6"/><path d="M16 38l16 6 16-6v13l-16 6-16-6z" fill="#F2EADC" stroke="#1B1814" stroke-width="4" stroke-linejoin="miter"/><path d="M32 44v13" stroke="#1B1814" stroke-width="3"/></svg>',
+ logo:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#C47433"/><path d="M24 46Q24 76 50 76Q76 76 76 46" fill="none" stroke="#FFFCF6" stroke-width="11" stroke-linecap="round"/><path d="M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z" fill="#1C1916"/></svg>',
  mark:'<svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M32 4a12 12 0 0 0-7.2 21.6c1.1.9 1.6 2.1 1.6 3.4V31h11.2v-2c0-1.3.5-2.5 1.6-3.4A12 12 0 0 0 32 4z" fill="currentColor"/><path d="M13 38l19 7 19-7v15l-19 7-19-7z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/></svg>',
  share:sv('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>'),
  globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),
@@ -1313,7 +1409,8 @@ const AI_LINK_MAX=1800; // characters of request text we trust a link to carry i
 function aiPrompt(key){const s=trSource(key);if(!s||!s.open)return '';return `Translate into ${langName(tgtCode(),'en')} by meaning (not word for word) and briefly explain anything unclear. It is a product idea for factories:\n\n${s.text}`}
 function googleAI(key){const p=aiPrompt(key);if(!p)return '';const q=encodeURIComponent(p);
  /* A label in the viewer's language says these buttons TRANSLATE the idea (they could pass for share buttons) */
- return `<span class="ai-lbl">🌐 ${T('trWith')}</span><a class="ai-btn g" data-act="ai-out" data-k="${key}" href="https://www.google.com/search?udm=50&q=${q}" target="_blank" rel="noopener noreferrer" title="${T('trWith')} Google AI" aria-label="${T('trWith')} Google AI">🌐 Google AI ↗</a><a class="ai-btn g" data-act="ai-out" data-k="${key}" href="https://chatgpt.com/?q=${q}" target="_blank" rel="noopener noreferrer" title="${T('trWith')} ChatGPT" aria-label="${T('trWith')} ChatGPT">🌐 ChatGPT ↗</a><span class="ai-disc" style="flex-basis:100%;margin-top:0">${T('trNote')}</span>`}
+ /* Folded into one small "translate" line, so cards stay calm; it opens to the two translator links */
+ return `<details class="tr-dd"><summary>${I.globe||'🌐'} ${String(T('trWith')).replace(/[:：]\s*$/,'')}</summary><div class="ai-row"><a class="ai-btn g" data-act="ai-out" data-k="${key}" href="https://www.google.com/search?udm=50&q=${q}" target="_blank" rel="noopener noreferrer" title="${T('trWith')} Google AI" aria-label="${T('trWith')} Google AI">🌐 Google AI ↗</a><a class="ai-btn g" data-act="ai-out" data-k="${key}" href="https://chatgpt.com/?q=${q}" target="_blank" rel="noopener noreferrer" title="${T('trWith')} ChatGPT" aria-label="${T('trWith')} ChatGPT">🌐 ChatGPT ↗</a><span class="ai-disc" style="flex-basis:100%;margin-top:0">${T('trNote')}</span></div></details>`}
 function trHTML(key){
  const st=UI.tr[key],g=googleAI(key);
  if(!AI.ok)return g?`<div class="ai"><div class="ai-row">${g}</div></div>`:'';
@@ -1420,7 +1517,7 @@ const endBoxHTML=()=>`<div class="end-box"><b>${T('endT')}</b><p>${T('endP')}</p
 let io;
 function renderFeed(){
  const list=sortedFeed();
- $('#view').innerHTML=`<div class="col">${heroHTML()}${examplesHTML()}${composeHTML()}<div class="feed" id="feed">${list.length?list.slice(0,UI.limit).map(cardHTML).join(''):UI.tab==='made'?`<div class="empty-box">🏭<p>${T('madeEmpty')}</p></div>`:''}</div>${list.length>UI.limit||moreOnServer()?'<div id="sentinel" class="sentinel"></div>':list.length?endBoxHTML():''}</div>`;
+ $('#view').innerHTML=`<div class="col">${heroHTML()}${appBannerHTML()}${examplesHTML()}${composeHTML()}<div class="feed" id="feed">${list.length?list.slice(0,UI.limit).map(cardHTML).join(''):UI.tab==='made'?`<div class="empty-box">🏭<p>${T('madeEmpty')}</p></div>`:''}</div>${list.length>UI.limit||moreOnServer()?'<div id="sentinel" class="sentinel"></div>':list.length?endBoxHTML():''}</div>`;
  const s=$('#sentinel');if(io)io.disconnect();
  if(s&&'IntersectionObserver' in window){let busy=false,stop=false;const tab=UI.tab;
   const ob=io=new IntersectionObserver(async es=>{if(!es[0].isIntersecting||busy||stop)return;busy=true;
@@ -1808,8 +1905,41 @@ function acctSecHTML(){
  const em=sess&&sess.em&&!sess.anon?`<span class="muted" dir="ltr" style="font-size:13px">${esc(maskEmail(sess.em))}</span>`:'';
  return `<div class="msec acct-sec"><h3>👤 ${T('myAcct')}</h3><p style="margin:0">${kind}</p>${em}
  ${sess&&!sess.anon?`<div class="row">${OFFICIAL?`<button class="btn sm pri" data-act="admin-badges">🏷️ ${T('adminT')}</button>`:''}<button class="btn sm danger" data-act="acct-logout">${T('facLogout')}</button></div>`:`<p class="muted" style="font-size:12.5px;line-height:1.6;margin:0">${T('acAnonHint')}</p><div class="row"><button class="btn sm pri" data-act="acct-open" data-v="save">${T('acctSaveBtn')}</button><button class="btn sm ghost" data-act="acct-open" data-v="login">${T('acctHave')}</button></div>`}</div>`}
+/* ---------- Installable app (PWA) ---------- */
+const APP_TX={
+ ar:{t:'ثبّت تمنّى على جوالك',s:'أيقونة على الشاشة الرئيسية، يفتح بشاشة كاملة مثل أي تطبيق، ومجاني.',b:'ثبّت التطبيق',ios:'في سفاري: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».',later:'لاحقاً',ok:'تمنّى مثبّت على جهازك ✓'},
+ en:{t:'Install Tamanna on your phone',s:'An icon on your home screen that opens full screen like any app. Free.',b:'Install app',ios:'In Safari: tap Share ⬆️, then “Add to Home Screen”.',later:'Later',ok:'Tamanna is installed ✓'},
+ nl:{t:'Installeer Tamanna op je telefoon',s:'Een icoon op je beginscherm dat opent als een app. Gratis.',b:'App installeren',ios:'In Safari: tik op Deel ⬆️ en dan “Zet op beginscherm”.',later:'Later',ok:'Tamanna is geïnstalleerd ✓'},
+ zh:{t:'把塔曼娜安装到手机',s:'主屏幕图标,像应用一样全屏打开,免费。',b:'安装应用',ios:'在 Safari 中:点击分享 ⬆️,然后选择“添加到主屏幕”。',later:'以后',ok:'已安装 ✓'},
+ tr:{t:'Tamanna’yı telefonuna yükle',s:'Ana ekranda bir simge, uygulama gibi tam ekran açılır. Ücretsiz.',b:'Uygulamayı yükle',ios:'Safari’de: Paylaş ⬆️, sonra “Ana Ekrana Ekle”.',later:'Sonra',ok:'Tamanna yüklendi ✓'},
+ ru:{t:'Установите Таманну на телефон',s:'Значок на главном экране, открывается как приложение. Бесплатно.',b:'Установить',ios:'В Safari: «Поделиться» ⬆️, затем «На экран Домой».',later:'Позже',ok:'Таманна установлена ✓'},
+ pl:{t:'Zainstaluj Tamannę na telefonie',s:'Ikona na ekranie głównym, otwiera się jak aplikacja. Za darmo.',b:'Zainstaluj',ios:'W Safari: Udostępnij ⬆️, potem „Do ekranu początkowego”.',later:'Później',ok:'Tamanna zainstalowana ✓'},
+ ur:{t:'تمنّا اپنے فون پر انسٹال کریں',s:'ہوم اسکرین پر آئیکن، ایپ کی طرح پوری اسکرین پر کھلتا ہے۔ مفت۔',b:'ایپ انسٹال کریں',ios:'سفاری میں: شیئر ⬆️ دبائیں، پھر «ہوم اسکرین میں شامل کریں»۔',later:'بعد میں',ok:'تمنّا انسٹال ہو گیا ✓'},
+ hi:{t:'तमन्ना को फ़ोन पर इंस्टॉल करें',s:'होम स्क्रीन पर आइकन, ऐप की तरह पूरी स्क्रीन में खुलता है। मुफ़्त।',b:'ऐप इंस्टॉल करें',ios:'Safari में: शेयर ⬆️ दबाएँ, फिर “होम स्क्रीन में जोड़ें”।',later:'बाद में',ok:'तमन्ना इंस्टॉल हो गया ✓'},
+ fil:{t:'I-install ang Tamanna sa phone mo',s:'Icon sa home screen na bubukas na parang app. Libre.',b:'I-install',ios:'Sa Safari: i-tap ang Share ⬆️, tapos “Add to Home Screen”.',later:'Mamaya',ok:'Naka-install na ang Tamanna ✓'},
+ es:{t:'Instala Tamanna en tu móvil',s:'Un icono en tu pantalla de inicio que se abre como una app. Gratis.',b:'Instalar app',ios:'En Safari: toca Compartir ⬆️ y luego “Añadir a pantalla de inicio”.',later:'Más tarde',ok:'Tamanna está instalada ✓'},
+ de:{t:'Tamanna aufs Handy holen',s:'Ein Symbol auf dem Startbildschirm, öffnet wie eine App. Kostenlos.',b:'App installieren',ios:'In Safari: Teilen ⬆️ tippen, dann „Zum Home-Bildschirm“.',later:'Später',ok:'Tamanna ist installiert ✓'},
+ vi:{t:'Cài Tamanna lên điện thoại',s:'Biểu tượng trên màn hình chính, mở toàn màn hình như ứng dụng. Miễn phí.',b:'Cài ứng dụng',ios:'Trong Safari: nhấn Chia sẻ ⬆️, rồi “Thêm vào MH chính”.',later:'Để sau',ok:'Đã cài Tamanna ✓'},
+ id:{t:'Pasang Tamanna di ponselmu',s:'Ikon di layar utama, terbuka layar penuh seperti aplikasi. Gratis.',b:'Pasang aplikasi',ios:'Di Safari: ketuk Bagikan ⬆️, lalu “Tambah ke Layar Utama”.',later:'Nanti',ok:'Tamanna terpasang ✓'}};
+const APP={prompt:null};
+const appTx=()=>APP_TX[S.me.lang]||APP_TX.en;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const canOfferApp=()=>!isStandalone()&&(APP.prompt||isIOS());
+function appBoxHTML(inMenu){
+ if(!canOfferApp())return '';
+ const x=appTx(),ios=!APP.prompt&&isIOS();
+ return `<div class="${inMenu?'msec':'app-box glass'}"${inMenu?'':' role="region"'}><div class="app-h"><span class="logo">${I.logo}</span><div><b>${x.t}</b><p class="muted">${ios?x.ios:x.s}</p></div></div>${ios?'':`<div class="row"><button class="btn sm pri" data-act="app-install">${x.b}</button>${inMenu?'':`<button class="btn sm ghost" data-act="app-later">${x.later}</button>`}</div>`}${ios&&!inMenu?`<div class="row"><button class="btn sm ghost" data-act="app-later">${x.later}</button></div>`:''}</div>`;
+}
+/* The phone banner shows on the feed until it is closed once */
+const appBannerHTML=()=>{try{if(localStorage.getItem('tm_app_later'))return ''}catch(e){}return matchMedia('(max-width:760px)').matches?appBoxHTML(false):''};
+async function appInstall(){if(!APP.prompt)return;APP.prompt.prompt();const r=await APP.prompt.userChoice.catch(()=>null);APP.prompt=null;if(r&&r.outcome==='accepted')toast(appTx().ok);document.querySelectorAll('.app-box').forEach(e=>e.remove())}
+function appLater(){try{localStorage.setItem('tm_app_later','1')}catch(e){}document.querySelectorAll('.app-box').forEach(e=>e.remove())}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(UI.view==='feed'&&!document.querySelector('.app-box')){const h=document.querySelector('#view .hero, #view .hero-mini');if(h)h.insertAdjacentHTML('afterend',appBannerHTML())}});
+window.addEventListener('appinstalled',()=>{APP.prompt=null;document.querySelectorAll('.app-box').forEach(e=>e.remove())});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 function moreHTML(){
- return `<h2>${T('more')}</h2>${LIVE?acctSecHTML():''}
+ return `<h2>${T('more')}</h2>${appBoxHTML(true)}${LIVE?acctSecHTML():''}
  <div class="msec" style="border:0;padding:0"><h3>${I.sparkle} ${T('aiLang')}</h3><select class="inp" id="tlangSel" aria-label="${T('aiLang')}">${['auto'].concat(TL).map(c=>`<option value="${c}"${(S.me.tlang||'auto')===c?' selected':''}>${c==='auto'?T('aiAuto')(langName(autoCode())):langName(c)}</option>`).join('')}</select><p class="muted" style="font-size:13px">${T('aiNote')}</p></div>
  <div class="msec cur-row"><h3>💱 ${T('curL')}</h3><label class="cur-box" title="${esc(curName(myCur()))}"><b>${esc(curSym(myCur()))}</b><span>${myCur()}</span><select id="curSel" aria-label="${T('curL')}"><option value="auto"${S.me.cur?'':' selected'}>${T('curAuto')(autoCur())}</option>${curOptions(S.me.cur||'')}</select></label></div>
  <div class="msec cur-row"><h3>🎨 ${T('themeL')}</h3><div class="seg" role="radiogroup" aria-label="${T('themeL')}">${[['','🖥️',T('themeAuto')],['light','☀️',T('themeLight')],['dark','🌙',T('themeDark')]].map(([v,ic,n])=>`<button role="radio" aria-checked="${(S.me.theme||'')===v}" class="${(S.me.theme||'')===v?'on':''}" data-act="theme" data-v="${v}" title="${n}">${ic} ${n}</button>`).join('')}</div></div>
@@ -1844,7 +1974,9 @@ function galHTML(l){if(!l.length)return '';if(l.length===1)return `<img class="c
 document.addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;const n=g.children.length,k=Math.min(n,Math.round(g.scrollLeft/Math.max(1,g.clientWidth))+1),c=g.parentNode.querySelector('.gal-n');if(c)c.textContent=k+'/'+n},true);
 function readImg(file,mx,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const sc=Math.min(1,(mx||900)/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q||.72))};im.onerror=rej;im.src=u})}
 const VIEWS=['wishlist','factory','mine','inbox'];
-function setView(v){UI.view=VIEWS.includes(v)?v:'feed';renderChrome();renderView()}
+function setView(v){const nv=VIEWS.includes(v)?v:'feed',chg=nv!==UI.view;UI.view=nv;renderChrome();renderView();
+ /* Soft fade only when the page itself changes, not on every refresh */
+ if(chg){const el=$('#view');el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')}}
 function renderView(){if(io)io.disconnect();const v=UI.view;if(v==='feed')renderFeed();else if(v==='wishlist')renderWish();else if(v==='mine')renderMine();else if(v==='inbox')renderInbox();else renderFactory()}
 function applyTheme(){const t=S.me.theme;if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme}
 function render(){applyTheme();document.documentElement.lang=S.me.lang;document.title=S.me.lang==='ar'?'تَمَنّى Tamanna':'Tamanna';document.documentElement.dir=RTL.has(S.me.lang)?'rtl':'ltr';renderChrome();renderView()}
@@ -1872,6 +2004,8 @@ document.addEventListener('click',async e=>{
  case 'ai-out':{const p=aiPrompt(el.dataset.k),long=p.length>AI_LINK_MAX;if(long&&navigator.clipboard)navigator.clipboard.writeText(p).catch(()=>{});window.open(el.href,'_blank','noopener');if(long)toast(T('aiCopied'));break}
  case 'ai-hide':{const k=el.dataset.k;delete UI.tr[k];refreshCard(k.split('_')[1]);break}
  case 'more':openModal(moreHTML(),'more');break;
+ case 'app-install':appInstall();break;
+ case 'app-later':appLater();break;
  case 'apply-disc':{const p=byId(el.closest('form').dataset.pid),d=discO(curOffer(p));if(d){$('#codeIn').value=d.code;applyCode(p)}break}
  case 'disc-edit':{const p=byId(el.dataset.pid),o=editableOffer(p,el.dataset.oid);if(o)openModal(discHTML(p,o));break}
  case 'disc-remove':{const p=byId(el.dataset.pid),o=editableOffer(p,el.dataset.oid);if(o){o.discount=null;save();closeModal();renderView();toast(T('discRemoved'))}break}
