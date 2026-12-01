@@ -46,8 +46,8 @@
   --sh-card:0 1px 2px rgba(60,35,10,.05),0 12px 32px -16px rgba(60,35,10,.24);
   --sh-hover:0 2px 6px rgba(60,35,10,.07),0 22px 44px -18px rgba(60,35,10,.34);
   --glow-a:rgba(214,128,60,.20); --glow-b:rgba(255,190,120,.18);
-  --clear:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.42)); --clear-warm:linear-gradient(160deg,rgba(255,236,214,.85),rgba(248,226,207,.45));
-  --clear-rim:rgba(255,255,255,.95); --clear-sh:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.4),0 1px 2px rgba(60,35,10,.06),0 12px 30px -16px rgba(60,35,10,.28);
+  --clear:linear-gradient(160deg,rgba(255,255,255,.40),rgba(255,255,255,.10)); --clear-warm:linear-gradient(160deg,rgba(255,224,190,.42),rgba(248,226,207,.12));
+  --clear-rim:rgba(255,255,255,.9); --clear-sh:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.25),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
@@ -58,8 +58,8 @@
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
   --glow-a:rgba(216,144,79,.18); --glow-b:rgba(255,170,90,.10);
-  --clear:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.20),rgba(216,144,79,.06));
-  --clear-rim:rgba(255,255,255,.13); --clear-sh:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 34px -16px rgba(0,0,0,.7); color-scheme:dark}}
+  --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.13),rgba(216,144,79,.025));
+  --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
   --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
@@ -69,8 +69,8 @@
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
   --glow-a:rgba(216,144,79,.18); --glow-b:rgba(255,170,90,.10);
-  --clear:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.20),rgba(216,144,79,.06));
-  --clear-rim:rgba(255,255,255,.13); --clear-sh:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 34px -16px rgba(0,0,0,.7); color-scheme:dark}
+  --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.13),rgba(216,144,79,.025));
+  --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -719,7 +719,7 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:"kern" 1;-webkit-fo
 h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
 /* Glass: see-through with a light touch of blur (not frosted), a bright rim on top and a soft edge */
 /* Frosted glass only for bars and windows that float over the page (top bar, phone bar, pop-up windows) */
-.glass,.hdr,.bnav,.sheet{background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);
+.glass,.hdr,.sheet{background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);
  border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),0 8px 30px -12px rgba(40,20,5,.18)}
 /* Clear glass (no blur) for everything else that sits on the page: see-through, bright rim, light catching the top edge */
 .card,.hero,.hero-mini,.ex-box,.ex-card,.compose-bar,.compose,.invite-btn,.icon-btn,.ab,.pb.n,.btn:not(.pri):not(.danger):not(.wa-btn):not(.x-btn):not(.snap-btn):not(.ig-btn),.tr-dd,.app-box,.end-box,.empty-box,.mini,.plan,.inp,.chip:not(.ok):not(.mine):not(.demo),.c-side .badge,.drawer,.demand{
@@ -729,7 +729,8 @@ h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
 .hdr{border-width:0 0 1px;border-bottom-color:var(--glass-line);box-shadow:inset 0 -1px 0 var(--glass-lo)}
 body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .bnav{border-width:1px 0 0}
-@media (max-width:760px){.bnav{background:var(--glass)}}
+/* Phone bar: clear glass too (only the top bar keeps the frosted look) */
+@media (max-width:760px){.bnav{background:var(--clear);border-top:1px solid var(--clear-rim);box-shadow:var(--clear-sh);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .sheet{border-radius:24px}
 /* Brand: name in the visitor's language, with "Tamanna" in English beside it */
 .logo,.logo svg{width:36px;height:36px}
@@ -1120,7 +1121,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011217',LOADING={};
+const LANGV='202612011220',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
