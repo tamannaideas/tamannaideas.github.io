@@ -907,7 +907,7 @@ select option{background:var(--surface);color:var(--fg)}
  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 50%,rgba(255,255,255,.08));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),
   inset 0 14px 22px -16px rgba(255,255,255,.35),inset 0 -16px 24px -18px rgba(0,0,0,.45),inset 12px 0 20px -18px rgba(255,255,255,.18),inset -12px 0 20px -18px rgba(0,0,0,.25)}
-@media (hover:hover){html.lg .card:hover::before{-webkit-backdrop-filter:url(#lgCardEdge) saturate(170%);backdrop-filter:url(#lgCardEdge) saturate(170%)}}
+html.lg .card.lens-on::before{-webkit-backdrop-filter:var(--lens) saturate(170%);backdrop-filter:var(--lens) saturate(170%)}
 /* ::after shows two parts only: the centre (14px in from the edge) and the outer 1.5px rim line; the 14px ring between
    them is left to the lens layer underneath */
 /* The flat centre is its own rounded panel 20px in from the edge, with soft corners of its own
@@ -932,9 +932,9 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 :root{--dots:rgba(60,35,10,.10);--glow-c:rgba(214,128,60,.12)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,196,150,.09)}}
 :root[data-theme="dark"]{--dots:rgba(255,196,150,.09)}
-/* Speed: card masks are only needed while the lens is on (card under the mouse). Other cards drop them, so 24 masked
+/* Speed: card masks are only needed while the lens is on (cards on screen). Other cards drop them, so 24 masked
    layers are not recomputed on every scroll step. Without a mask the centre tint simply stays inside its content box. */
-.card:not(:hover)::before,.card:not(:hover)::after{-webkit-mask:none;mask:none}
+.card:not(.lens-on)::before{-webkit-mask:none;mask:none}
 /* The little step animations in the welcome block play twice, then rest (they used to loop forever and kept the page busy) */
 .story .ic,.hm-steps span{animation-iteration-count:2!important}
 /* Install-the-app box */
@@ -1261,7 +1261,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011346',LOADING={};
+const LANGV='202612011349',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1651,10 +1651,30 @@ function applyLens(el,fid){
  im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
  f.querySelector('feDisplacementMap').setAttribute('scale',(0.7*w).toFixed(1)); /* max pull = 0.35w -> ~3x at the very edge */
 }
-document.addEventListener('mouseover',e=>{if(!CAN_HOVER_LENS.matches)return;const c=e.target.closest&&e.target.closest('.card');if(c)applyLens(c,'lgCardEdge')},{passive:true});
-const CAN_HOVER_LENS=matchMedia('(hover:hover) and (pointer:fine)');
+/* Card rims: every card that is on screen gets its own lens filter (one per card size, cached), so the background dots
+   bend at the edges while scrolling. Cards off screen drop it, so only the 2-6 visible cards ever run a lens. */
+const CARD_LENS=new Map();
+function cardLensId(card){
+ const W=Math.round(card.offsetWidth),H=Math.round(card.offsetHeight);if(W<40||H<40)return null;
+ const id='lgCE'+W+'x'+H;if(CARD_LENS.has(id))return id;
+ const base=document.getElementById('lgCardEdge');if(!base)return null;
+ const f=base.cloneNode(true);f.id=id;f.removeAttribute('data-key');base.parentNode.appendChild(f);
+ const w=Math.min(LENS_RING.lgCardEdge,Math.floor(Math.min(W,H)/3)),im=f.querySelectorAll('feImage');
+ im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
+ f.querySelector('feDisplacementMap').setAttribute('scale',(0.7*w).toFixed(1));
+ CARD_LENS.set(id,f);
+ if(CARD_LENS.size>40){const [k,old]=CARD_LENS.entries().next().value;old.remove();CARD_LENS.delete(k)}
+ return id;
+}
+const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const c=e.target;
+ if(e.isIntersecting){const id=cardLensId(c);if(id){c.style.setProperty('--lens','url(#'+id+')');c.classList.add('lens-on')}}
+ else c.classList.remove('lens-on')}}):null;
+const LENS_SEEN=new WeakSet();
+function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll('.card').forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c)}})}
+window.addEventListener('load',watchCardLens);
 /* Panels that open on demand get their lens map when they appear */
 new MutationObserver(()=>{
+ watchCardLens();
  const lp=document.querySelector('.lang-pop'),gp=document.querySelector('.gs-panel');
  if(gp)applyLens(gp,'lgPop');else if(lp)applyLens(lp,'lgPop');
  const sh=document.querySelector('#modal:not([hidden]) .sheet');if(sh)applyLens(sh,'lgSheet');
