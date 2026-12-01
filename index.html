@@ -1076,6 +1076,24 @@ body{padding-top:env(safe-area-inset-top,0px)}
 .acct .btn:not(.pri){background:color-mix(in srgb,var(--surface) 55%,transparent)}
 /* "Recover an idea with its key": same see-through card as the rest of the page, not a near-black box */
 .recover-box{background:var(--clear)!important;border:1px solid color-mix(in srgb,var(--wish) 45%,var(--line))!important;box-shadow:var(--sh-card)}
+/* Night-friendly dark mode on phones: darker background, much softer orange glow, dimmer text and buttons,
+   so the screen stays easy on the eyes in a dark room (ideas often come right before sleep) */
+@media (max-width:760px){
+ @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0E0C0A;--surface:#161310;--surface-2:#1D1916;--fg:#DCD4C8;--muted:#8E8579;--line:#2A2520;
+ --pri:#CFC6B8;--on-pri:#0E0C0A;--pri-soft:#211C18;
+ --wish:#A86E40;--wish-ink:#D49A6A;--wish-soft:#24180F;--like:#5E9A7B;--dislike:#C06A5E;
+ --glow-a:rgba(200,135,79,.13);--glow-b:rgba(232,150,92,.06);--glow-c:rgba(178,107,58,.06);--dots:rgba(255,196,150,.07);
+ --glass:rgba(20,17,14,.6);--glass-rim:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.10);--glass-lo:rgba(255,255,255,.03);
+ --clear:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.005));--clear-warm:linear-gradient(160deg,rgba(200,135,79,.07),rgba(200,135,79,.015));
+ --clear-rim:rgba(255,255,255,.08);--pop-glass:rgba(16,13,11,.75);--pop-solid:rgba(18,15,13,.96);--hero-glass:rgba(38,26,17,.5);--glass-warm:rgba(28,19,13,.25)}}
+ :root[data-theme="dark"]{--bg:#0E0C0A;--surface:#161310;--surface-2:#1D1916;--fg:#DCD4C8;--muted:#8E8579;--line:#2A2520;
+ --pri:#CFC6B8;--on-pri:#0E0C0A;--pri-soft:#211C18;
+ --wish:#A86E40;--wish-ink:#D49A6A;--wish-soft:#24180F;--like:#5E9A7B;--dislike:#C06A5E;
+ --glow-a:rgba(200,135,79,.13);--glow-b:rgba(232,150,92,.06);--glow-c:rgba(178,107,58,.06);--dots:rgba(255,196,150,.07);
+ --glass:rgba(20,17,14,.6);--glass-rim:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.10);--glass-lo:rgba(255,255,255,.03);
+ --clear:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.005));--clear-warm:linear-gradient(160deg,rgba(200,135,79,.07),rgba(200,135,79,.015));
+ --clear-rim:rgba(255,255,255,.08);--pop-glass:rgba(16,13,11,.75);--pop-solid:rgba(18,15,13,.96);--hero-glass:rgba(38,26,17,.5);--glass-warm:rgba(28,19,13,.25)}
+}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1395,7 +1413,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012010',LOADING={};
+const LANGV='202612012015',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
