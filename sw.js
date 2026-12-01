@@ -1,7 +1,7 @@
 /* Tamanna app worker: lets the installed app open fast and still show the last page on a weak connection.
    Pages and language files: network first, saved copy as fallback. Icons and fonts: saved copy first.
    Never touches the database, sign-in or payment calls (other origins and non-GET requests pass straight through). */
-const V = 'tm-202612011159';
+const V = 'tm-202612011202';
 const SHELL = ['/', '/icons/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
@@ -26,7 +26,8 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  e.respondWith(fetch(r).then(res => {
+  /* no-cache: always ask the server (cheap 304 when unchanged), so a new version shows up right after it is published */
+  e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => {
     if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); }
     return res;
   }).catch(() => caches.match(r).then(hit => hit || (r.mode === 'navigate' ? caches.match('/') : undefined))));
