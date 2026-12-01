@@ -915,22 +915,25 @@ select option{background:var(--surface);color:var(--fg)}
  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 50%,rgba(255,255,255,.08));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),
   inset 0 14px 22px -16px rgba(255,255,255,.35),inset 0 -16px 24px -18px rgba(0,0,0,.45),inset 12px 0 20px -18px rgba(255,255,255,.18),inset -12px 0 20px -18px rgba(0,0,0,.25)}
-/* Edge lens strips (added by script to glass boxes on screen): four thin bands along the edges that bend the dots behind.
-   They sit under the box's own content and under the card's centre panel, and stay on while scrolling. */
-html.lg :is(.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box){position:relative;isolation:isolate}
+/* Full glass layer (added by script to glass boxes on screen): bends, magnifies and splits the colours of what is behind
+   the whole box, like the language panel. It sits under the box's own content. */
+html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box){position:relative;isolation:isolate}
 .lz{position:absolute;display:block;pointer-events:none;z-index:-1}
-.lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(170%);backdrop-filter:var(--lz) saturate(170%)}
-/* card strips overlap at the corners: with a colour boost on top, the place where one strip ends showed as a small step
-   through the other. Without it the picture passes unchanged wherever the glass does not bend, so no strip edge can show */
-.card.lens-on>.lz{-webkit-backdrop-filter:var(--lz);backdrop-filter:var(--lz)}
-.lz-t,.lz-b{left:0;right:0;height:var(--lzH,36px)}
-.lz-t{top:0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
-.lz-b{bottom:0;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}
-.lz-l,.lz-r{top:0;bottom:0;width:var(--lzW,22px)}
-.lz-l{left:0}.lz-r{right:0}
-.lz-l{border-radius:inherit;border-top-right-radius:0;border-bottom-right-radius:0}
-.lz-r{border-radius:inherit;border-top-left-radius:0;border-bottom-left-radius:0}
+.lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(190%);backdrop-filter:var(--lz) saturate(190%)}
 .lz-a{inset:0;border-radius:inherit}
+/* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
+:root{--glass-warm:rgba(255,246,236,.50);--hero-glass:rgba(236,190,148,.42)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.50);--hero-glass:rgba(74,42,20,.46)}}
+:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.50);--hero-glass:rgba(74,42,20,.46)}
+/* Cards: the whole card is the glass. The inner panel is gone; its rim light moves to the outer edge. */
+html.lg .card::before{background:none!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important}
+html.lg .card::after{inset:0!important;border-radius:inherit!important;background:var(--glass-warm)!important;
+ box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.6),inset -1.5px -1.5px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.08),
+  inset 8px 8px 18px -12px rgba(255,255,255,.35),inset -10px -10px 20px -12px rgba(0,0,0,.35)!important}
+/* the floating "would you want this?" box inside a card is glass too */
+html.lg .poll{background:var(--glass-warm)!important}
+/* the welcome block */
+html.lg .hero{background:var(--hero-glass)!important}
 /* ::after shows two parts only: the centre (14px in from the edge) and the outer 1.5px rim line; the 14px ring between
    them is left to the lens layer underneath */
 /* The flat centre is its own rounded panel 20px in from the edge, with soft corners of its own
@@ -1301,7 +1304,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011459',LOADING={};
+const LANGV='202612011505',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1691,48 +1694,36 @@ function applyLens(el,fid){
  im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
  f.querySelector('feDisplacementMap').setAttribute('scale',(0.7*w).toFixed(1)); /* max pull = 0.35w -> ~3x at the very edge */
 }
-/* Edge lenses on every glass box that sits on the dotted background (idea cards, the "what product do you wish existed?" bar,
-   invite, the folded welcome strip, the examples box...). Each box on screen gets four thin strips along its edges
-   (top, bottom, left, right). Only those strips bend the picture, never the whole box: bending a whole card cost
-   ~21 fps while scrolling, the strips keep ~56 fps, so the lens can stay on all the time, scrolling included.
-   One filter per strip size, cached; boxes off screen switch their strips off. */
-const LENS_HOSTS='.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box';
+/* Full liquid glass on every glass box that sits on the dotted background (idea cards, the floating "would you want this?"
+   box inside each card, the welcome block, the "what product do you wish existed?" bar, invite, examples box...).
+   Same recipe as the language panel the user picked as the model: one lens layer over the whole box that bends and
+   magnifies what is behind it towards the edges, a light blur, and a red/blue split (chromatic aberration) everywhere.
+   The user chose this look always, also while scrolling, knowing it costs speed (about 25 fps instead of 45 when scrolling).
+   One filter per box size, cached; boxes off screen switch their lens off. */
+const LENS_HOSTS='.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box';
 const LZ_FILTERS=new Map();
-function lzFilter(kind,W,H,w){
- const id='lz'+kind+W+'x'+H+'w'+w;if(LZ_FILTERS.has(id))return id;
- const base=document.getElementById('lgCardEdge');if(!base)return null;
+function lzFilter(W,H,w){
+ const id='lzp'+W+'x'+H+'w'+w;if(LZ_FILTERS.has(id))return id;
+ const base=document.getElementById('lgPop');if(!base)return null;
  const f=base.cloneNode(true);f.id=id;f.removeAttribute('data-key');base.parentNode.appendChild(f);
  const im=f.querySelectorAll('feImage');
- const xm=kind==='l'?'start':kind==='r'?'end':'both',ym=kind==='t'?'start':kind==='b'?'end':kind==='a'?'both':'none';
- /* card strips: top/bottom bend only up-down, sides only left-right. The sides run the full height over the top and bottom
-    strips, so at a corner the two bends stack (as real glass does) and there is no joint line where strips meet */
- const xm2=kind==='t'||kind==='b'?'none':xm;
- im[0].setAttribute('href',lensStrip(W,w,true,xm2));im[1].setAttribute('href',lensStrip(H,w,false,ym));
- /* red, green and blue bend by slightly different amounts, so the colours split only where the glass bends (the rim);
-    the old fixed 1px red/blue shift also showed a yellow and a blue line along every box edge */
- f.querySelectorAll('feDisplacementMap').forEach(d=>d.setAttribute('scale',(0.7*w*(+d.dataset.k||1)).toFixed(2)));
+ im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
+ f.querySelectorAll('feDisplacementMap').forEach(d=>d.setAttribute('scale',(0.8*w).toFixed(1))); /* a bit stronger than the panel */
+ f.querySelectorAll('feOffset').forEach(o=>o.setAttribute('dx',(+o.getAttribute('dx')>0?1:-1)*1.8)); /* wider colour split */
  LZ_FILTERS.set(id,f);
  if(LZ_FILTERS.size>80){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
  return id;
 }
 function lensOn(host){
  const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<40||H<30)return;
- const card=host.classList.contains('card'),w=Math.max(6,Math.min(20,Math.floor(Math.min(W,H)/3)));
- /* a closed <details> only draws its <summary>, so the strips go inside the summary (still placed against the box) */
+ const w=Math.max(8,Math.min(28,Math.floor(Math.min(W,H)/3)));
+ /* a closed <details> only draws its <summary>, so the lens layer goes inside the summary (still placed against the box) */
  const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
- /* Cards: four strips exactly as wide as the rim (20px), so where a strip ends is hidden by the edge of the centre panel.
-    Other boxes have no centre panel, so any strip edge showed as a line across them: they get one lens layer over the
-    whole box instead (they are small, so it stays cheap). */
- const want=card?4:1;let z=box.querySelectorAll(':scope>.lz');
- if(z.length!==want){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin',card?'<i class="lz lz-t" aria-hidden="true"></i><i class="lz lz-b" aria-hidden="true"></i><i class="lz lz-l" aria-hidden="true"></i><i class="lz lz-r" aria-hidden="true"></i>':'<i class="lz lz-a" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
- /* every strip edge must end under the card's inner panel (20px in, corners rounded 14px): the side strips are 22px wide,
-    the top/bottom strips 36px tall so they also fill the gap left where the panel's corner curves (that gap showed a short dark line) */
- const TW=22,TH=36;host.style.setProperty('--lzW',TW+'px');host.style.setProperty('--lzH',TH+'px');
- const ids=card?{t:lzFilter('t',W,TH,w),b:lzFilter('b',W,TH,w),l:lzFilter('l',TW,H,w),r:lzFilter('r',TW,H,w)}:{a:lzFilter('a',W,H,w)};
- z.forEach(e=>{const k=e.className.match(/lz-(\w)/)[1];if(ids[k])e.style.setProperty('--lz','url(#'+ids[k]+')')});
+ let z=box.querySelectorAll(':scope>.lz');
+ if(z.length!==1||!z[0].classList.contains('lz-a')){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin','<i class="lz lz-a" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
+ const id=lzFilter(W,H,w);if(id)z[0].style.setProperty('--lz','url(#'+id+')');
  host.classList.add('lens-on');
-}
-const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const c=e.target;
+}const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const c=e.target;
  if(e.isIntersecting)lensOn(c);else c.classList.remove('lens-on')}}):null;
 const LENS_SEEN=new WeakSet();
 /* a box that changes size (the examples box opening, a card's text growing) gets strips cut to its new size */
