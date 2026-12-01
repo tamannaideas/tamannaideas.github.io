@@ -1001,7 +1001,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612010449',LOADING={};
+const LANGV='202612010534',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1413,6 +1413,8 @@ function examplesHTML(){let d=S.ideas.filter(i=>i.demo);if(!d.length)return '';
  const extra=(i,n)=>tab==='top'?`<span class="ex-meta tnum">#${n+1} · ${fmt(yesN(i))} ${T('wishers')}</span>`:tab==='made'&&i.product?`<span class="ex-meta tnum">${money(i.product.price)} · ${esc(i.product.factory)}</span>`:'';
  return `<section class="ex-box" aria-labelledby="ex-h"><div class="ex-head"><h2 id="ex-h">${T(k+'T')}</h2><p>${T(k+'P')}</p></div><div class="ex-row">${d.map((i,n)=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
   return `<a class="ex-card" href="#idea-${i.id}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<span class="chip demo">🧪 ${T('demoL')}</span><b>${esc(tx(i.title))}</b>${extra(i,n)}<span class="ex-go">${T('exGo')} ${RTL.has(S.me.lang)?'←':'→'}</span></a>`}).join('')}</div></section>`}
+/* Business contact: the WhatsApp number takes messages only */
+const WA_ONLY={ar:'واتساب فقط، بدون مكالمات',en:'WhatsApp only, no calls',nl:'Alleen WhatsApp, niet bellen',zh:'仅限 WhatsApp,不接电话',tr:'Sadece WhatsApp, arama yok',ru:'Только WhatsApp, без звонков',pl:'Tylko WhatsApp, bez połączeń',ur:'صرف واٹس ایپ، کال نہیں',hi:'सिर्फ़ WhatsApp, कॉल नहीं',fil:'WhatsApp lang, walang tawag',es:'Solo WhatsApp, sin llamadas',de:'Nur WhatsApp, keine Anrufe',vi:'Chỉ WhatsApp, không gọi điện',id:'Hanya WhatsApp, tanpa telepon'};
 /* Bottom of the list: the site is new, invite people to share it */
 const endBoxHTML=()=>`<div class="end-box"><b>${T('endT')}</b><p>${T('endP')}</p><button class="btn pri" data-act="invite">${I.share}${T('endBtn')}</button></div>`;
 let io;
@@ -1812,7 +1814,7 @@ function moreHTML(){
  <div class="msec cur-row"><h3>💱 ${T('curL')}</h3><label class="cur-box" title="${esc(curName(myCur()))}"><b>${esc(curSym(myCur()))}</b><span>${myCur()}</span><select id="curSel" aria-label="${T('curL')}"><option value="auto"${S.me.cur?'':' selected'}>${T('curAuto')(autoCur())}</option>${curOptions(S.me.cur||'')}</select></label></div>
  <div class="msec cur-row"><h3>🎨 ${T('themeL')}</h3><div class="seg" role="radiogroup" aria-label="${T('themeL')}">${[['','🖥️',T('themeAuto')],['light','☀️',T('themeLight')],['dark','🌙',T('themeDark')]].map(([v,ic,n])=>`<button role="radio" aria-checked="${(S.me.theme||'')===v}" class="${(S.me.theme||'')===v?'on':''}" data-act="theme" data-v="${v}" title="${n}">${ic} ${n}</button>`).join('')}</div></div>
  ${LIVE?`<div class="msec"><h3>📣 ${T('referT')}</h3><p class="muted" style="font-size:13px">${T('referShort')}</p><button class="btn sm pri" data-act="refer">${T('referOpen')}</button></div>`:''}
- <div class="msec"><div class="row">${LIVE?`<button class="btn sm" data-act="verify-open">🔎 ${T('vCheck')}</button>`:''}<button class="btn sm" data-act="terms">📄 ${T('termsL')}</button></div><p class="muted biz-line" dir="ltr">Tamanna · KVK 42235555 · <a class="link" href="mailto:alwsabi1@hotmail.com">alwsabi1@hotmail.com</a></p></div>
+ <div class="msec"><div class="row">${LIVE?`<button class="btn sm" data-act="verify-open">🔎 ${T('vCheck')}</button>`:''}<button class="btn sm" data-act="terms">📄 ${T('termsL')}</button></div><p class="muted biz-line" dir="ltr">Tamanna Ideas · KVK 42235555 · <a class="link" href="mailto:alwsabi1@hotmail.com">alwsabi1@hotmail.com</a><br><a class="link" href="https://wa.me/31686122445" target="_blank" rel="noopener">WhatsApp +31 6 86122445</a> · <span dir="auto">${WA_ONLY[S.me.lang]||WA_ONLY.en}</span></p></div>
  <div class="msec"><h3>${T('contactT')}</h3>
   <div class="contact"><span class="contact-l">${T('igL')}</span><a class="link" href="https://www.instagram.com/ahmedalwsabi/" target="_blank" rel="noopener noreferrer" dir="ltr">@ahmedalwsabi ↗</a></div>
   <div class="contact"><span class="contact-l">${T('mailL')}</span><code dir="ltr">alwsabi1@hotmail.com</code><button class="btn sm ghost" data-act="copy" data-t="alwsabi1@hotmail.com">${I.copy}${T('copy')}</button></div></div>
