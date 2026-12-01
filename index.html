@@ -672,7 +672,7 @@ details.fld summary{cursor:pointer;color:var(--pri)}
 .lang-pop button:hover{background:var(--surface-2)}
 .lang-pop button.on{background:var(--pri-soft);color:var(--pri)}
 .lang-pop button small{font-weight:600;color:var(--muted);font-size:11px}
-.lang-pop .timer{height:3px;border-radius:3px;background:var(--wish);margin:6px 8px 2px;transform-origin:left center;animation:shrink 10s linear forwards}
+.lang-pop .timer{height:3px;border-radius:3px;background:var(--wish);margin:6px 8px 2px;transform-origin:left center;animation:shrink 5s linear forwards}
 @keyframes shrink{to{transform:scaleX(0)}}
 /* Idea page + similar ideas */
 .c-title a{color:inherit;text-decoration:none}
@@ -729,6 +729,14 @@ h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
 .hdr{border-width:0 0 1px;border-bottom-color:var(--glass-line);box-shadow:inset 0 -1px 0 var(--glass-lo)}
 body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .bnav{border-width:1px 0 0}
+/* Language panel: iPhone-style glass, see-through with the lightest touch of blur so the list stays readable */
+.lang-pop{background:var(--pop-glass);-webkit-backdrop-filter:blur(3.5px) saturate(190%);backdrop-filter:blur(3.5px) saturate(190%);border:1px solid var(--clear-rim);border-radius:20px;box-shadow:var(--clear-sh),0 18px 40px -18px rgba(0,0,0,.45);padding:10px}
+.lang-pop button{border-radius:12px}
+.lang-pop button:hover{background:var(--clear)}
+.lang-pop button.on{background:var(--wish-soft);color:var(--wish-ink)}
+:root{--pop-glass:rgba(255,255,255,.62)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pop-glass:rgba(24,20,17,.64)}}
+:root[data-theme="dark"]{--pop-glass:rgba(24,20,17,.64)}
 /* Phone bar: clear glass too (only the top bar keeps the frosted look) */
 @media (max-width:760px){.bnav{background:var(--clear);border-top:1px solid var(--clear-rim);box-shadow:var(--clear-sh);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .sheet{border-radius:24px}
@@ -1121,7 +1129,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011220',LOADING={};
+const LANGV='202612011227',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1486,7 +1494,11 @@ const heroStats=()=>LIVE&&STATS?T('heroStats')(fmt(STATS.ideas),fmt(STATS.wishes
 /* The animated 4-step story (idea → post → factory → everyone happy). Shown open at the start of every visit, then folds; also opens the explainer. */
 /* Swap only the hero block, so the composer and feed below keep their state */
 function repaintHero(){const el=document.querySelector('#view .hero, #view .hero-mini');if(el)el.outerHTML=heroHTML()}
-function endPeek(){clearTimeout(UI.peekT);if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}}
+/* Laptop/desktop (real mouse): hovering the folded strip opens the welcome block, moving the mouse away folds it again */
+const CAN_HOVER=matchMedia('(hover:hover) and (pointer:fine)');
+document.addEventListener('mouseover',e=>{if(!CAN_HOVER.matches||UI.heroPeek||UI.view!=='feed')return;if(e.target.closest&&e.target.closest('.hero-mini')){UI.heroPeek=true;UI.heroHover=true;clearTimeout(UI.peekT);repaintHero()}});
+document.addEventListener('mouseout',e=>{if(!UI.heroHover)return;const h=e.target.closest&&e.target.closest('.hero');if(h&&!h.contains(e.relatedTarget)){UI.heroHover=false;endPeek()}});
+function endPeek(){clearTimeout(UI.peekT);UI.heroHover=false;if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}}
 const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.heart];return `<ol class="story">${st.map((s,k)=>`<li style="--k:${k}"><span class="ic">${ic[k]}</span><span>${s}</span></li>`).join('')}</ol>`};
 function heroHTML(){
  /* Every visit opens with the full welcome block; it folds into a one-line strip by itself after 15 seconds (or when tapped).
