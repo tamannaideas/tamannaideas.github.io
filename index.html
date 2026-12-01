@@ -817,6 +817,13 @@ select option{background:var(--surface);color:var(--fg)}
 /* Brand: name in the visitor's language, with "Tamanna" in English beside it */
 .logo,.logo svg{width:36px;height:36px}
 .logo svg{border-radius:10px;box-shadow:0 4px 14px -6px rgba(196,116,51,.7)}
+/* The logo floats on its own like the other icons: on hover it lifts and grows a little, with a deeper glow under it */
+.logo{transition:transform .25s cubic-bezier(.2,.9,.25,1)}
+.logo svg{transition:box-shadow .25s cubic-bezier(.2,.9,.25,1)}
+@media (hover:hover){.brand:hover .logo{transform:translateY(-3px) scale(1.12) rotate(-4deg)}
+ .brand:hover .logo svg{box-shadow:0 12px 24px -8px rgba(196,116,51,.75),0 4px 10px -4px rgba(0,0,0,.5)}}
+.brand:active .logo{transform:translateY(-1px) scale(1.04)}
+@media (prefers-reduced-motion:reduce){.logo{transition:none}.brand:hover .logo{transform:none}}
 .brand{gap:10px}
 .brand b{font-size:21px;font-weight:700}
 .brand small{font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--muted);margin-top:2px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
@@ -1280,7 +1287,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011421',LOADING={};
+const LANGV='202612011424',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
