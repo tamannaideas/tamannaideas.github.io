@@ -974,6 +974,8 @@ html.lg .hero{background:var(--hero-glass)!important}
 /* A faint fixed dot pattern behind everything, so the lens at the card rims is visible while scrolling */
 /* Glows and dots sit on one fixed layer of their own: the browser paints it once instead of repainting a fixed background on every scroll step */
 body{background:var(--bg)!important}
+/* once the page has drawn its own full-resolution background picture (see paintBg), it replaces the CSS gradients */
+html.bgimg::before{background:var(--bgimg) 0 0/100% 100% no-repeat!important}
 html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:var(--grain),radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(1000px 620px at 88% -8%,var(--glow-a) 0%,color-mix(in srgb,var(--glow-a) 86%,transparent) 9.4%,color-mix(in srgb,var(--glow-a) 68%,transparent) 18.7%,color-mix(in srgb,var(--glow-a) 50%,transparent) 28.1%,color-mix(in srgb,var(--glow-a) 33%,transparent) 37.4%,color-mix(in srgb,var(--glow-a) 19%,transparent) 46.8%,color-mix(in srgb,var(--glow-a) 9%,transparent) 56.2%,color-mix(in srgb,var(--glow-a) 3%,transparent) 65.5%,transparent 78%),radial-gradient(820px 560px at 6% 4%,var(--glow-b) 0%,color-mix(in srgb,var(--glow-b) 86%,transparent) 9.6%,color-mix(in srgb,var(--glow-b) 68%,transparent) 19.2%,color-mix(in srgb,var(--glow-b) 50%,transparent) 28.8%,color-mix(in srgb,var(--glow-b) 33%,transparent) 38.4%,color-mix(in srgb,var(--glow-b) 19%,transparent) 48%,color-mix(in srgb,var(--glow-b) 9%,transparent) 57.6%,color-mix(in srgb,var(--glow-b) 3%,transparent) 67.2%,transparent 80%),radial-gradient(900px 700px at 20% 105%,var(--glow-c,transparent) 0%,color-mix(in srgb,var(--glow-c,transparent) 86%,transparent) 9.4%,color-mix(in srgb,var(--glow-c,transparent) 68%,transparent) 18.7%,color-mix(in srgb,var(--glow-c,transparent) 50%,transparent) 28.1%,color-mix(in srgb,var(--glow-c,transparent) 33%,transparent) 37.4%,color-mix(in srgb,var(--glow-c,transparent) 19%,transparent) 46.8%,color-mix(in srgb,var(--glow-c,transparent) 9%,transparent) 56.2%,color-mix(in srgb,var(--glow-c,transparent) 3%,transparent) 65.5%,transparent 78%),radial-gradient(700px 600px at 100% 60%,var(--glow-c,transparent) 0%,color-mix(in srgb,var(--glow-c,transparent) 86%,transparent) 9.4%,color-mix(in srgb,var(--glow-c,transparent) 68%,transparent) 18.7%,color-mix(in srgb,var(--glow-c,transparent) 50%,transparent) 28.1%,color-mix(in srgb,var(--glow-c,transparent) 33%,transparent) 37.4%,color-mix(in srgb,var(--glow-c,transparent) 19%,transparent) 46.8%,color-mix(in srgb,var(--glow-c,transparent) 9%,transparent) 56.2%,color-mix(in srgb,var(--glow-c,transparent) 3%,transparent) 65.5%,transparent 78%)}
 :root{--dots:rgba(60,35,10,.10);--glow-c:rgba(214,128,60,.18);
@@ -1320,7 +1322,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011617',LOADING={};
+const LANGV='202612011620',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1781,6 +1783,37 @@ const LENS_SEEN=new WeakSet();
 const LENS_RO='ResizeObserver' in window?new ResizeObserver(es=>{for(const e of es){const c=e.target;if(c.classList.contains('lens-on'))lensOn(c)}}):null;
 function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll(LENS_HOSTS).forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c);LENS_RO&&LENS_RO.observe(c)}})}
 window.addEventListener('load',watchCardLens);
+/* Background picture drawn at the screen's real resolution: the four orange glows computed pixel by pixel with the same
+   smooth fade as before (no browser gradient speckle), a 1-level invisible dither so no colour steps appear, and the dot
+   grid drawn as clean round dots. Redrawn when the window size or the light/dark theme changes. */
+const BG_GLOWS=[[1000,620,.88,-.08,'--glow-a',.78],[820,560,.06,.04,'--glow-b',.80],[900,700,.20,1.05,'--glow-c',.78],[700,600,1,.60,'--glow-c',.78]];
+const BG_EASE=[[0,1],[.12,.86],[.24,.68],[.36,.5],[.48,.33],[.6,.19],[.72,.09],[.84,.03],[1,0]];
+function bgEase(t){if(t>=1)return 0;for(let i=1;i<BG_EASE.length;i++){const[a,va]=BG_EASE[i-1],[b,vb]=BG_EASE[i];if(t<=b)return va+(vb-va)*(t-a)/(b-a)}return 0}
+function bgColor(s){s=(s||'').trim();let m=s.match(/^#([0-9a-f]{6})$/i);if(m){const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255,1]}
+ m=s.match(/rgba?\(([^)]+)\)/i);if(m){const p=m[1].split(',').map(x=>parseFloat(x));return[p[0],p[1],p[2],p[3]==null?1:p[3]]}return null}
+let bgUrl=null,bgTimer=0,bgKey='';
+function paintBg(){
+ try{
+  const d=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight,w=Math.round(W*d),h=Math.round(H*d);
+  if(w*h>9e6||w<50||h<50)return;
+  const cs=getComputedStyle(document.documentElement),bg=bgColor(cs.getPropertyValue('--bg')),dots=bgColor(cs.getPropertyValue('--dots'));
+  const gl=BG_GLOWS.map(([rx,ry,cx,cy,v,end])=>({rx:rx*d,ry:ry*d,cx:cx*w,cy:cy*h,end,c:bgColor(cs.getPropertyValue(v))})).filter(g=>g.c&&g.c[3]>0);
+  if(!bg)return;
+  const key=[w,h,cs.getPropertyValue('--bg'),cs.getPropertyValue('--dots'),gl.map(g=>g.c.join()).join('|')].join('/');if(key===bgKey)return;bgKey=key;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),img=x.createImageData(w,h),px=img.data;
+  for(let y=0;y<h;y++){for(let i=0;i<w;i++){let r=bg[0],g=bg[1],b=bg[2];
+   for(const o of gl){const dx=(i-o.cx)/o.rx,dy=(y-o.cy)/o.ry,t=Math.sqrt(dx*dx+dy*dy)/o.end;if(t>=1)continue;const a=o.c[3]*bgEase(t);r+=(o.c[0]-r)*a;g+=(o.c[1]-g)*a;b+=(o.c[2]-b)*a}
+   const q=(y*w+i)*4,n=Math.random()-.5;px[q]=r+n;px[q+1]=g+n;px[q+2]=b+n;px[q+3]=255}}
+  x.putImageData(img,0,0);
+  if(dots){x.fillStyle=`rgba(${dots[0]},${dots[1]},${dots[2]},${dots[3]})`;const s=22*d,rad=1.15*d;x.beginPath();
+   for(let y=d;y<h+s;y+=s)for(let i=d;i<w+s;i+=s){x.moveTo(i+rad,y);x.arc(i,y,rad,0,Math.PI*2)}x.fill()}
+  c.toBlob(bl=>{if(!bl)return;const u=URL.createObjectURL(bl);document.documentElement.style.setProperty('--bgimg','url('+u+')');document.documentElement.classList.add('bgimg');if(bgUrl)setTimeout(((o)=>()=>URL.revokeObjectURL(o))(bgUrl),2000);bgUrl=u},'image/png');
+ }catch(e){}
+}
+function paintBgSoon(){clearTimeout(bgTimer);bgTimer=setTimeout(()=>(window.requestIdleCallback||setTimeout)(paintBg),250)}
+window.addEventListener('load',paintBgSoon);window.addEventListener('resize',paintBgSoon);
+new MutationObserver(paintBgSoon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paintBgSoon);
 /* Panels that open on demand get their lens map when they appear */
 new MutationObserver(()=>{
  watchCardLens();
