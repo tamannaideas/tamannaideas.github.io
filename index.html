@@ -929,10 +929,10 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
 .poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(130%);backdrop-filter:var(--lz) saturate(130%)}
 /* the welcome block's tint is more colourful than the cards', so its glass effect gets a matching colour boost */
-.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(200%);backdrop-filter:var(--lz) saturate(200%)}
+.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(150%);backdrop-filter:var(--lz) saturate(150%)}
 /* dark mode */
-:root[data-theme="dark"] .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(180%);backdrop-filter:var(--lz) saturate(180%)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(180%);backdrop-filter:var(--lz) saturate(180%)}}
+:root[data-theme="dark"] .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(140%);backdrop-filter:var(--lz) saturate(140%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(140%);backdrop-filter:var(--lz) saturate(140%)}}
 .hero{transition:background-color .45s ease}
 .lz-a{inset:0;border-radius:inherit}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
@@ -1322,7 +1322,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011620',LOADING={};
+const LANGV='202612011626',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1750,7 +1750,7 @@ function lzFilter(W,H,w){
   '<feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="rgb"/>'+
   /* colour boost for the rainbow only: amplify the difference between the split picture and the plain one (2.6x).
      Flat areas (the orange glows behind) have no difference and keep their own calm colour */
-  '<feComposite in="rgb" in2="dg" operator="arithmetic" k2="2.6" k3="-1.6" result="vivid"/>'+
+  '<feComposite in="rgb" in2="dg" operator="arithmetic" k2="1.5" k3="-.5" result="vivid"/>'+
   '<feGaussianBlur in="vivid" stdDeviation="0.5"/>';
  defs.parentNode.appendChild(f);
  LZ_FILTERS.set(id,f);
@@ -1760,7 +1760,7 @@ function lzFilter(W,H,w){
 function lensOn(host){
  const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<24||H<24)return;
  /* a wide bending edge (up to 70px, about three rows of dots) so the bend is easy to see on the sparse dot pattern */
- const w=Math.max(6,Math.min(110,Math.floor(Math.min(W,H)/3))); /* wider band: dots get pulled longer towards the edges */
+ const w=Math.max(6,Math.min(80,Math.floor(Math.min(W,H)/3))); /* wider band: dots get pulled longer towards the edges */
  /* a closed <details> only draws its <summary>, so the lens layer goes inside the summary (still placed against the box) */
  const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
  let z=box.querySelectorAll(':scope>.lz');
@@ -1811,9 +1811,10 @@ function paintBg(){
  }catch(e){}
 }
 function paintBgSoon(){clearTimeout(bgTimer);bgTimer=setTimeout(()=>(window.requestIdleCallback||setTimeout)(paintBg),250)}
-window.addEventListener('load',paintBgSoon);window.addEventListener('resize',paintBgSoon);
+/* switched off: on the user's screen the drawn picture looked less smooth than the browser's own gradients */
+if(false){window.addEventListener('load',paintBgSoon);window.addEventListener('resize',paintBgSoon);
 new MutationObserver(paintBgSoon).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paintBgSoon);
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',paintBgSoon);}
 /* Panels that open on demand get their lens map when they appear */
 new MutationObserver(()=>{
  watchCardLens();
