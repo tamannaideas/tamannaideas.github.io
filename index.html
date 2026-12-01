@@ -922,6 +922,9 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 /* the glass fades in when it switches on (a box that just opened used to jump from plain colour to glass in one frame) */
 .lens-on .lz{opacity:1}
 .lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(180%);backdrop-filter:var(--lz) saturate(180%)}
+/* light mode: the pale background hides colour, so the glass gets a stronger colour boost there */
+:root[data-theme="light"] .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(240%);backdrop-filter:var(--lz) saturate(240%)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(240%);backdrop-filter:var(--lz) saturate(240%)}}
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
 .poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(130%);backdrop-filter:var(--lz) saturate(130%)}
 .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(85%);backdrop-filter:var(--lz) saturate(85%)}
@@ -1314,7 +1317,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011540',LOADING={};
+const LANGV='202612011545',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1713,22 +1716,26 @@ function applyLens(el,fid){
 const LENS_HOSTS='.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box,.icon-btn,.ab,.tr-dd';
 const LZ_FILTERS=new Map();
 function lzFilter(W,H,w){
- const id='lzp'+W+'x'+H+'w'+w;if(LZ_FILTERS.has(id))return id;
- const base=document.getElementById('lgPop');if(!base)return null;
- const f=base.cloneNode(true);f.id=id;f.removeAttribute('data-key');base.parentNode.appendChild(f);
- const im=f.querySelectorAll('feImage');
- im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
- f.querySelectorAll('feDisplacementMap').forEach(d=>d.setAttribute('scale',(1.2*w).toFixed(1))); /* a bit stronger than the panel */
- /* no blur here: it smeared the 1px background dots away, so nothing seemed to bend behind the glass */
- f.querySelectorAll('feGaussianBlur').forEach(b=>b.setAttribute('stdDeviation','0'));
- f.querySelectorAll('feOffset').forEach(o=>{
-  o.setAttribute('dx',(+o.getAttribute('dx')>0?1:-1)*3.2); /* wider colour split than the language panel */
-  /* at the box's own left/right edge the shifted colour had nothing to take from and left a solid yellow or cyan line
-     down the whole side. Fill that gap with the same colour unshifted, so the split shows only on what is behind */
-  const res=o.getAttribute('result'),src=o.getAttribute('in');o.setAttribute('result',res+'s');
-  const c=document.createElementNS('http://www.w3.org/2000/svg','feComposite');
-  c.setAttribute('in',res+'s');c.setAttribute('in2',src);c.setAttribute('operator','over');c.setAttribute('result',res);o.after(c);
- });
+ const id='lzq'+W+'x'+H+'w'+w;if(LZ_FILTERS.has(id))return id;
+ const defs=document.getElementById('lgPop');if(!defs)return null;
+ /* Real-glass recipe: the picture behind bends and magnifies towards the edges, and red, green and blue bend by
+    different amounts (red most, blue least). So the rainbow appears only where the glass bends (the edges) and the
+    middle of the box stays clean. A tiny blur at the end smooths the stair-steps the bending leaves on edges. */
+ const S=1.2*w,NS='http://www.w3.org/2000/svg';
+ const f=document.createElementNS(NS,'filter');f.id=id;
+ ['x','y','width','height'].forEach((a,i)=>f.setAttribute(a,['0','0','100%','100%'][i]));f.setAttribute('color-interpolation-filters','sRGB');
+ const img=(h,r)=>`<feImage href="${h}" preserveAspectRatio="none" result="${r}"/>`;
+ const dm=(k,r)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${(S*k).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="${r}"/>`;
+ f.innerHTML=img(lensStrip(W,w,true),'mx')+img(lensStrip(H,w,false),'my')+
+  '<feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="m"/>'+
+  dm(1.3,'dr')+dm(1,'dg')+dm(0.7,'db')+
+  '<feColorMatrix in="dr" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>'+
+  '<feColorMatrix in="dg" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>'+
+  '<feColorMatrix in="db" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>'+
+  '<feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>'+
+  '<feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="rgb"/>'+
+  '<feGaussianBlur in="rgb" stdDeviation="0.5"/>';
+ defs.parentNode.appendChild(f);
  LZ_FILTERS.set(id,f);
  if(LZ_FILTERS.size>200){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
  return id;
