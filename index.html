@@ -983,8 +983,8 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  /* very faint grain (drawn once, tiled): breaks up visible colour steps (banding) in the big soft glows on 8-bit screens */
  /* grain removed: on screen it read as pixelation */
  --grain:linear-gradient(transparent,transparent)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,196,150,.09)}}
-:root[data-theme="dark"]{--dots:rgba(255,196,150,.09)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,196,150,.17)}}
+:root[data-theme="dark"]{--dots:rgba(255,196,150,.17)}
 /* Speed: card masks are only needed while the lens is on (cards on screen). Other cards drop them, so 24 masked
    layers are not recomputed on every scroll step. Without a mask the centre tint simply stays inside its content box. */
 /* No cut-out mask on the lens layer at all: its square-cornered hole showed as a sharp corner next to the rounded centre panel.
@@ -1323,7 +1323,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011643',LOADING={};
+const LANGV='202612011646',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1743,7 +1743,7 @@ function lzFilter(W,H,w,calm){
  const hx=lensStrip(W,w,true),hy=lensStrip(H,w,false);LZ_URLS.set(id,[hx,hy]);
  f.innerHTML=img(hx,'mx')+img(hy,'my')+
   '<feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="m"/>'+
-  dm(1.4,'dr')+dm(1.18,'do')+dm(1,'dg')+dm(0.7,'db')+
+  dm(1.45,'dr')+dm(1.1,'do')+dm(.82,'dg')+dm(.4,'db')+ /* wide spread between the colours = a clearer rainbow at the edges, without boosting anything */
   /* a fourth, orange step between red and green: red comes half from the strongest bend and half from the orange one,
      green takes a part from the orange one, so the warm side of the rainbow runs red -> orange -> yellow-green */
   '<feColorMatrix in="dr" values=".55 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r1"/>'+
@@ -1756,7 +1756,7 @@ function lzFilter(W,H,w,calm){
   /* colour boost for the rainbow only: amplify the difference between the split picture and the plain one (2.6x).
      Flat areas (the orange glows behind) have no difference and keep their own calm colour */
   '<feComposite in="rgb" in2="dg" operator="arithmetic" k2="1" k3="0" result="vivid"/>'+ /* no colour amplification anywhere: it turned the dark glow's faint steps into sharp lines */
-  '<feGaussianBlur in="vivid" stdDeviation="'+(calm?1.6:0.9)+'"/>';
+  '<feGaussianBlur in="vivid" stdDeviation="'+(calm?1.1:0.9)+'"/>';
  defs.parentNode.appendChild(f);
  LZ_FILTERS.set(id,f);
  if(LZ_FILTERS.size>200){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
