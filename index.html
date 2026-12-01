@@ -772,6 +772,13 @@ html.lg .hdr::before{-webkit-backdrop-filter:url(#lgTop) saturate(185%);backdrop
 .card{border:1px solid var(--glass-line);border-radius:22px;box-shadow:var(--sh-card);transition:transform .45s cubic-bezier(.2,.9,.25,1),box-shadow .45s cubic-bezier(.2,.9,.25,1)}
 @media (hover:hover){.card:hover{transform:translateY(-8px) scale(1.012);box-shadow:var(--clear-sh),var(--sh-hover),0 30px 60px -30px rgba(196,116,51,.35)!important}}
 @media (hover:none){.card:active{transform:scale(.985);transition-duration:.15s}}
+/* The "would you wish for it?" box floats on its own: it has its own deeper shadow, stays put while the card lifts behind it,
+   and grows a little when the mouse is on it */
+.poll{position:relative;z-index:1;box-shadow:var(--clear-sh),0 18px 36px -18px rgba(0,0,0,.45)!important;transition:transform .45s cubic-bezier(.2,.9,.25,1),box-shadow .45s cubic-bezier(.2,.9,.25,1)}
+@media (hover:hover){
+ .card:hover .poll{transform:translateY(7.9px) scale(.988)}
+ .card:hover .poll:hover{transform:translateY(2px) scale(1.035);box-shadow:var(--clear-sh),0 28px 50px -20px rgba(0,0,0,.55),0 10px 30px -14px rgba(196,116,51,.45)!important}
+}
 .c-side{border-inline-start:1px solid var(--glass-line)}
 .c-title{font-size:20px;font-weight:700;line-height:1.35}
 .c-title a{color:inherit;text-decoration:none}
@@ -1145,7 +1152,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011246',LOADING={};
+const LANGV='202612011248',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
