@@ -747,6 +747,16 @@ html.lg .hdr::before{-webkit-backdrop-filter:url(#lgTop) saturate(185%);backdrop
 :root{--pop-glass:rgba(255,255,255,.42)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pop-glass:rgba(24,20,17,.42)}}
 :root[data-theme="dark"]{--pop-glass:rgba(24,20,17,.42)}
+/* Everything else that can be glass is glass: menus and choosers in "More", form fields, switches, small info boxes */
+select,.inp,.fld input,.fld textarea,.seg,.cur-box,.keybox,.promo-sum,.pledge.open,.pledge.match,.cms>li,.ai-box,.contact code,.badge,.sug-f input,.end-box,.empty-box{
+ background:var(--clear)!important;border:1px solid var(--clear-rim)!important;box-shadow:var(--clear-sh);-webkit-backdrop-filter:none;backdrop-filter:none}
+select,.inp,.fld input,.fld textarea{border-radius:14px!important}
+.seg{border-radius:14px;padding:4px}
+.seg button{border-radius:11px;transition:background .25s,color .25s}
+.seg button.on{background:var(--wish-soft);color:var(--wish-ink);outline:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+select option{background:var(--surface);color:var(--fg)}
+.fld input:focus,.fld textarea:focus,.inp:focus,select:focus{border-color:var(--wish)!important;box-shadow:var(--clear-sh),0 0 0 3px color-mix(in srgb,var(--wish) 25%,transparent)}
+.msec{border-top-color:var(--clear-rim)}
 /* Phone bar: clear glass too (only the top bar keeps the frosted look) */
 @media (max-width:760px){.bnav{background:var(--clear);border-top:1px solid var(--clear-rim);box-shadow:var(--clear-sh);-webkit-backdrop-filter:none;backdrop-filter:none}}
 .sheet{border-radius:24px}
@@ -1152,7 +1162,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011248',LOADING={};
+const LANGV='202612011251',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
