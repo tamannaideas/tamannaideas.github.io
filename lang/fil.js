@@ -710,5 +710,5 @@ netErr:"Hindi makakonekta. Tingnan ang internet mo at subukan ulit.",
 rateErr:"Naabot mo na ang limit ngayong araw. Subukan ulit bukas.",
 endT:"🌱 Nagsisimula pa lang ang Tamanna…",
 endP:"Habang dumarami ang nagbabahagi at sumasali, lalong nagiging sabik ang mga pabrika na gumawa. Bahagi ka ng kuwento: ibahagi ang site sa mga followers mo at ilapit ang araw na magiging totoong produkto ang mga hiling 😍",
-endBtn:"Ibahagi ang Tamanna"
-};
+endBtn:"Ibahagi ang Tamanna",
+exT:"🧪 Mga halimbawa: paano gumagana ang Tamanna",exP:"Mga halimbawang produkto na nagpapakita ng buong proseso: ideya, boto, pabrika, at produktong mabibili. Buksan ang kahit anong halimbawa at subukan, tapos mag-scroll pababa sa totoong mga ideya.",exGo:"Buksan ang halimbawa",exTopT:"🧪 Halimbawa: paano niraranggo ang mga ideya rito",exTopP:"Sa \"Pinakahinihiling\", nakaayos ang mga ideya ayon sa dami ng taong may gusto nito. Habang dumarami ang gusto, tumataas ang ideya, at ito ang unang nakikita ng mga pabrika. Ganito rin nakaayos ang mga halimbawang ito.",exMadeT:"🧪 Halimbawa: ganito ang itsura ng produkto kapag nagawa na",exMadeP:"Sa \"Nagawa\" makikita ang mga ideyang ginawa na ng pabrika: makikita mo ang presyo, ang pabrika, ang tagal ng padala at mga review ng mamimili, at puwede kang bumili agad. Mga halimbawa lang ito; ang totoong mga produkto ay lalabas sa ibaba sa parehong paraan." };

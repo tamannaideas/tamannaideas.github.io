@@ -710,5 +710,5 @@ netErr:"Brak połączenia. Sprawdź internet i spróbuj ponownie.",
 rateErr:"Osiągnąłeś dzisiejszy limit. Spróbuj jutro.",
 endT:"🌱 Tamanna dopiero się zaczyna…",
 endP:"Im więcej udostępnień i aktywności, tym chętniej fabryki biorą się do produkcji. Jesteś częścią tej historii: udostępnij stronę obserwującym i przybliż dzień, w którym życzenia staną się prawdziwymi produktami 😍",
-endBtn:"Udostępnij Tamanna"
-};
+endBtn:"Udostępnij Tamanna",
+exT:"🧪 Przykłady: jak działa Tamanna",exP:"Przykładowe produkty pokazują całą drogę: pomysł, głosy, fabryka i produkt do kupienia. Otwórz dowolny przykład i wypróbuj, a potem przewiń do prawdziwych pomysłów.",exGo:"Otwórz przykład",exTopT:"🧪 Przykład: jak tu układa się pomysły",exTopP:"W zakładce „Najbardziej chciane” pomysły są ułożone według liczby osób, które ich chcą. Im więcej życzeń, tym wyżej pomysł, a fabryki widzą go jako pierwsze. Te przykłady są ułożone tak samo.",exMadeT:"🧪 Przykład: tak wygląda gotowy produkt",exMadeP:"W zakładce „Wyprodukowane” są pomysły, które fabryka już wyprodukowała: widzisz cenę, fabrykę, czas wysyłki i opinie kupujących, i możesz od razu kupić. To przykłady; prawdziwe produkty pojawią się poniżej w ten sam sposób." };

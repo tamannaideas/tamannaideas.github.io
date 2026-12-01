@@ -710,5 +710,5 @@ netErr:"Tidak bisa terhubung. Periksa internetmu lalu coba lagi.",
 rateErr:"Kamu sudah mencapai batas hari ini. Coba lagi besok.",
 endT:"🌱 Tamanna baru saja dimulai…",
 endP:"Semakin banyak yang berbagi dan ikut serta, semakin semangat pabrik untuk membuat. Kamu bagian dari ceritanya: bagikan situs ini ke pengikutmu dan dekatkan hari ketika keinginan menjadi produk nyata 😍",
-endBtn:"Bagikan Tamanna"
-};
+endBtn:"Bagikan Tamanna",
+exT:"🧪 Contoh: cara kerja Tamanna",exP:"Produk contoh yang menunjukkan seluruh perjalanan: ide, suara, pabrik, lalu produk yang bisa kamu beli. Buka contoh mana saja dan coba, lalu gulir ke ide-ide yang asli.",exGo:"Buka contoh",exTopT:"🧪 Contoh: begini ide diurutkan di sini",exTopP:"Di «Paling diinginkan», ide diurutkan menurut berapa banyak orang yang menginginkannya. Makin banyak yang ingin, makin tinggi idenya, dan pabrik melihatnya lebih dulu. Contoh-contoh ini diurutkan dengan cara yang sama.",exMadeT:"🧪 Contoh: begini tampilan produk setelah dibuat",exMadeP:"Di «Sudah dibuat» ada ide yang sudah diproduksi pabrik: kamu lihat harga, pabrik, lama pengiriman, dan ulasan pembeli, lalu bisa langsung beli. Ini contoh; produk asli akan muncul di bawah dengan cara yang sama." };

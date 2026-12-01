@@ -710,5 +710,5 @@ netErr:"Keine Verbindung. Prüfe dein Internet und versuch es erneut.",
 rateErr:"Du hast das heutige Limit erreicht. Versuch es morgen wieder.",
 endT:"🌱 Tamanna fängt gerade erst an…",
 endP:"Je mehr Menschen teilen und mitmachen, desto mehr Lust bekommen Fabriken, loszulegen. Du bist Teil der Geschichte: Teile die Seite mit deinen Followern und bring den Tag näher, an dem Wünsche echte Produkte werden 😍",
-endBtn:"Tamanna teilen"
-};
+endBtn:"Tamanna teilen",
+exT:"🧪 Beispiele: So funktioniert Tamanna",exP:"Beispielprodukte zeigen den ganzen Weg: eine Idee, Stimmen, eine Fabrik und ein Produkt, das du kaufen kannst. Öffne ein Beispiel und probier es aus, dann scroll zu den echten Ideen.",exGo:"Beispiel öffnen",exTopT:"🧪 Beispiel: so werden Ideen hier sortiert",exTopP:"Unter „Meistgewünscht“ stehen Ideen danach sortiert, wie viele Menschen sie sich wünschen. Je mehr Wünsche, desto höher steigt die Idee, und Fabriken sehen sie zuerst. Diese Beispiele sind genauso sortiert.",exMadeT:"🧪 Beispiel: so sieht ein fertiges Produkt aus",exMadeP:"Unter „Hergestellt“ stehen Ideen, die eine Fabrik schon produziert hat: Du siehst Preis, Fabrik, Lieferzeit und Bewertungen von Käufern und kannst direkt kaufen. Das sind Beispiele; echte Produkte erscheinen darunter auf dieselbe Weise." };

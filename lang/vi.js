@@ -710,5 +710,5 @@ netErr:"Không kết nối được. Kiểm tra internet và thử lại.",
 rateErr:"Bạn đã đạt giới hạn hôm nay. Hãy thử lại ngày mai.",
 endT:"🌱 Tamanna chỉ mới bắt đầu…",
 endP:"Càng nhiều người chia sẻ và tham gia, các nhà máy càng hào hứng sản xuất. Bạn là một phần của câu chuyện: chia sẻ trang với người theo dõi của bạn và đưa ngày những điều ước thành sản phẩm thật đến gần hơn 😍",
-endBtn:"Chia sẻ Tamanna"
-};
+endBtn:"Chia sẻ Tamanna",
+exT:"🧪 Ví dụ: Tamanna hoạt động thế nào",exP:"Sản phẩm mẫu cho thấy cả hành trình: ý tưởng, bình chọn, nhà máy và sản phẩm bạn có thể mua. Mở bất kỳ ví dụ nào để thử, rồi cuộn xuống xem các ý tưởng thật.",exGo:"Mở ví dụ",exTopT:"🧪 Ví dụ: cách xếp hạng ý tưởng ở đây",exTopP:"Trong mục «Được mong muốn nhất», ý tưởng được xếp theo số người mong muốn. Càng nhiều lượt mong muốn, ý tưởng càng lên cao và nhà máy thấy nó trước. Các ví dụ này cũng được xếp như vậy.",exMadeT:"🧪 Ví dụ: sản phẩm trông như thế này khi đã được sản xuất",exMadeP:"Mục «Đã sản xuất» có những ý tưởng nhà máy đã làm ra: bạn thấy giá, nhà máy, thời gian giao hàng và đánh giá của người mua, và có thể mua ngay. Đây là ví dụ; sản phẩm thật sẽ hiện bên dưới theo cùng cách." };

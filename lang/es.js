@@ -710,5 +710,5 @@ netErr:"No hay conexión. Revisa tu internet e inténtalo de nuevo.",
 rateErr:"Has llegado al límite de hoy. Inténtalo mañana.",
 endT:"🌱 Tamanna acaba de empezar…",
 endP:"Cuanto más se comparte y más participa la gente, más se animan las fábricas a fabricar. Eres parte de la historia: comparte la web con tus seguidores y acerca el día en que los deseos se conviertan en productos reales 😍",
-endBtn:"Compartir Tamanna"
-};
+endBtn:"Compartir Tamanna",
+exT:"🧪 Ejemplos: así funciona Tamanna",exP:"Productos de ejemplo que muestran todo el recorrido: una idea, los votos, una fábrica y un producto que puedes comprar. Abre cualquier ejemplo y pruébalo, y luego baja a las ideas reales.",exGo:"Abrir ejemplo",exTopT:"🧪 Ejemplo: así se ordenan las ideas aquí",exTopP:"En «Los más deseados» las ideas se ordenan según cuánta gente las desea. Cuantos más deseos, más sube la idea, y las fábricas la ven primero. Estos ejemplos están ordenados igual.",exMadeT:"🧪 Ejemplo: así se ve un producto ya fabricado",exMadeP:"En «Fabricados» están las ideas que una fábrica ya produjo: ves el precio, la fábrica, el plazo de envío y las opiniones de compradores, y puedes comprar al momento. Son ejemplos; los productos reales aparecen debajo de la misma forma." };
