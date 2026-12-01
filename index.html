@@ -928,10 +928,11 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(380%) contrast(108%);backdrop-filter:var(--lz) saturate(380%) contrast(108%)}}
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
 .poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(130%);backdrop-filter:var(--lz) saturate(130%)}
-.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(85%);backdrop-filter:var(--lz) saturate(85%)}
-/* dark mode: two steps more colour (85% -> 105%) */
-:root[data-theme="dark"] .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(105%);backdrop-filter:var(--lz) saturate(105%)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(105%);backdrop-filter:var(--lz) saturate(105%)}}
+/* the welcome block's tint is more colourful than the cards', so its glass effect gets a matching colour boost */
+.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(200%);backdrop-filter:var(--lz) saturate(200%)}
+/* dark mode */
+:root[data-theme="dark"] .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(180%);backdrop-filter:var(--lz) saturate(180%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(180%);backdrop-filter:var(--lz) saturate(180%)}}
 .hero{transition:background-color .45s ease}
 .lz-a{inset:0;border-radius:inherit}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
@@ -1319,7 +1320,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011612',LOADING={};
+const LANGV='202612011614',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
