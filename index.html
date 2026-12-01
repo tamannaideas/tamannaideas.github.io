@@ -922,10 +922,10 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 .lz{position:absolute;display:block;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s ease}
 /* the glass fades in when it switches on (a box that just opened used to jump from plain colour to glass in one frame) */
 .lens-on .lz{opacity:1}
-.lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(180%);backdrop-filter:var(--lz) saturate(180%)}
+.lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(220%);backdrop-filter:var(--lz) saturate(220%)}
 /* light mode: the pale background hides colour, so the glass gets a stronger colour boost there */
-:root[data-theme="light"] .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(240%);backdrop-filter:var(--lz) saturate(240%)}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(240%);backdrop-filter:var(--lz) saturate(240%)}}
+:root[data-theme="light"] .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(290%);backdrop-filter:var(--lz) saturate(290%)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(290%);backdrop-filter:var(--lz) saturate(290%)}}
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
 .poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(130%);backdrop-filter:var(--lz) saturate(130%)}
 .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(85%);backdrop-filter:var(--lz) saturate(85%)}
@@ -1319,7 +1319,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011605',LOADING={};
+const LANGV='202612011608',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1727,7 +1727,7 @@ function lzFilter(W,H,w){
     middle of the box stays clean. A tiny blur at the end smooths the stair-steps the bending leaves on edges. */
  /* bend strength stays below the point where the picture folds back on itself at the very edge (that fold smeared the
     dots into broken, pixel-looking streaks): with red bent most (1.3x) the steepest pull is about 0.85, still ~6x magnified */
- const S=0.65*w,NS='http://www.w3.org/2000/svg';
+ const S=0.68*w,NS='http://www.w3.org/2000/svg'; /* red bent 1.4x -> steepest pull ~0.95, just under the fold */
  const f=document.createElementNS(NS,'filter');f.id=id;
  ['x','y','width','height'].forEach((a,i)=>f.setAttribute(a,['0','0','100%','100%'][i]));f.setAttribute('color-interpolation-filters','sRGB');
  const img=(h,r)=>`<feImage href="${h}" preserveAspectRatio="none" result="${r}"/>`;
@@ -1735,9 +1735,13 @@ function lzFilter(W,H,w){
  const hx=lensStrip(W,w,true),hy=lensStrip(H,w,false);LZ_URLS.set(id,[hx,hy]);
  f.innerHTML=img(hx,'mx')+img(hy,'my')+
   '<feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="m"/>'+
-  dm(1.3,'dr')+dm(1,'dg')+dm(0.7,'db')+
-  '<feColorMatrix in="dr" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>'+
-  '<feColorMatrix in="dg" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>'+
+  dm(1.4,'dr')+dm(1.18,'do')+dm(1,'dg')+dm(0.7,'db')+
+  /* a fourth, orange step between red and green: red comes half from the strongest bend and half from the orange one,
+     green takes a part from the orange one, so the warm side of the rainbow runs red -> orange -> yellow-green */
+  '<feColorMatrix in="dr" values=".55 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r1"/>'+
+  '<feColorMatrix in="do" values=".45 0 0 0 0  0 .3 0 0 0  0 0 0 0 0  0 0 0 1 0" result="o"/>'+
+  '<feComposite in="r1" in2="o" operator="arithmetic" k2="1" k3="1" result="r"/>'+
+  '<feColorMatrix in="dg" values="0 0 0 0 0  0 .7 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>'+
   '<feColorMatrix in="db" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>'+
   '<feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>'+
   '<feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="rgb"/>'+
@@ -1750,7 +1754,7 @@ function lzFilter(W,H,w){
 function lensOn(host){
  const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<24||H<24)return;
  /* a wide bending edge (up to 70px, about three rows of dots) so the bend is easy to see on the sparse dot pattern */
- const w=Math.max(6,Math.min(80,Math.floor(Math.min(W,H)/3)));
+ const w=Math.max(6,Math.min(110,Math.floor(Math.min(W,H)/3))); /* wider band: dots get pulled longer towards the edges */
  /* a closed <details> only draws its <summary>, so the lens layer goes inside the summary (still placed against the box) */
  const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
  let z=box.querySelectorAll(':scope>.lz');
