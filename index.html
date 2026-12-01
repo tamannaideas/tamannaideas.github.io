@@ -1314,7 +1314,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011525',LOADING={};
+const LANGV='202612011530',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1742,7 +1742,11 @@ function lensOn(host){
  let z=box.querySelectorAll(':scope>.lz');
  if(z.length!==1||!z[0].classList.contains('lz-a')){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin','<i class="lz lz-a" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
  const id=lzFilter(W,H,w);if(id)z[0].style.setProperty('--lz','url(#'+id+')');
- host.classList.add('lens-on');
+ if(host.classList.contains('lens-on'))return;
+ /* a layer created and switched on in the same moment skips its fade (the browser has no "before" to fade from), which
+    made the welcome block jump from dark to light: let it be drawn invisible first, then switch it on next frame */
+ getComputedStyle(z[0]).opacity;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(host.isConnected)host.classList.add('lens-on')}));
 }const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const c=e.target;
  if(e.isIntersecting)lensOn(c);else c.classList.remove('lens-on')}}):null;
 const LENS_SEEN=new WeakSet();
