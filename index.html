@@ -1317,7 +1317,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011545',LOADING={};
+const LANGV='202612011550',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1714,7 +1714,9 @@ function applyLens(el,fid){
    The user chose this look always, also while scrolling, knowing it costs speed (about 25 fps instead of 45 when scrolling).
    One filter per box size, cached; boxes off screen switch their lens off. */
 const LENS_HOSTS='.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box,.icon-btn,.ab,.tr-dd';
-const LZ_FILTERS=new Map();
+const LZ_FILTERS=new Map(),LZ_URLS=new Map(),LZ_DEC=new Map();
+/* the bend maps are small images the browser loads a moment later; a lens shown before they are ready draws dark for a few frames */
+function lzReady(id){const us=LZ_URLS.get(id)||[];return Promise.all(us.map(u=>{if(!LZ_DEC.has(u)){const im=new Image();im.src=u;LZ_DEC.set(u,(im.decode?im.decode():Promise.resolve()).catch(()=>{}))}return LZ_DEC.get(u)})).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))}
 function lzFilter(W,H,w){
  const id='lzq'+W+'x'+H+'w'+w;if(LZ_FILTERS.has(id))return id;
  const defs=document.getElementById('lgPop');if(!defs)return null;
@@ -1726,7 +1728,8 @@ function lzFilter(W,H,w){
  ['x','y','width','height'].forEach((a,i)=>f.setAttribute(a,['0','0','100%','100%'][i]));f.setAttribute('color-interpolation-filters','sRGB');
  const img=(h,r)=>`<feImage href="${h}" preserveAspectRatio="none" result="${r}"/>`;
  const dm=(k,r)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${(S*k).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="${r}"/>`;
- f.innerHTML=img(lensStrip(W,w,true),'mx')+img(lensStrip(H,w,false),'my')+
+ const hx=lensStrip(W,w,true),hy=lensStrip(H,w,false);LZ_URLS.set(id,[hx,hy]);
+ f.innerHTML=img(hx,'mx')+img(hy,'my')+
   '<feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="m"/>'+
   dm(1.3,'dr')+dm(1,'dg')+dm(0.7,'db')+
   '<feColorMatrix in="dr" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>'+
@@ -1748,12 +1751,17 @@ function lensOn(host){
  const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
  let z=box.querySelectorAll(':scope>.lz');
  if(z.length!==1||!z[0].classList.contains('lz-a')){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin','<i class="lz lz-a" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
- const id=lzFilter(W,H,w);if(id)z[0].style.setProperty('--lz','url(#'+id+')');
- if(host.classList.contains('lens-on'))return;
- /* a layer created and switched on in the same moment skips its fade (the browser has no "before" to fade from), which
-    made the welcome block jump from dark to light: let it be drawn invisible first, then switch it on next frame */
- getComputedStyle(z[0]).opacity;
- requestAnimationFrame(()=>requestAnimationFrame(()=>{if(host.isConnected)host.classList.add('lens-on')}));
+ const id=lzFilter(W,H,w);if(!id)return;const layer=z[0];host.dataset.lzWant=id;
+ /* switch to a new map only once it is ready (a box that grows keeps its old lens until then: no dark flash) */
+ lzReady(id).then(()=>{
+  if(!host.isConnected||host.dataset.lzWant!==id)return;
+  layer.style.setProperty('--lz','url(#'+id+')');
+  if(host.classList.contains('lens-on'))return;
+  /* a layer created and switched on in the same moment skips its fade (the browser has no "before" to fade from):
+     let it be drawn invisible first, then switch it on */
+  getComputedStyle(layer).opacity;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(host.isConnected&&host.dataset.lzWant===id)host.classList.add('lens-on')}));
+ });
 }const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const c=e.target;
  if(e.isIntersecting)lensOn(c);else c.classList.remove('lens-on')}}):null;
 const LENS_SEEN=new WeakSet();
