@@ -145,8 +145,9 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .hero.peek{animation:unfold .3s ease-out;transform-origin:top center}
 .hero.fold{animation:foldup .26s ease-in forwards}
 .hero[data-act="hero-tap"]{cursor:pointer}
-@keyframes unfold{from{opacity:0;transform:scaleY(.85)}}
-@keyframes foldup{to{opacity:0;transform:scaleY(.85)}}
+/* movement only, no fading: while a box is see-through the glass inside it cannot see the page and turns dark, then snaps light when the fade ends */
+@keyframes unfold{from{transform:scaleY(.85) translateY(-6px)}}
+@keyframes foldup{to{transform:scaleY(.85) translateY(-6px)}}
 /* Share, demand, pledges */
 .share-img{width:100%;max-width:420px;align-self:center;border-radius:12px;display:block;border:1px solid var(--line)}
 .demand{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:12px 14px}
@@ -888,7 +889,7 @@ select option{background:var(--surface);color:var(--fg)}
 /* Page changes fade in softly */
 #view.enter>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 #view.enter>*:nth-child(2){animation-delay:.04s}#view.enter>*:nth-child(3){animation-delay:.08s}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes rise{from{transform:translateY(8px)}}
 /* Examples: a single line that opens */
 .ex-box{padding:0;gap:0}
 .ex-box>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:16px 20px;border-radius:24px}
@@ -976,7 +977,8 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background:var(--grain),radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(1000px 620px at 88% -8%,var(--glow-a) 0%,color-mix(in srgb,var(--glow-a) 86%,transparent) 9.4%,color-mix(in srgb,var(--glow-a) 68%,transparent) 18.7%,color-mix(in srgb,var(--glow-a) 50%,transparent) 28.1%,color-mix(in srgb,var(--glow-a) 33%,transparent) 37.4%,color-mix(in srgb,var(--glow-a) 19%,transparent) 46.8%,color-mix(in srgb,var(--glow-a) 9%,transparent) 56.2%,color-mix(in srgb,var(--glow-a) 3%,transparent) 65.5%,transparent 78%),radial-gradient(820px 560px at 6% 4%,var(--glow-b) 0%,color-mix(in srgb,var(--glow-b) 86%,transparent) 9.6%,color-mix(in srgb,var(--glow-b) 68%,transparent) 19.2%,color-mix(in srgb,var(--glow-b) 50%,transparent) 28.8%,color-mix(in srgb,var(--glow-b) 33%,transparent) 38.4%,color-mix(in srgb,var(--glow-b) 19%,transparent) 48%,color-mix(in srgb,var(--glow-b) 9%,transparent) 57.6%,color-mix(in srgb,var(--glow-b) 3%,transparent) 67.2%,transparent 80%),radial-gradient(900px 700px at 20% 105%,var(--glow-c,transparent) 0%,color-mix(in srgb,var(--glow-c,transparent) 86%,transparent) 9.4%,color-mix(in srgb,var(--glow-c,transparent) 68%,transparent) 18.7%,color-mix(in srgb,var(--glow-c,transparent) 50%,transparent) 28.1%,color-mix(in srgb,var(--glow-c,transparent) 33%,transparent) 37.4%,color-mix(in srgb,var(--glow-c,transparent) 19%,transparent) 46.8%,color-mix(in srgb,var(--glow-c,transparent) 9%,transparent) 56.2%,color-mix(in srgb,var(--glow-c,transparent) 3%,transparent) 65.5%,transparent 78%),radial-gradient(700px 600px at 100% 60%,var(--glow-c,transparent) 0%,color-mix(in srgb,var(--glow-c,transparent) 86%,transparent) 9.4%,color-mix(in srgb,var(--glow-c,transparent) 68%,transparent) 18.7%,color-mix(in srgb,var(--glow-c,transparent) 50%,transparent) 28.1%,color-mix(in srgb,var(--glow-c,transparent) 33%,transparent) 37.4%,color-mix(in srgb,var(--glow-c,transparent) 19%,transparent) 46.8%,color-mix(in srgb,var(--glow-c,transparent) 9%,transparent) 56.2%,color-mix(in srgb,var(--glow-c,transparent) 3%,transparent) 65.5%,transparent 78%)}
 :root{--dots:rgba(60,35,10,.10);--glow-c:rgba(214,128,60,.12);
  /* very faint grain (drawn once, tiled): breaks up visible colour steps (banding) in the big soft glows on 8-bit screens */
- --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px}
+ /* grain removed: on screen it read as pixelation */
+ --grain:linear-gradient(transparent,transparent)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,196,150,.09)}}
 :root[data-theme="dark"]{--dots:rgba(255,196,150,.09)}
 /* Speed: card masks are only needed while the lens is on (cards on screen). Other cards drop them, so 24 masked
@@ -1317,7 +1319,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011552',LOADING={};
+const LANGV='202612011559',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
