@@ -941,6 +941,9 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(115%);backdrop-filter:var(--lz) saturate(115%)}}
 .hero{transition:background-color .45s ease}
 .lz-a{inset:0;border-radius:inherit}
+/* reminder-email tick box (account forms) */
+.nudge-chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.55;margin:8px 0 2px;cursor:pointer}
+.nudge-chk input{margin-top:3px;accent-color:var(--wish);flex:none;width:16px;height:16px}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
 :root{--glass-warm:rgba(255,248,240,.20);--hero-glass:rgba(238,204,172,.40)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(74,48,28,.44)}}
@@ -1329,7 +1332,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011731',LOADING={};
+const LANGV='202612011752',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1364,6 +1367,9 @@ Object.assign(L.en,{endT:'🌱 Tamanna is just getting started…',endP:'The mor
 Object.assign(L.nl,{endT:'🌱 Tamanna is net begonnen…',endP:'Hoe meer mensen delen en meedoen, hoe enthousiaster fabrieken worden om te gaan maken. Jij bent deel van het verhaal: deel de site met je volgers en breng de dag dichterbij waarop wensen echte producten worden 😍',endBtn:'Deel Tamanna'});
 Object.assign(L.zh,{endT:'🌱 Tamanna 才刚刚起步…',endP:'分享和参与的人越多,工厂就越有动力去生产。你就是这个故事的一部分:把网站分享给你的关注者,让愿望变成真实产品的那一天早点到来 😍',endBtn:'分享 Tamanna'});
 Object.assign(L.tr,{endT:'🌱 Tamanna daha yeni başlıyor…',endP:'Ne kadar çok paylaşım ve etkileşim olursa, fabrikalar üretmeye o kadar hevesli olur. Sen de bu hikâyenin parçasısın: siteyi takipçilerinle paylaş ve dileklerin gerçek ürünlere dönüştüğü günü yaklaştır 😍',endBtn:'Tamanna’yı paylaş'});
+Object.assign(L.ar,{nudgeOpt:'ابعثوا لي تذكيرات وأفكار جديدة على الإيميل (كل 10 أيام تقريباً، وتقدر توقفها متى ما تبغى)',nudgeOff:'تم إلغاء اشتراكك في رسائل التذكير. تقدر ترجعها من «المزيد».',nudgeBad:'رابط إلغاء الاشتراك غير صالح أو مستخدم من قبل.'});
+Object.assign(L.en,{nudgeOpt:'Send me reminders and new ideas by email (about every 10 days, stop any time)',nudgeOff:'You are unsubscribed from reminder emails. You can turn them back on under "More".',nudgeBad:'This unsubscribe link is not valid or was already used.'});
+Object.assign(L.nl,{nudgeOpt:'Stuur me herinneringen en nieuwe ideeën per e-mail (ongeveer elke 10 dagen, altijd te stoppen)',nudgeOff:'Je bent afgemeld voor herinneringsmails. Je kunt ze weer aanzetten onder "Meer".',nudgeBad:'Deze afmeldlink is ongeldig of al gebruikt.'});
 Object.assign(L.ar,{themeL:'المظهر',themeAuto:'حسب الجهاز',themeLight:'فاتح',themeDark:'داكن'});
 Object.assign(L.en,{themeL:'Appearance',themeAuto:'Device',themeLight:'Light',themeDark:'Dark'});
 Object.assign(L.nl,{themeL:'Weergave',themeAuto:'Apparaat',themeLight:'Licht',themeDark:'Donker'});
@@ -2314,10 +2320,18 @@ function howHTML(fac){
  <button class="btn pri wide" data-act="modal-close">${T('gotIt')}</button>`;
 }
 /* "My account" at the top of More: what kind of account this device uses, and one clear log-out button */
-function acctSecHTML(){
+let NUDGE_ON=false,NUDGE_KNOWN='';
+/* read the person's reminder choice once per account, then refresh the "More" panel if it is open */
+function nudgeLoad(){if(!LIVE||!sess||sess.anon||!sess.em||NUDGE_KNOWN===sess.uid)return;NUDGE_KNOWN=sess.uid;
+ rest('POST','rpc/my_nudge',{}).then(v=>{NUDGE_ON=v===true;const c=document.getElementById('nudgeChk');if(c)c.checked=NUDGE_ON}).catch(()=>{NUDGE_KNOWN=''})}
+function nudgeSet(on){NUDGE_ON=!!on;return rest('POST','rpc/set_my_nudge',{p_on:!!on}).catch(()=>{})}
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='nudgeChk')nudgeSet(e.target.checked)});
+function acctSecHTML(){nudgeLoad();
  const kind=OFFICIAL?T('acOfficial'):FAC?`${T('acFac')}: <b>${esc(FAC.name)}</b> <span dir="ltr" class="muted">${esc(FAC.handle)}</span>`:savedAcct()?T('acSaved'):T('acAnon');
  const em=sess&&sess.em&&!sess.anon?`<span class="muted" dir="ltr" style="font-size:13px">${esc(maskEmail(sess.em))}</span>`:'';
- return `<div class="msec acct-sec"><h3>👤 ${T('myAcct')}</h3><p style="margin:0">${kind}</p>${em}
+ /* reminder emails: only for a saved account with an email; off until the person ticks it (EU opt-in) */
+ const nud=sess&&sess.em&&!sess.anon?`<label class="nudge-chk"><input type="checkbox" id="nudgeChk"${NUDGE_ON?' checked':''}> <span>✉️ ${T('nudgeOpt')}</span></label>`:'';
+ return `<div class="msec acct-sec"><h3>👤 ${T('myAcct')}</h3><p style="margin:0">${kind}</p>${em}${nud}
  ${sess&&!sess.anon?`<div class="row">${OFFICIAL?`<button class="btn sm pri" data-act="admin-badges">🏷️ ${T('adminT')}</button>`:''}<button class="btn sm danger" data-act="acct-logout">${T('facLogout')}</button></div>`:`<p class="muted" style="font-size:12.5px;line-height:1.6;margin:0">${T('acAnonHint')}</p><div class="row"><button class="btn sm pri" data-act="acct-open" data-v="save">${T('acctSaveBtn')}</button><button class="btn sm ghost" data-act="acct-open" data-v="login">${T('acctHave')}</button></div>`}</div>`}
 /* ---------- Installable app (PWA) ---------- */
 const APP_TX={
@@ -3372,6 +3386,7 @@ function acctBoxHTML(){if(!LIVE)return '';
 function acctHTML(mode){const save=mode==='save';return `<h2>${save?'💾 '+T('acctSaveT'):'🔑 '+T('acctHave')}</h2><p class="muted" style="font-size:13.5px;line-height:1.6">${save?T('acctSaveInfo'):T('acctLoginInfo')}</p>
  <form class="edit" data-form="acct" data-mode="${mode}"><label class="fld">${T('emailL')}<input name="email" type="email" required dir="ltr" autocomplete="email"></label>
  <label class="fld">${T('pwL')}<input name="pw" type="password" required minlength="8" dir="ltr" autocomplete="${save?'new-password':'current-password'}">${save?`<small class="muted">${T('pwHint')} ${T('acctPwKeep')}</small>`:''}</label>
+ ${save?`<label class="nudge-chk"><input type="checkbox" name="nudge"> <span>✉️ ${T('nudgeOpt')}</span></label>`:''}
  <p class="err" id="ac-err" hidden></p><button class="btn pri wide">${save?T('acctSaveBtn'):T('facLogin')}</button>
  ${save?'':`<button type="button" class="link" data-act="pw-forgot">${T('pwForgot')}</button>`}
  <button type="button" class="link" data-act="acct-open" data-v="${save?'login':'save'}">${save?T('acctHave'):T('acctNew')}</button></form>`}
@@ -3412,6 +3427,7 @@ async function acctSubmit(f){const save=f.dataset.mode==='save',err=$('#ac-err')
    const r=await fetch(SB.url+'/auth/v1/user',{method:'PUT',headers:{apikey:SB.key,Authorization:'Bearer '+at,'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_code||j.message||('http '+r.status));
    keepSess(await authReq('token?grant_type=refresh_token',{refresh_token:sess.rt}));
+   langPing();if(f.nudge&&f.nudge.checked){NUDGE_KNOWN=sess.uid;await nudgeSet(true)}
   }else{
    const prevVotes=Object.assign({},S.me.votes),prevReacts=Object.assign({},S.me.reacts),keys=Object.values(S.me.keys||{}),old=sess&&sess.anon?Object.assign({},sess):null;
    keepSess(await authReq('token?grant_type=password',{email,password:pw}));
@@ -3468,6 +3484,9 @@ Object.assign(L.tr,{netErr:'Bağlanılamadı. İnternetini kontrol edip tekrar d
 
 /* ---------- boot ---------- */
 /* Arrived from a language page (/de/ → /?lang=de): a first-time visitor sees the site in that language */
+/* unsubscribe link from a reminder email: /?unsub=TOKEN -> turn reminders off and say so (no sign-in needed) */
+(()=>{try{const u=new URL(location.href),t=u.searchParams.get('unsub');if(!t)return;u.searchParams.delete('unsub');history.replaceState(null,'',u.pathname+u.search+location.hash);
+ fetch(SB.url+'/functions/v1/nudge/unsub?t='+encodeURIComponent(t),{method:'POST'}).then(r=>r.json()).then(j=>{NUDGE_KNOWN='';setTimeout(()=>{const m=j&&j.ok?T('nudgeOff'):T('nudgeBad'),el=$('#toast');toast(m);clearTimeout(tT);tT=setTimeout(()=>{el.hidden=true},7000)},900)}).catch(()=>{})}catch(e){}})();
 const LINK_LANG=(()=>{try{const u=new URL(location.href),l=u.searchParams.get('lang');if(!l)return '';u.searchParams.delete('lang');history.replaceState(null,'',u.pathname+u.search+location.hash);return L[l]?l:''}catch(e){return ''}})();
 if(LINK_LANG&&!S.me.langSeen){S.me.lang=LINK_LANG;S.me.langAuto=false;save()}
 if(S.me.langAuto)S.me.lang=deviceUiLang();
