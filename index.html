@@ -49,7 +49,7 @@
   --sh-hover:0 2px 6px rgba(60,35,10,.07),0 22px 44px -18px rgba(60,35,10,.34);
   --glow-a:rgba(190,115,62,.28); --glow-b:rgba(240,186,135,.24);
   --clear:linear-gradient(160deg,rgba(255,255,255,.40),rgba(255,255,255,.10)); --clear-warm:linear-gradient(160deg,rgba(255,224,190,.42),rgba(248,226,207,.12));
-  --clear-rim:rgba(255,255,255,.9); --clear-sh:inset 1.5px 0 1px -0.5px rgba(255,70,60,.30),inset -1.5px 0 1px -0.5px rgba(60,150,255,.30),inset 0 -1.5px 1px -0.5px rgba(90,255,190,.12),inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.25),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22);
+  --clear-rim:rgba(255,255,255,.9); --clear-sh:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.25),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
@@ -61,7 +61,7 @@
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
   --glow-a:rgba(200,135,79,.44); --glow-b:rgba(232,150,92,.26); --glow-c:rgba(178,107,58,.24);
   --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(200,135,79,.13),rgba(200,135,79,.025));
-  --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 1.5px 0 1px -0.5px rgba(255,70,60,.30),inset -1.5px 0 1px -0.5px rgba(60,150,255,.30),inset 0 -1.5px 1px -0.5px rgba(90,255,190,.12),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}}
+  --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
   --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
@@ -72,7 +72,7 @@
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
   --glow-a:rgba(200,135,79,.44); --glow-b:rgba(232,150,92,.26); --glow-c:rgba(178,107,58,.24);
   --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(200,135,79,.13),rgba(200,135,79,.025));
-  --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 1.5px 0 1px -0.5px rgba(255,70,60,.30),inset -1.5px 0 1px -0.5px rgba(60,150,255,.30),inset 0 -1.5px 1px -0.5px rgba(90,255,190,.12),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}
+  --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -1332,7 +1332,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011752',LOADING={};
+const LANGV='202612011803',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1766,7 +1766,9 @@ function lzFilter(W,H,w,calm){
  const img=(h,r)=>`<feImage href="${h}" preserveAspectRatio="none" result="${r}"/>`;
  /* at the screen's edge the bend reaches past what the browser can see and gets nothing back; red and blue (bent most)
     went missing there and the box flashed green while scrolling in. Fill such holes with the unbent picture */
- const dm=(k,r)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${(S*k).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="${r}0"/><feComposite in="${r}0" in2="SourceGraphic" operator="over" result="${r}"/>`;
+ /* ...and make each bent picture fully solid before it is split into colours: on a phone the box touches the screen edge,
+    where the picture fades out, and red (bent most) outweighed the rest there - a red line down the side */
+ const dm=(k,r)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${(S*k).toFixed(1)}" xChannelSelector="R" yChannelSelector="G" result="${r}0"/><feComposite in="${r}0" in2="SourceGraphic" operator="over" result="${r}1"/><feColorMatrix in="${r}1" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="${r}"/>`;
  const hx=lensStrip(W,w,true),hy=lensStrip(H,w,false);LZ_URLS.set(id,[hx,hy]);
  f.innerHTML=img(hx,'mx')+img(hy,'my')+
   '<feComposite in="mx" in2="my" operator="arithmetic" k2="1" k3="1" result="m"/>'+
