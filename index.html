@@ -455,7 +455,7 @@ td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 
 /* Modal */
 .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center}
-.mb{position:absolute;inset:0;background:rgba(10,9,25,.5);animation:fade .15s}
+.mb{position:absolute;inset:0;background:rgba(30,17,8,.58);animation:fade .15s}
 .sheet{position:relative;background:var(--surface);border-radius:18px;width:min(560px,calc(100% - 32px));max-height:min(88vh,860px);overflow:auto;padding:22px 20px 20px;animation:up .2s ease-out;display:flex;flex-direction:column;gap:14px}
 .sheet h2{font-size:20px;font-weight:800;padding-inline-end:36px}
 .sheet h3{font-size:14px;font-weight:800;margin-bottom:8px}
@@ -1178,7 +1178,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011257',LOADING={};
+const LANGV='202612011259',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
