@@ -1102,6 +1102,15 @@ body{padding-top:env(safe-area-inset-top,0px)}
 /* The welcome block ("Wish it… someone will make it") keeps its original warm look on phones in dark mode */
 @media (max-width:760px){@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) html:not(.lg) .hero,html:not([data-theme="light"]):not(.lg) .hero{background:color-mix(in srgb,#141210 86%,transparent)!important}}
  html[data-theme="dark"]:not(.lg) .hero{background:color-mix(in srgb,#141210 86%,transparent)!important}}
+/* Top bar on phones, mirror of the bottom bar: solid in the page's base colour where it meets the clock strip
+   (so both read as one piece), then gradually see-through toward its lower edge, which is soft and frosted, no line */
+@media (max-width:760px){
+ body::before{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .hdr,html.lg .hdr{border-bottom:0!important;box-shadow:none!important}
+ .hdr::before{inset:0 0 -18px!important;
+  background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 90%,transparent) 38%,color-mix(in srgb,var(--bg) 62%,transparent) 72%,color-mix(in srgb,var(--bg) 20%,transparent) 100%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(150%)!important;backdrop-filter:blur(14px) saturate(150%)!important;
+  -webkit-mask-image:linear-gradient(to top,transparent 0,#000 26px);mask-image:linear-gradient(to top,transparent 0,#000 26px)}}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1421,7 +1430,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012030',LOADING={};
+const LANGV='202612012035',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
