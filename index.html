@@ -1119,6 +1119,26 @@ body{padding-top:env(safe-area-inset-top,0px)}
   inset 8px 8px 18px -12px rgba(255,255,255,.10),inset -10px -10px 20px -12px rgba(0,0,0,.3)!important}}
 /* The open "What product do you wish existed?" box is the same glass as the closed bar (it was a flat panel with a white frame) */
 .compose{border:1px solid var(--clear-rim)!important;border-radius:22px}
+/* Photo viewer */
+.c-img{cursor:zoom-in}
+html.lbx-on,html.lbx-on body{overflow:hidden}
+.lbx{direction:ltr;position:fixed;inset:0;z-index:300;background:rgba(8,6,5,.95);animation:lbxIn .18s ease-out}
+@keyframes lbxIn{from{opacity:0}to{opacity:1}}
+.lbx-s{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.lbx-s::-webkit-scrollbar{display:none}
+.lbx-i{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 64px) 12px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.lbx-i img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px;user-select:none;-webkit-user-drag:none}
+.lbx-x,.lbx-b{position:absolute;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lbx-x{top:calc(env(safe-area-inset-top,0px) + 12px);right:12px;width:42px;height:42px;font-size:26px;line-height:1}
+.lbx-n{position:absolute;top:calc(env(safe-area-inset-top,0px) + 20px);left:50%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:14px;background:rgba(255,255,255,.12);padding:3px 12px;border-radius:99px;pointer-events:none}
+.lbx-b{top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:30px;line-height:1}
+.lbx-b.p{left:16px}.lbx-b.n{right:16px}
+@media (hover:none){.lbx-b{display:none}}
+/* Idea cards everywhere (not only phones): a faint soft rim instead of a bright white line */
+.card::before{box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.04),
+ inset 6px 6px 14px -10px rgba(255,255,255,.10),inset -8px -8px 16px -10px rgba(0,0,0,.35)!important}
+html.lg .card::after{box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.04),
+ inset 8px 8px 18px -12px rgba(255,255,255,.10),inset -10px -10px 20px -12px rgba(0,0,0,.3)!important}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1438,7 +1458,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012045',LOADING={};
+const LANGV='202612012050',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1504,6 +1524,18 @@ const autoCode=()=>((navigator.language||'en').split('-')[0]||'en').toLowerCase(
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
+/* Example products ("🧪 Example") are stored once, in Arabic. Each visitor sees them in their own language.
+   A translation is used only while the stored Arabic title still matches, so an edited example never shows a wrong text. */
+const DEMO_TX={
+ '24ac968c-bf69-4076-980f-b7a531d2ae7f':{ar:'مظلة تنفض المطر عنها بضغطة زر',
+  t:{en:'An umbrella that shakes off the rain at the push of a button',nl:'Paraplu die met één druk op de knop het regenwater eraf draait',zh:'按一下就能甩干雨水的雨伞',tr:'Bir tuşla yağmur suyunu silkeleyen şemsiye',ru:'Зонт, который стряхивает дождь одним нажатием',pl:'Parasol, który jednym przyciskiem strząsa deszcz',ur:'بٹن دباتے ہی بارش کا پانی جھاڑ دینے والی چھتری',hi:'एक बटन से बारिश का पानी झटक देने वाला छाता',fil:'Payong na pinapagpag ang ulan sa isang pindot',es:'Paraguas que se sacude la lluvia con un botón',de:'Regenschirm, der das Wasser per Knopfdruck abschüttelt',vi:'Ô tự rũ sạch nước mưa chỉ với một nút bấm',id:'Payung yang mengibaskan air hujan dengan satu tombol'},
+  d:{en:'A button in the handle spins the canopy fast for a few seconds, so the rainwater flies off before you step into your home or car. No more wet floors.',nl:'Een knop in het handvat laat het scherm een paar seconden snel ronddraaien, zodat het regenwater eraf vliegt voordat je je huis of auto instapt. Geen natte vloer meer.',zh:'伞柄上有一个按钮,按下后伞面快速旋转几秒,进家门或上车前就把雨水甩干。地板再也不会湿。',tr:'Sapındaki tuşa basınca kumaş birkaç saniye hızla döner ve eve ya da arabaya girmeden yağmur suyu savrulur. Artık ıslak zemin yok.',ru:'Кнопка в ручке на несколько секунд быстро раскручивает купол, и вода слетает до того, как вы войдёте домой или сядете в машину. Больше никаких мокрых полов.',pl:'Przycisk w rączce na kilka sekund szybko obraca czaszę, więc woda spada, zanim wejdziesz do domu lub auta. Koniec z mokrą podłogą.',ur:'دستے میں ایک بٹن ہے، دبانے پر چھتری چند سیکنڈ تیزی سے گھومتی ہے اور گھر یا گاڑی میں جانے سے پہلے ہی پانی اڑ جاتا ہے۔ اب فرش گیلا نہیں ہوگا۔',hi:'हैंडल में एक बटन है, दबाते ही छतरी कुछ सेकंड तेज़ी से घूमती है और घर या कार में जाने से पहले ही पानी उड़ जाता है। अब फ़र्श गीला नहीं होगा।',fil:'May button sa hawakan: pindutin at mabilis na iikot ang payong nang ilang segundo para lumipad ang tubig bago ka pumasok sa bahay o kotse. Wala nang basang sahig.',es:'Un botón en el mango hace girar rápido la tela unos segundos y el agua sale despedida antes de entrar en casa o en el coche. Se acabó el suelo mojado.',de:'Ein Knopf im Griff lässt den Schirm ein paar Sekunden schnell rotieren, sodass das Wasser abfliegt, bevor du ins Haus oder ins Auto steigst. Keine nassen Böden mehr.',vi:'Một nút trên tay cầm làm tán ô xoay nhanh vài giây để nước mưa văng hết trước khi bạn vào nhà hay lên xe. Không còn sàn ướt.',id:'Tombol di gagang memutar kain payung dengan cepat selama beberapa detik, sehingga air hujan terlempar sebelum kamu masuk rumah atau mobil. Lantai tidak basah lagi.'}},
+ '7f5475cb-be26-4f21-b2f2-795dc8b705e8':{ar:'مخدة سفر تنفخ نفسها',
+  t:{en:'A travel pillow that inflates itself',nl:'Reiskussen dat zichzelf opblaast',zh:'自动充气的旅行枕',tr:'Kendini şişiren seyahat yastığı',ru:'Дорожная подушка, которая надувается сама',pl:'Poduszka podróżna, która sama się nadmuchuje',ur:'خود بخود ہوا بھرنے والا سفری تکیہ',hi:'ख़ुद हवा भरने वाला ट्रैवल तकिया',fil:'Travel pillow na kusang humahangin',es:'Almohada de viaje que se infla sola',de:'Reisekissen, das sich selbst aufbläst',vi:'Gối du lịch tự bơm hơi',id:'Bantal perjalanan yang mengembang sendiri'},
+  d:{en:'A neck pillow that folds down to the size of your palm and inflates itself at the press of a button. Comfortable on the plane and in the car.',nl:'Een nekkussen dat opvouwt tot de grootte van je handpalm en zichzelf met één druk op de knop opblaast. Comfortabel in het vliegtuig en in de auto.',zh:'颈枕折起来只有手掌大,按一下按钮就自动充气。坐飞机、坐车都舒服。',tr:'Avuç içi kadar katlanan ve bir tuşla kendini şişiren boyun yastığı. Uçakta da arabada da rahat.',ru:'Подушка для шеи складывается до размера ладони и сама надувается одним нажатием. Удобно в самолёте и в машине.',pl:'Poduszka pod szyję, która składa się do rozmiaru dłoni i sama nadmuchuje po naciśnięciu przycisku. Wygodna w samolocie i w aucie.',ur:'گردن کا تکیہ جو تہہ ہو کر ہتھیلی جتنا رہ جاتا ہے اور بٹن دبانے سے خود ہوا بھر لیتا ہے۔ جہاز اور گاڑی میں آرام دہ۔',hi:'गर्दन का तकिया जो मोड़ने पर हथेली जितना रह जाता है और बटन दबाते ही ख़ुद हवा भर लेता है। हवाई जहाज़ और कार में आरामदायक।',fil:'Neck pillow na natutupi hanggang kasinlaki ng palad at kusang humahangin sa isang pindot. Komportable sa eroplano at sa kotse.',es:'Una almohada de cuello que se pliega al tamaño de la palma y se infla sola con un botón. Cómoda en el avión y en el coche.',de:'Ein Nackenkissen, das sich auf Handflächengröße falten lässt und sich per Knopfdruck selbst aufbläst. Bequem im Flugzeug und im Auto.',vi:'Gối cổ gấp gọn bằng lòng bàn tay và tự bơm hơi chỉ với một nút bấm. Thoải mái trên máy bay lẫn ô tô.',id:'Bantal leher yang bisa dilipat seukuran telapak tangan dan mengembang sendiri dengan satu tombol. Nyaman di pesawat dan di mobil.'}},
+ '1ebd0785-6e1e-49f3-8940-9fd0b0b11758':{ar:'شنطة سفر فيها ميزان في المقبض',
+  t:{en:'A suitcase with a scale in its handle',nl:'Koffer met een weegschaal in het handvat',zh:'把手里装了秤的行李箱',tr:'Sapında tartı olan valiz',ru:'Чемодан с весами в ручке',pl:'Walizka z wagą w rączce',ur:'ہینڈل میں ترازو والا سوٹ کیس',hi:'हैंडल में तराज़ू वाला सूटकेस',fil:'Maleta na may timbangan sa hawakan',es:'Maleta con báscula en el asa',de:'Koffer mit Waage im Griff',vi:'Vali có cân ngay trong tay cầm',id:'Koper dengan timbangan di pegangannya'},
+  d:{en:'Lift the suitcase by its handle and a small screen shows how much it weighs, so excess baggage fees at the airport never take you by surprise.',nl:'Til de koffer op aan het handvat en een klein scherm toont hoeveel hij weegt. Zo word je op het vliegveld nooit verrast door overgewicht.',zh:'提起行李箱把手,小屏幕就显示重量,到机场不会被超重费吓一跳。',tr:'Valizi sapından kaldırınca küçük ekran ağırlığını gösterir; havalimanında fazla bagaj ücretiyle şaşırmazsın.',ru:'Поднимите чемодан за ручку, и маленький экран покажет его вес. Больше никаких сюрпризов с перевесом в аэропорту.',pl:'Podnieś walizkę za rączkę, a mały ekran pokaże jej wagę. Nadbagaż na lotnisku już cię nie zaskoczy.',ur:'سوٹ کیس کو ہینڈل سے اٹھائیں اور چھوٹی اسکرین اس کا وزن بتا دے، تاکہ ایئرپورٹ پر زائد وزن کی فیس پر حیرت نہ ہو۔',hi:'सूटकेस को हैंडल से उठाइए और छोटी स्क्रीन उसका वज़न बता देती है, ताकि एयरपोर्ट पर अतिरिक्त सामान की फ़ीस से हैरानी न हो।',fil:'Iangat ang maleta sa hawakan at ipapakita ng maliit na screen kung gaano ito kabigat, para hindi ka magulat sa excess baggage sa airport.',es:'Levanta la maleta por el asa y una pequeña pantalla muestra cuánto pesa, para que el exceso de equipaje no te sorprenda en el aeropuerto.',de:'Heb den Koffer am Griff an, und ein kleines Display zeigt, wie viel er wiegt. So überrascht dich Übergepäck am Flughafen nie wieder.',vi:'Nhấc vali lên bằng tay cầm, một màn hình nhỏ hiện cân nặng, để bạn không bất ngờ vì phí hành lý quá cân ở sân bay.',id:'Angkat koper dari pegangannya dan layar kecil menunjukkan beratnya, jadi kamu tidak kaget dengan biaya kelebihan bagasi di bandara.'}}};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[\u{1F000}-\u{1FAFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF]/gu,'\u2060$&');
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const genKey=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return 'TM-'+s.slice(0,4)+'-'+s.slice(4)};
@@ -2607,6 +2639,28 @@ const imgsOf=i=>i.imgs&&i.imgs.length?i.imgs:(i.img?[i.img]:[]);
 const prodImgs=i=>{const p=isPublic(i)&&i.product;return p&&p.imgs||[]};
 function prodPhotosHTML(i){const p=i.product,l=prodImgs(i);if(!l.length)return '';
  return `<div class="prod-ph"><span class="prod-ph-l">${p.demo?`🧪 ${T('demoL')}`:`📸 ${T('prodPhBy')(esc(p.factory))}`}</span>${galHTML(l)}</div>`}
+
+/* ---------- photo viewer: tap a photo to see it large; swipe (or arrows / keys) to the next one ---------- */
+function lbxOpen(list,k){
+ lbxClose();const n=list.length;
+ const el=document.createElement('div');el.className='lbx';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
+ el.innerHTML=`<div class="lbx-s" dir="ltr">${list.map(u=>`<div class="lbx-i"><img src="${esc(u)}" alt="" decoding="async"></div>`).join('')}</div>`
+  +(n>1?`<span class="lbx-n tnum">${k+1}/${n}</span><button type="button" class="lbx-b p" aria-label="‹">‹</button><button type="button" class="lbx-b n" aria-label="›">›</button>`:'')
+  +`<button type="button" class="lbx-x" aria-label="×">×</button>`;
+ document.body.appendChild(el);document.documentElement.classList.add('lbx-on');
+ const sc=el.querySelector('.lbx-s'),cnt=el.querySelector('.lbx-n');
+ const cur=()=>Math.round(sc.scrollLeft/Math.max(1,sc.clientWidth));
+ const go=d=>sc.scrollTo({left:Math.max(0,Math.min(n-1,cur()+d))*sc.clientWidth,behavior:RM.matches?'auto':'smooth'});
+ requestAnimationFrame(()=>{sc.scrollLeft=k*sc.clientWidth});
+ sc.addEventListener('scroll',()=>{if(cnt)cnt.textContent=(cur()+1)+'/'+n},{passive:true});
+ el.addEventListener('click',e=>{if(e.target.closest('.lbx-x')||e.target.classList.contains('lbx-i'))lbxClose();else if(e.target.closest('.lbx-b'))go(e.target.closest('.lbx-b').classList.contains('p')?-1:1)});
+ el._key=e=>{if(e.key==='Escape')lbxClose();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)};
+ document.addEventListener('keydown',el._key);el.querySelector('.lbx-x').focus({preventScroll:true});
+}
+function lbxClose(){const el=document.querySelector('.lbx');if(!el)return;document.removeEventListener('keydown',el._key);el.remove();document.documentElement.classList.remove('lbx-on')}
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img.c-img');if(!im||im.closest('a,.lbx,[data-act]'))return;
+ e.preventDefault();e.stopPropagation();const g=im.closest('.gal'),l=g?[...g.querySelectorAll('img.c-img')]:[im];
+ lbxOpen(l.map(x=>x.currentSrc||x.src),Math.max(0,l.indexOf(im)))},true);
 function galHTML(l){if(!l.length)return '';if(l.length===1)return `<img class="c-img" src="${esc(l[0])}" alt="" loading="lazy" decoding="async">`;
  return `<div class="gal-w"><div class="gal" dir="ltr">${l.map(u=>`<img class="c-img" src="${esc(u)}" alt="" loading="lazy" decoding="async">`).join('')}</div><span class="gal-n tnum">1/${l.length}</span><button type="button" class="gal-b prev-b" data-act="gal" data-d="-1" aria-label="‹">‹</button><button type="button" class="gal-b next-b" data-act="gal" data-d="1" aria-label="›">›</button></div>`}
 document.addEventListener('scroll',e=>{const g=e.target;if(!g.classList||!g.classList.contains('gal'))return;const n=g.children.length,k=Math.min(n,Math.round(g.scrollLeft/Math.max(1,g.clientWidth))+1),c=g.parentNode.querySelector('.gal-n');if(c)c.textContent=k+'/'+n},true);
@@ -2955,6 +3009,7 @@ async function mergeRows(rows,withSugs=true){
    created:Date.parse(r.created_at),yes:r.yes_count-(v==='yes'?1:0),no:r.no_count-(v==='no'?1:0),likes:r.like_count-(rc===1?1:0),dislikes:r.dislike_count-(rc===-1?1:0),w7:o.w7||0,
    comments:sg?sg.map(s=>({id:s.id,author:s.author_name,by:(s.status==='pending'&&!own)?S.me.token:null,text:s.body,created:Date.parse(s.created_at),adopted:s.status==='adopted',dismissed:s.status==='dismissed'})):(o.comments||[]),
    history:o.history||[],status:r.made_at?(o.status||'private'):'open',product:o.product||null,edited:!!r.edited_at,similarTo:r.similar_to?[r.similar_to]:(o.similarTo||[]),diff:r.diff||o.diff||'',rises:RISEMAP[r.id]||[],modOk:!!r.mod_ok,demo:r.demo||null});
+  {const dt=r.demo&&DEMO_TX[r.id];if(dt&&dt.ar===r.title){i.title=Object.assign({ar:r.title},dt.t);i.desc=Object.assign({ar:r.description},dt.d)}}
   if(!had)S.ideas.push(i);out.push(i)});
  /* The older idea each one links to must be loaded too, so its link shows */
  const need=[...new Set(rows.map(r=>r.similar_to).filter(x=>x&&!byId(x)))];
