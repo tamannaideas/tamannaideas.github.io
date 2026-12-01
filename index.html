@@ -910,11 +910,10 @@ select option{background:var(--surface);color:var(--fg)}
 @media (hover:hover){html.lg .card:hover::before{-webkit-backdrop-filter:url(#lgCardEdge) saturate(170%);backdrop-filter:url(#lgCardEdge) saturate(170%)}}
 /* ::after shows two parts only: the centre (14px in from the edge) and the outer 1.5px rim line; the 14px ring between
    them is left to the lens layer underneath */
-.card::after{border:1.5px solid transparent;padding:18.5px;
- -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0) border-box;
- -webkit-mask-composite:source-over,xor;
- mask:linear-gradient(#000 0 0) content-box add,linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0) border-box;
- background:linear-gradient(var(--card-tint),var(--card-tint)) content-box}
+/* The flat centre is its own rounded panel 20px in from the edge, with soft corners of its own
+   (clipping it to a content box left it with almost square corners) */
+.card::after{inset:20px;border:0;padding:0;border-radius:14px;-webkit-mask:none;mask:none;background:var(--card-tint);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
 /* Rim light: drawn in the lens layer's own 1.5px border, so the gradient never washes over the centre */
 .card::before{padding:20px;border:0;
  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,0) 45%,rgba(255,255,255,0) 55%,rgba(255,255,255,.05));
@@ -936,7 +935,6 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 /* Speed: card masks are only needed while the lens is on (card under the mouse). Other cards drop them, so 24 masked
    layers are not recomputed on every scroll step. Without a mask the centre tint simply stays inside its content box. */
 .card:not(:hover)::before,.card:not(:hover)::after{-webkit-mask:none;mask:none}
-.card:not(:hover)::after{background-clip:content-box}
 /* The little step animations in the welcome block play twice, then rest (they used to loop forever and kept the page busy) */
 .story .ic,.hm-steps span{animation-iteration-count:2!important}
 /* Install-the-app box */
@@ -1263,7 +1261,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011342',LOADING={};
+const LANGV='202612011346',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
