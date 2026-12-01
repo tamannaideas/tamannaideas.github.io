@@ -929,16 +929,18 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
 .poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(110%);backdrop-filter:var(--lz) saturate(110%)}
 /* the welcome block's tint is more colourful than the cards', so its glass effect gets a matching colour boost */
-.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(105%);backdrop-filter:var(--lz) saturate(105%)}
+.hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(118%);backdrop-filter:var(--lz) saturate(118%)}
+/* the welcome block's glass comes in quickly, so it is already there while the block unfolds */
+.hero>.lz{transition-duration:.2s}
 /* dark mode */
-:root[data-theme="dark"] .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(100%);backdrop-filter:var(--lz) saturate(100%)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(100%);backdrop-filter:var(--lz) saturate(100%)}}
+:root[data-theme="dark"] .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(115%);backdrop-filter:var(--lz) saturate(115%)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(115%);backdrop-filter:var(--lz) saturate(115%)}}
 .hero{transition:background-color .45s ease}
 .lz-a{inset:0;border-radius:inherit}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
-:root{--glass-warm:rgba(255,248,240,.20);--hero-glass:rgba(236,212,190,.40)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(66,46,32,.44)}}
-:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(66,46,32,.44)}
+:root{--glass-warm:rgba(255,248,240,.20);--hero-glass:rgba(238,204,172,.40)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(74,48,28,.44)}}
+:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(74,48,28,.44)}
 /* Cards: the whole card is the glass. The inner panel is gone; its rim light moves to the outer edge. */
 html.lg .card::before{background:none!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important}
 html.lg .card::after{inset:0!important;border-radius:inherit!important;background:var(--glass-warm)!important;
@@ -1323,7 +1325,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011646',LOADING={};
+const LANGV='202612011652',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1785,8 +1787,14 @@ function lensOn(host){
  if(e.isIntersecting)lensOn(c);else c.classList.remove('lens-on')}}):null;
 const LENS_SEEN=new WeakSet();
 /* a box that changes size (the examples box opening, a card's text growing) gets strips cut to its new size */
-const LENS_RO='ResizeObserver' in window?new ResizeObserver(es=>{for(const e of es){const c=e.target;if(c.classList.contains('lens-on'))lensOn(c)}}):null;
-function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll(LENS_HOSTS).forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c);LENS_RO&&LENS_RO.observe(c)}})}
+/* While a box is still growing (the welcome block unfolding) its current lens just stretches with it - the bend maps
+   are scaled to the box anyway - and a fresh, exact one is made only once the size has settled. Remaking it on every
+   step kept the glass from showing until the movement stopped. */
+const LENS_RO='ResizeObserver' in window?new ResizeObserver(es=>{for(const e of es){const c=e.target;if(!c.classList.contains('lens-on'))continue;
+ clearTimeout(c._lzT);c._lzT=setTimeout(()=>{if(c.classList.contains('lens-on'))lensOn(c)},180)}}):null;
+function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll(LENS_HOSTS).forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c);LENS_RO&&LENS_RO.observe(c);
+  /* the welcome block opens at the top of the page: start its glass at once instead of waiting for the visibility check */
+  if(c.classList.contains('hero')&&c.getBoundingClientRect().top<innerHeight)lensOn(c)}})}
 window.addEventListener('load',watchCardLens);
 /* Background picture drawn at the screen's real resolution: the four orange glows computed pixel by pixel with the same
    smooth fade as before (no browser gradient speckle), a 1-level invisible dither so no colour steps appear, and the dot
