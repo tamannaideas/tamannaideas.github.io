@@ -1304,7 +1304,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011505',LOADING={};
+const LANGV='202612011510',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2223,7 +2223,20 @@ async function appInstall(){if(!APP.prompt)return;APP.prompt.prompt();const r=aw
 function appLater(){try{localStorage.setItem('tm_app_later','1')}catch(e){}document.querySelectorAll('.app-box').forEach(e=>e.remove())}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();APP.prompt=e;if(UI.view==='feed'&&!document.querySelector('.app-box')){const h=document.querySelector('#view .hero, #view .hero-mini');if(h)h.insertAdjacentHTML('afterend',appBannerHTML())}});
 window.addEventListener('appinstalled',()=>{APP.prompt=null;document.querySelectorAll('.app-box').forEach(e=>e.remove())});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ /* Open tabs pick up a new version by themselves: the worker is checked when the tab comes back into view and every
+    5 minutes; when a new version takes over, the page reloads once (not while someone is typing or has a window open) */
+ window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').then(r=>{
+  const chk=()=>r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setInterval(chk,5*60e3);
+ }).catch(()=>{}));
+ let swHad=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!swHad){swHad=true;return}
+  const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
+  if(document.querySelector('#modal:not([hidden])'))return;
+  location.reload();
+ });
+}
 function moreHTML(){
  return `<h2>${T('more')}</h2>${appBoxHTML(true)}${LIVE?acctSecHTML():''}
  <div class="msec" style="border:0;padding:0"><h3>${I.sparkle} ${T('aiLang')}</h3><div class="gs-wrap" data-gs="tlangSel"><select class="inp" id="tlangSel" aria-label="${T('aiLang')}">${['auto'].concat(TL).map(c=>`<option value="${c}"${(S.me.tlang||'auto')===c?' selected':''}>${c==='auto'?T('aiAuto')(langName(autoCode())):langName(c)}</option>`).join('')}</select></div><p class="muted" style="font-size:13px">${T('aiNote')}</p></div>
