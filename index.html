@@ -146,8 +146,10 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .hero.fold{animation:foldup .26s ease-in forwards}
 .hero[data-act="hero-tap"]{cursor:pointer}
 /* movement only, no fading: while a box is see-through the glass inside it cannot see the page and turns dark, then snaps light when the fade ends */
-@keyframes unfold{from{transform:scaleY(.85) translateY(-6px)}}
-@keyframes foldup{to{transform:scaleY(.85) translateY(-6px)}}
+/* the block is revealed from the top (clip) instead of being stretched: the glass stays put underneath and opens exactly
+   as fast as the block, instead of trailing behind a scaling box */
+@keyframes unfold{from{clip-path:inset(0 0 100% 0 round 26px)}to{clip-path:inset(0 0 0 0 round 26px)}}
+@keyframes foldup{from{clip-path:inset(0 0 0 0 round 26px)}to{clip-path:inset(0 0 100% 0 round 26px)}}
 /* Share, demand, pledges */
 .share-img{width:100%;max-width:420px;align-self:center;border-radius:12px;display:block;border:1px solid var(--line)}
 .demand{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:12px 14px}
@@ -924,8 +926,8 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 .lens-on .lz{opacity:1}
 .lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(105%);backdrop-filter:var(--lz) saturate(105%)}
 /* light mode: the pale background hides colour, so the glass gets a stronger colour boost there */
-:root[data-theme="light"] .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(170%);backdrop-filter:var(--lz) saturate(170%)}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(170%);backdrop-filter:var(--lz) saturate(170%)}}
+:root[data-theme="light"] .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(110%);backdrop-filter:var(--lz) saturate(110%)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(110%);backdrop-filter:var(--lz) saturate(110%)}}
 /* the welcome block and the floating box sit over warm glows: a smaller colour boost keeps them calm */
 .poll.lens-on>.lz{-webkit-backdrop-filter:var(--lz) saturate(110%);backdrop-filter:var(--lz) saturate(110%)}
 /* the welcome block's tint is more colourful than the cards', so its glass effect gets a matching colour boost */
@@ -1325,7 +1327,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011655',LOADING={};
+const LANGV='202612011657',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
