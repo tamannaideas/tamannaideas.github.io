@@ -908,6 +908,7 @@ select option{background:var(--surface);color:var(--fg)}
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),
   inset 0 14px 22px -16px rgba(255,255,255,.35),inset 0 -16px 24px -18px rgba(0,0,0,.45),inset 12px 0 20px -18px rgba(255,255,255,.18),inset -12px 0 20px -18px rgba(0,0,0,.25)}
 html.lg .card.lens-on::before{-webkit-backdrop-filter:var(--lens) saturate(170%);backdrop-filter:var(--lens) saturate(170%)}
+html.scrolling .card.lens-on::before{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* ::after shows two parts only: the centre (14px in from the edge) and the outer 1.5px rim line; the 14px ring between
    them is left to the lens layer underneath */
 /* The flat centre is its own rounded panel 20px in from the edge, with soft corners of its own
@@ -1261,7 +1262,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011349',LOADING={};
+const LANGV='202612011351',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1672,6 +1673,10 @@ const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for
 const LENS_SEEN=new WeakSet();
 function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll('.card').forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c)}})}
 window.addEventListener('load',watchCardLens);
+/* The card-rim lenses pause while the page is scrolling (with them on, scrolling fell to ~21 fps) and come back
+   180 ms after it stops, so the bent dots show at the edges whenever the page stands still. */
+let LENS_SCROLL_T;
+window.addEventListener('scroll',()=>{const h=document.documentElement;if(!h.classList.contains('scrolling'))h.classList.add('scrolling');clearTimeout(LENS_SCROLL_T);LENS_SCROLL_T=setTimeout(()=>h.classList.remove('scrolling'),180)},{passive:true});
 /* Panels that open on demand get their lens map when they appear */
 new MutationObserver(()=>{
  watchCardLens();
