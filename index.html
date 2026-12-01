@@ -1165,6 +1165,11 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 .sheet{--warm-fg:color-mix(in srgb,var(--fg) 84%,var(--wish));color:var(--warm-fg)}
 .sheet :is(h2,h3,b,strong,a,code,label,.link,.btn:not(.pri):not(.danger):not(.wa-btn):not(.x-btn):not(.snap-btn):not(.ig-btn)){color:var(--warm-fg)}
 .sheet .muted{color:color-mix(in srgb,var(--muted) 82%,var(--wish))}
+/* Light mode: rims of cards, icon buttons and glass boxes in warm cream instead of pure white */
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--glass:rgba(250,238,222,.55);--glass-rim:rgba(234,210,184,.78);--glass-hi:rgba(255,242,226,.85);--glass-lo:rgba(240,220,198,.35);--clear-rim:rgba(232,206,178,.85);--clear-sh:inset 0 1px 0 rgba(255,244,230,.95),inset 0 -1px 0 rgba(240,218,194,.5),inset 0 0 0 1px rgba(236,212,186,.3),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22)}}
+:root[data-theme="light"]{--glass:rgba(250,238,222,.55);--glass-rim:rgba(234,210,184,.78);--glass-hi:rgba(255,242,226,.85);--glass-lo:rgba(240,220,198,.35);--clear-rim:rgba(232,206,178,.85);--clear-sh:inset 0 1px 0 rgba(255,244,230,.95),inset 0 -1px 0 rgba(240,218,194,.5),inset 0 0 0 1px rgba(236,212,186,.3),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22)}
+@media (prefers-color-scheme: light){html:not([data-theme="dark"]) .card::before{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 6px 6px 14px -10px rgba(255,236,214,.35),inset -8px -8px 16px -10px rgba(120,70,30,.12)!important}html:not([data-theme="dark"]).lg .card::after{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 8px 8px 18px -12px rgba(255,236,214,.35),inset -10px -10px 20px -12px rgba(120,70,30,.12)!important}}
+html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 6px 6px 14px -10px rgba(255,236,214,.35),inset -8px -8px 16px -10px rgba(120,70,30,.12)!important}html[data-theme="light"].lg .card::after{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 8px 8px 18px -12px rgba(255,236,214,.35),inset -10px -10px 20px -12px rgba(120,70,30,.12)!important}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1484,7 +1489,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012155',LOADING={};
+const LANGV='202612012200',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
