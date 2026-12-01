@@ -931,6 +931,9 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 .lz{position:absolute;display:block;pointer-events:none;z-index:-1;opacity:0;transition:opacity .45s ease}
 /* the glass fades in when it switches on (a box that just opened used to jump from plain colour to glass in one frame) */
 .lens-on .lz{opacity:1}
+/* weak phones (html without .lg) never draw the lens; a phone that turns out slow fades its lens out first (html.lz-out) */
+html:not(.lg) .lz{display:none!important}
+html.lz-out .lz{opacity:0!important;transition:opacity .5s ease!important}
 .lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(105%);backdrop-filter:var(--lz) saturate(105%)}
 /* light mode: the pale background hides colour, so the glass gets a stronger colour boost there */
 :root[data-theme="light"] .lens-on .lz:not(.hero>.lz):not(.poll>.lz){-webkit-backdrop-filter:var(--lz) saturate(110%);backdrop-filter:var(--lz) saturate(110%)}
@@ -1337,7 +1340,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011806',LOADING={};
+const LANGV='202612011815',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1706,7 +1709,26 @@ const heroStats=()=>LIVE&&STATS?T('heroStats')(fmt(STATS.ideas),fmt(STATS.wishes
 /* Swap only the hero block, so the composer and feed below keep their state */
 function repaintHero(){const el=document.querySelector('#view .hero, #view .hero-mini');if(el)el.outerHTML=heroHTML()}
 /* Liquid-glass lens edges need SVG filters in backdrop-filter, which only Chromium browsers draw; Safari/Firefox keep the plain glass */
-(()=>{const b=navigator.userAgentData&&navigator.userAgentData.brands;if(b&&b.some(x=>/Chromium|Google Chrome|Microsoft Edge/.test(x.brand)))document.documentElement.classList.add('lg')})();
+(()=>{const b=navigator.userAgentData&&navigator.userAgentData.brands;if(!(b&&b.some(x=>/Chromium|Google Chrome|Microsoft Edge/.test(x.brand))))return;
+ /* Phones only (touch screen): a weak phone gets the light frosted glass instead of the full lens. Laptops are never checked. */
+ const mm=q=>window.matchMedia&&matchMedia(q).matches;
+ if(mm('(pointer:coarse)')){let lite=false;try{lite=localStorage.getItem('tm.lite')==='1'}catch(e){}
+  const n=navigator,c=n.connection;
+  if(lite||(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData)||mm('(prefers-reduced-motion: reduce)'))return}
+ document.documentElement.classList.add('lg')})();
+/* A phone that got the full lens measures its real speed during the first scroll: under 30 frames a second it fades the
+   lens out, switches to the frosted glass, and remembers that for the next visits. */
+(()=>{const R=document.documentElement;if(!R.classList.contains('lg')||!(window.matchMedia&&matchMedia('(pointer:coarse)').matches))return;
+ let last=0,prev=0,frames=0,time=0,on=false,done=false;
+ const tick=t=>{if(done)return;if(prev&&t-last<150){const d=t-prev;if(d<250){frames++;time+=d}}prev=t;
+  if(time>=1500){done=true;removeEventListener('scroll',sc);const fps=frames*1000/time;
+   if(fps<30){try{localStorage.setItem('tm.lite','1')}catch(e){}R.classList.add('lz-out');
+    setTimeout(()=>{R.classList.remove('lg');R.classList.remove('lz-out');document.querySelectorAll('.lens-on').forEach(e=>e.classList.remove('lens-on'))},550)}
+   return}
+  if(performance.now()-last<600)requestAnimationFrame(tick);else{on=false;prev=0}};
+ const sc=()=>{last=performance.now();if(!on){on=true;prev=0;requestAnimationFrame(tick)}};
+ addEventListener('scroll',sc,{passive:true});
+ window.__lzFps=()=>({frames,time,fps:time?frames*1000/time:null,done})})();
 /* Convex lens edges. For the glass part in use (the card under the mouse, an open panel) a displacement map is drawn to
    that element's exact size: neutral in the middle; inside a ring of width w along each edge it pulls the picture inward
    following ((w-d)/w)^2, so what is behind gets stretched and magnified more and more the closer it is to the rim
@@ -1798,6 +1820,7 @@ function lzFilter(W,H,w,calm){
 }
 let HERO_LZ=null;
 function lensOn(host){
+ if(!document.documentElement.classList.contains('lg'))return; /* phone switched to the frosted glass */
  /* The welcome block re-opens from zero height: it takes its last glass at once (the bend maps stretch with the box), so
     the glass grows together with the block instead of following it; an exact one replaces it once it is open */
  if(host.classList.contains('hero')&&HERO_LZ&&document.getElementById(HERO_LZ)&&!host.classList.contains('lens-on')){
