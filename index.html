@@ -918,12 +918,12 @@ select option{background:var(--surface);color:var(--fg)}
 /* Edge lens strips (added by script to glass boxes on screen): four thin bands along the edges that bend the dots behind.
    They sit under the box's own content and under the card's centre panel, and stay on while scrolling. */
 html.lg :is(.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box){position:relative;isolation:isolate}
-.lz{position:absolute;display:block;pointer-events:none;z-index:-1;--lzT:30px}
+.lz{position:absolute;display:block;pointer-events:none;z-index:-1}
 .lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(170%);backdrop-filter:var(--lz) saturate(170%)}
-.lz-t,.lz-b{left:0;right:0;height:var(--lzT)}
+.lz-t,.lz-b{left:0;right:0;height:var(--lzH,36px)}
 .lz-t{top:0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
 .lz-b{bottom:0;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}
-.lz-l,.lz-r{top:0;bottom:0;width:var(--lzT)}
+.lz-l,.lz-r{top:0;bottom:0;width:var(--lzW,22px)}
 .lz-l{left:0}.lz-r{right:0}
 .lz-l{border-radius:inherit;border-top-right-radius:0;border-bottom-right-radius:0}
 .lz-r{border-radius:inherit;border-top-left-radius:0;border-bottom-left-radius:0}
@@ -1292,7 +1292,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011451',LOADING={};
+const LANGV='202612011454',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1716,8 +1716,10 @@ function lensOn(host){
     whole box instead (they are small, so it stays cheap). */
  const want=card?4:1;let z=box.querySelectorAll(':scope>.lz');
  if(z.length!==want){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin',card?'<i class="lz lz-t" aria-hidden="true"></i><i class="lz lz-b" aria-hidden="true"></i><i class="lz lz-l" aria-hidden="true"></i><i class="lz lz-r" aria-hidden="true"></i>':'<i class="lz lz-a" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
- const T=20;host.style.setProperty('--lzT',T+'px');
- const side=Math.max(1,H-2*T),ids=card?{t:lzFilter('t',W,T,w),b:lzFilter('b',W,T,w),l:lzFilter('l',T,H,w),r:lzFilter('r',T,H,w)}:{a:lzFilter('a',W,H,w)};
+ /* every strip edge must end under the card's inner panel (20px in, corners rounded 14px): the side strips are 22px wide,
+    the top/bottom strips 36px tall so they also fill the gap left where the panel's corner curves (that gap showed a short dark line) */
+ const TW=22,TH=36;host.style.setProperty('--lzW',TW+'px');host.style.setProperty('--lzH',TH+'px');
+ const ids=card?{t:lzFilter('t',W,TH,w),b:lzFilter('b',W,TH,w),l:lzFilter('l',TW,H,w),r:lzFilter('r',TW,H,w)}:{a:lzFilter('a',W,H,w)};
  z.forEach(e=>{const k=e.className.match(/lz-(\w)/)[1];if(ids[k])e.style.setProperty('--lz','url(#'+ids[k]+')')});
  host.classList.add('lens-on');
 }
