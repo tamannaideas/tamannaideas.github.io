@@ -730,15 +730,15 @@ h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
 body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .bnav{border-width:1px 0 0}
 /* Liquid-glass edges (only where the browser supports SVG lenses): text scrolling under the rim bends like through a glass lens */
-html.lg .hdr,html.lg body::before{-webkit-backdrop-filter:url(#lgTop) saturate(185%);backdrop-filter:url(#lgTop) saturate(185%)}
-@media (max-width:760px){html.lg .bnav{-webkit-backdrop-filter:url(#lgBar) saturate(170%);backdrop-filter:url(#lgBar) saturate(170%)}}
+/* Speed: the top and bottom bars keep plain glass. A live lens on them was redrawn on every scroll step and cut scrolling from about 60 to 16 frames per second. The lens stays on panels that open on demand. */
+
 html.lg .lang-pop{-webkit-backdrop-filter:url(#lgPop) saturate(190%)!important;backdrop-filter:url(#lgPop) saturate(190%)!important}
 html.lg .hdr,html.lg .bnav,html.lg .lang-pop{box-shadow:inset 0 1px 0 var(--glass-hi),inset 1px 0 0 var(--glass-lo),inset -1px 0 0 var(--glass-lo),inset 0 -1px 0 var(--glass-lo),inset 0 0 18px -6px rgba(255,255,255,.18),0 10px 30px -14px rgba(0,0,0,.35)}
 /* The top bar's frosted glass sits on its own layer behind the bar's content. If the bar itself had the blur,
    the language panel (which drops out of the bar) could only blur what is inside the bar, and looked like plain see-through plastic. */
 .hdr,html.lg .hdr{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .hdr::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%)}
-html.lg .hdr::before{-webkit-backdrop-filter:url(#lgTop) saturate(185%);backdrop-filter:url(#lgTop) saturate(185%)}
+
 /* Real-glass light on every glass part (Chromium): the page behind bends at the rim and splits into red/green/blue fringes.
    Big panels use a gentle lens, small buttons a tighter one. Cards keep only the colour fringe on their rim (lighter on the phone). */
 html.lg .sheet{-webkit-backdrop-filter:url(#lgSheet) saturate(185%)!important;backdrop-filter:url(#lgSheet) saturate(185%)!important}
@@ -1253,7 +1253,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011324',LOADING={};
+const LANGV='202612011327',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
