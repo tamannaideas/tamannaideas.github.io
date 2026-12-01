@@ -143,14 +143,14 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .hm-steps span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;animation:beat 6s infinite;animation-delay:calc(var(--k) * 1.5s)}
 .hero-mini[data-act="hero-peek"]{cursor:pointer}
 .hero-mini[data-act="hero-peek"]:hover{border-color:var(--wish)}
-.hero.peek{animation:unfold .3s ease-out;transform-origin:top center}
-.hero.fold{animation:foldup .26s ease-in forwards}
+.hero.peek{animation:unfold .3s ease-out;overflow:hidden}
+.hero.fold{animation:foldup .26s ease-in forwards;overflow:hidden}
 .hero[data-act="hero-tap"]{cursor:pointer}
 /* movement only, no fading: while a box is see-through the glass inside it cannot see the page and turns dark, then snaps light when the fade ends */
-/* the block is revealed from the top (clip) instead of being stretched: the glass stays put underneath and opens exactly
-   as fast as the block, instead of trailing behind a scaling box */
-@keyframes unfold{from{clip-path:inset(0 0 100% 0 round 26px)}to{clip-path:inset(0 0 0 0 round 26px)}}
-@keyframes foldup{from{clip-path:inset(0 0 0 0 round 26px)}to{clip-path:inset(0 0 100% 0 round 26px)}}
+/* the block grows open (height), with no clip, fade or scaling on it: any of those cuts the glass inside off from the page,
+   so it went dark until the movement ended and then snapped light */
+@keyframes unfold{from{max-height:0;padding-top:0;padding-bottom:0}to{max-height:640px}}
+@keyframes foldup{from{max-height:640px}to{max-height:0;padding-top:0;padding-bottom:0}}
 /* Share, demand, pledges */
 .share-img{width:100%;max-width:420px;align-self:center;border-radius:12px;display:block;border:1px solid var(--line)}
 .demand{display:flex;flex-direction:column;gap:6px;background:var(--surface-2);border-radius:12px;padding:12px 14px}
@@ -1328,7 +1328,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011659',LOADING={};
+const LANGV='202612011704',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
