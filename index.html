@@ -1120,7 +1120,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011205',LOADING={};
+const LANGV='202612011217',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1482,14 +1482,18 @@ function refreshCard(id){const i=byId(id);document.querySelectorAll(`.card[data-
 /* ---------- feed ---------- */
 /* Live totals come from the database (all ideas), not from the ideas loaded on this page */
 const heroStats=()=>LIVE&&STATS?T('heroStats')(fmt(STATS.ideas),fmt(STATS.wishes),fmt(STATS.made)):T('heroStats')(fmt(S.ideas.length),fmt(S.ideas.reduce((s,i)=>s+yesN(i),0)),fmt(S.ideas.filter(i=>i.status!=='open').length));
-/* The animated 4-step story (idea → post → factory → everyone happy). Shown on every visit unless the visitor hides it; also opens the explainer. */
+/* The animated 4-step story (idea → post → factory → everyone happy). Shown open at the start of every visit, then folds; also opens the explainer. */
 /* Swap only the hero block, so the composer and feed below keep their state */
 function repaintHero(){const el=document.querySelector('#view .hero, #view .hero-mini');if(el)el.outerHTML=heroHTML()}
 function endPeek(){clearTimeout(UI.peekT);if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}}
 const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.heart];return `<ol class="story">${st.map((s,k)=>`<li style="--k:${k}"><span class="ic">${ic[k]}</span><span>${s}</span></li>`).join('')}</ol>`};
 function heroHTML(){
- /* The welcome block always stays open at the top (tapping it used to hide it for good, which looked like it had vanished) */
- return `<section class="hero${UI.heroPeek?' peek':''}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p><p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
+ /* Every visit opens with the full welcome block; it folds into a one-line strip by itself after 15 seconds (or when tapped).
+    Tapping the strip opens it again for another 15 seconds. */
+ if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(endPeek,15000)}
+ const ic=[I.bulb,I.phone,I.factory,I.heart];
+ if(!UI.heroPeek)return `<div class="hero-mini" data-act="hero-peek" role="button" tabindex="0" aria-label="${T('heroShowL')}"><span class="hm-steps" aria-hidden="true">${ic.map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('<i></i>')}</span><span class="hm-t">${T('miniTag')}<br><span class="hero-stats tnum">${heroStats()}</span></span><button class="link" data-act="how">${T('heroHow')}</button></div>`;
+ return `<section class="hero peek" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p><p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
 }
 function composeHTML(){
  if(!UI.composeOpen)return `<div class="compose-row"><button class="compose-bar" data-act="compose-open"><span class="pl">${I.plus}</span>${T('composePh')}</button><button class="invite-btn" data-act="invite" title="${T('invite')}" aria-label="${T('invite')}">${I.share}<span>${T('invite')}</span></button></div>`;
