@@ -57,7 +57,7 @@
   --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#D8904F; --ai:#AEB7CF; --ai-soft:#23262E;
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
-  --glow-a:rgba(216,144,79,.18); --glow-b:rgba(255,170,90,.10);
+  --glow-a:rgba(216,144,79,.30); --glow-b:rgba(255,160,80,.17); --glow-c:rgba(196,116,51,.16);
   --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.13),rgba(216,144,79,.025));
   --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 1.5px 0 1px -0.5px rgba(255,70,60,.30),inset -1.5px 0 1px -0.5px rgba(60,150,255,.30),inset 0 -1.5px 1px -0.5px rgba(90,255,190,.12),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -68,7 +68,7 @@
   --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#D8904F; --ai:#AEB7CF; --ai-soft:#23262E;
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
-  --glow-a:rgba(216,144,79,.18); --glow-b:rgba(255,170,90,.10);
+  --glow-a:rgba(216,144,79,.30); --glow-b:rgba(255,160,80,.17); --glow-c:rgba(196,116,51,.16);
   --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.13),rgba(216,144,79,.025));
   --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 1.5px 0 1px -0.5px rgba(255,70,60,.30),inset -1.5px 0 1px -0.5px rgba(60,150,255,.30),inset 0 -1.5px 1px -0.5px rgba(90,255,190,.12),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}
 
@@ -922,17 +922,17 @@ select option{background:var(--surface);color:var(--fg)}
   inset 6px 6px 14px -10px rgba(255,255,255,.45),inset -8px -8px 16px -10px rgba(0,0,0,.45)}
 .card>.c-side{border-inline-start-color:rgba(255,255,255,.08)!important}
 :root{--card-tint:rgba(255,252,246,.72)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--card-tint:rgba(30,26,23,.72)}}
-:root[data-theme="dark"]{--card-tint:rgba(30,26,23,.72)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--card-tint:rgba(40,28,19,.66)}}
+:root[data-theme="dark"]{--card-tint:rgba(40,28,19,.66)}
 @media (hover:hover){.card:hover{box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px -26px rgba(0,0,0,.65),0 30px 60px -30px rgba(196,116,51,.35)!important}}
 /* A faint fixed dot pattern behind everything, so the lens at the card rims is visible while scrolling */
 /* Glows and dots sit on one fixed layer of their own: the browser paints it once instead of repainting a fixed background on every scroll step */
 body{background:var(--bg)!important}
 html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(900px 520px at 88% -8%,var(--glow-a),transparent 70%),radial-gradient(760px 480px at 6% 4%,var(--glow-b),transparent 72%)}
-:root{--dots:rgba(60,35,10,.10)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,255,255,.07)}}
-:root[data-theme="dark"]{--dots:rgba(255,255,255,.07)}
+ background:radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(1000px 620px at 88% -8%,var(--glow-a),transparent 70%),radial-gradient(820px 560px at 6% 4%,var(--glow-b),transparent 72%),radial-gradient(900px 700px at 20% 105%,var(--glow-c,transparent),transparent 70%),radial-gradient(700px 600px at 100% 60%,var(--glow-c,transparent),transparent 70%)}
+:root{--dots:rgba(60,35,10,.10);--glow-c:rgba(214,128,60,.12)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,196,150,.09)}}
+:root[data-theme="dark"]{--dots:rgba(255,196,150,.09)}
 /* Speed: card masks are only needed while the lens is on (card under the mouse). Other cards drop them, so 24 masked
    layers are not recomputed on every scroll step. Without a mask the centre tint simply stays inside its content box. */
 .card:not(:hover)::before,.card:not(:hover)::after{-webkit-mask:none;mask:none}
@@ -1263,7 +1263,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011339',LOADING={};
+const LANGV='202612011342',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
