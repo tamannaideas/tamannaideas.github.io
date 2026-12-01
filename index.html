@@ -947,8 +947,10 @@ html.lg :is(.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box)
 /* Glows and dots sit on one fixed layer of their own: the browser paints it once instead of repainting a fixed background on every scroll step */
 body{background:var(--bg)!important}
 html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(1000px 620px at 88% -8%,var(--glow-a),transparent 70%),radial-gradient(820px 560px at 6% 4%,var(--glow-b),transparent 72%),radial-gradient(900px 700px at 20% 105%,var(--glow-c,transparent),transparent 70%),radial-gradient(700px 600px at 100% 60%,var(--glow-c,transparent),transparent 70%)}
-:root{--dots:rgba(60,35,10,.10);--glow-c:rgba(214,128,60,.12)}
+ background:var(--grain),radial-gradient(circle at 1px 1px,var(--dots) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(1000px 620px at 88% -8%,var(--glow-a),transparent 70%),radial-gradient(820px 560px at 6% 4%,var(--glow-b),transparent 72%),radial-gradient(900px 700px at 20% 105%,var(--glow-c,transparent),transparent 70%),radial-gradient(700px 600px at 100% 60%,var(--glow-c,transparent),transparent 70%)}
+:root{--dots:rgba(60,35,10,.10);--glow-c:rgba(214,128,60,.12);
+ /* very faint grain (drawn once, tiled): breaks up visible colour steps (banding) in the big soft glows on 8-bit screens */
+ --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/180px 180px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--dots:rgba(255,196,150,.09)}}
 :root[data-theme="dark"]{--dots:rgba(255,196,150,.09)}
 /* Speed: card masks are only needed while the lens is on (cards on screen). Other cards drop them, so 24 masked
@@ -959,8 +961,10 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 /* The little step animations in the welcome block play twice, then rest (they used to loop forever and kept the page busy) */
 .story .ic,.hm-steps span{animation-iteration-count:2!important}
 /* The open welcome block ("Wish it... and someone will make it") is frosted like the top bar; the folded strip stays clear */
-.hero{-webkit-backdrop-filter:blur(6px) saturate(150%);backdrop-filter:blur(6px) saturate(150%);
- background:color-mix(in srgb,var(--bg) 46%,transparent)!important}
+/* No live blur on this big block: the browser blurs large areas at low resolution, which showed as blocky colour steps
+   over the dark glow. A dense tint looks frosted, and a very faint grain hides any steps in the gradient. */
+.hero{-webkit-backdrop-filter:none;backdrop-filter:none;
+ background:var(--grain),color-mix(in srgb,var(--bg) 86%,transparent)!important}
 /* No shine gradient on this big block: a wide soft gradient over a blur shows visible colour steps (banding), which looked
    like hard pixelated diagonal edges */
 /* Install-the-app box */
@@ -1287,7 +1291,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011437',LOADING={};
+const LANGV='202612011443',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
