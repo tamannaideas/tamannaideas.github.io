@@ -1146,6 +1146,7 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 .hero-t p{text-wrap:pretty}
 .hero-t .hero-note{color:var(--fg);opacity:.85;font-size:.92em;margin-top:10px;line-height:1.7}
 .hero-t .hero-stats{text-align:center;max-width:none!important}
+@media (min-width:761px){.hero-t p{max-width:none}}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1465,7 +1466,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012105',LOADING={};
+const LANGV='202612012110',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
