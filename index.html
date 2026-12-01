@@ -922,9 +922,9 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-b
 .lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(190%);backdrop-filter:var(--lz) saturate(190%)}
 .lz-a{inset:0;border-radius:inherit}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
-:root{--glass-warm:rgba(255,246,236,.50);--hero-glass:rgba(236,190,148,.42)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.50);--hero-glass:rgba(74,42,20,.46)}}
-:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.50);--hero-glass:rgba(74,42,20,.46)}
+:root{--glass-warm:rgba(255,246,236,.30);--hero-glass:rgba(236,190,148,.42)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.36);--hero-glass:rgba(74,42,20,.46)}}
+:root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.36);--hero-glass:rgba(74,42,20,.46)}
 /* Cards: the whole card is the glass. The inner panel is gone; its rim light moves to the outer edge. */
 html.lg .card::before{background:none!important;box-shadow:none!important;-webkit-mask:none!important;mask:none!important}
 html.lg .card::after{inset:0!important;border-radius:inherit!important;background:var(--glass-warm)!important;
@@ -1304,7 +1304,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011510',LOADING={};
+const LANGV='202612011513',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1708,7 +1708,9 @@ function lzFilter(W,H,w){
  const f=base.cloneNode(true);f.id=id;f.removeAttribute('data-key');base.parentNode.appendChild(f);
  const im=f.querySelectorAll('feImage');
  im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
- f.querySelectorAll('feDisplacementMap').forEach(d=>d.setAttribute('scale',(0.8*w).toFixed(1))); /* a bit stronger than the panel */
+ f.querySelectorAll('feDisplacementMap').forEach(d=>d.setAttribute('scale',(0.9*w).toFixed(1))); /* a bit stronger than the panel */
+ /* no blur here: it smeared the 1px background dots away, so nothing seemed to bend behind the glass */
+ f.querySelectorAll('feGaussianBlur').forEach(b=>b.setAttribute('stdDeviation','0'));
  f.querySelectorAll('feOffset').forEach(o=>o.setAttribute('dx',(+o.getAttribute('dx')>0?1:-1)*1.8)); /* wider colour split */
  LZ_FILTERS.set(id,f);
  if(LZ_FILTERS.size>80){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
@@ -1716,7 +1718,8 @@ function lzFilter(W,H,w){
 }
 function lensOn(host){
  const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<40||H<30)return;
- const w=Math.max(8,Math.min(28,Math.floor(Math.min(W,H)/3)));
+ /* a wide bending edge (up to 70px, about three rows of dots) so the bend is easy to see on the sparse dot pattern */
+ const w=Math.max(8,Math.min(70,Math.floor(Math.min(W,H)/3)));
  /* a closed <details> only draws its <summary>, so the lens layer goes inside the summary (still placed against the box) */
  const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
  let z=box.querySelectorAll(':scope>.lz');
