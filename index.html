@@ -1328,7 +1328,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011704',LOADING={};
+const LANGV='202612011708',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1793,7 +1793,10 @@ const LENS_SEEN=new WeakSet();
 /* While a box is still growing (the welcome block unfolding) its current lens just stretches with it - the bend maps
    are scaled to the box anyway - and a fresh, exact one is made only once the size has settled. Remaking it on every
    step kept the glass from showing until the movement stopped. */
-const LENS_RO='ResizeObserver' in window?new ResizeObserver(es=>{for(const e of es){const c=e.target;if(!c.classList.contains('lens-on'))continue;
+/* also boxes that start at zero height (the welcome block grows open from 0) get their glass once they have a size */
+const lzOnScreen=c=>{const r=c.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+const LENS_RO='ResizeObserver' in window?new ResizeObserver(es=>{for(const e of es){const c=e.target;
+ if(!c.classList.contains('lens-on')){if(lzOnScreen(c))lensOn(c);continue}
  clearTimeout(c._lzT);c._lzT=setTimeout(()=>{if(c.classList.contains('lens-on'))lensOn(c)},180)}}):null;
 function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll(LENS_HOSTS).forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c);LENS_RO&&LENS_RO.observe(c);
   /* the welcome block opens at the top of the page: start its glass at once instead of waiting for the visibility check */
