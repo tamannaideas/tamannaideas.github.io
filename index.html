@@ -1161,6 +1161,10 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 .hero-t p.hero-note{color:color-mix(in srgb,var(--fg) 84%,var(--wish))}
 .hero .link[data-act="how"]{color:color-mix(in srgb,var(--fg) 84%,var(--wish))!important}
 .hero-t p:not(.hero-note):not(.hero-stats){color:color-mix(in srgb,var(--muted) 82%,var(--wish))}
+/* Windows (the "More" panel and the others): text, links and buttons in warm off-white instead of pure white */
+.sheet{--warm-fg:color-mix(in srgb,var(--fg) 84%,var(--wish));color:var(--warm-fg)}
+.sheet :is(h2,h3,b,strong,a,code,label,.link,.btn:not(.pri):not(.danger):not(.wa-btn):not(.x-btn):not(.snap-btn):not(.ig-btn)){color:var(--warm-fg)}
+.sheet .muted{color:color-mix(in srgb,var(--muted) 82%,var(--wish))}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1480,7 +1484,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012150',LOADING={};
+const LANGV='202612012155',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
