@@ -45,7 +45,9 @@
   --glass:rgba(255,252,246,.52); --glass-rim:rgba(255,255,255,.75); --glass-hi:rgba(255,255,255,.9); --glass-lo:rgba(255,255,255,.25); --glass-line:rgba(60,40,20,.10);
   --sh-card:0 1px 2px rgba(60,35,10,.05),0 12px 32px -16px rgba(60,35,10,.24);
   --sh-hover:0 2px 6px rgba(60,35,10,.07),0 22px 44px -18px rgba(60,35,10,.34);
-  --glow-a:rgba(214,128,60,.16); --glow-b:rgba(255,190,120,.14);
+  --glow-a:rgba(214,128,60,.20); --glow-b:rgba(255,190,120,.18);
+  --clear:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.42)); --clear-warm:linear-gradient(160deg,rgba(255,236,214,.85),rgba(248,226,207,.45));
+  --clear-rim:rgba(255,255,255,.95); --clear-sh:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.4),0 1px 2px rgba(60,35,10,.06),0 12px 30px -16px rgba(60,35,10,.28);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
@@ -55,7 +57,9 @@
   --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#D8904F; --ai:#AEB7CF; --ai-soft:#23262E;
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
-  --glow-a:rgba(216,144,79,.14); --glow-b:rgba(255,170,90,.08); color-scheme:dark}}
+  --glow-a:rgba(216,144,79,.18); --glow-b:rgba(255,170,90,.10);
+  --clear:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.20),rgba(216,144,79,.06));
+  --clear-rim:rgba(255,255,255,.13); --clear-sh:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 34px -16px rgba(0,0,0,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
   --pri:#F1ECE3; --on-pri:#141210; --pri-soft:#2C2722;
@@ -64,7 +68,9 @@
   --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#D8904F; --ai:#AEB7CF; --ai-soft:#23262E;
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
-  --glow-a:rgba(216,144,79,.14); --glow-b:rgba(255,170,90,.08); color-scheme:dark}
+  --glow-a:rgba(216,144,79,.18); --glow-b:rgba(255,170,90,.10);
+  --clear:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.022)); --clear-warm:linear-gradient(160deg,rgba(216,144,79,.20),rgba(216,144,79,.06));
+  --clear-rim:rgba(255,255,255,.13); --clear-sh:inset 0 1px 0 rgba(255,255,255,.20),inset 0 -1px 0 rgba(255,255,255,.04),0 14px 34px -16px rgba(0,0,0,.7); color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
@@ -712,8 +718,14 @@ body{font-size:15.5px;line-height:1.65;font-feature-settings:"kern" 1;-webkit-fo
 :lang(hi) body{font-family:"IBM Plex Sans Devanagari","IBM Plex Sans",var(--font)}
 h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
 /* Glass: see-through with a light touch of blur (not frosted), a bright rim on top and a soft edge */
-.glass,.hdr,.bnav,.hero-mini,.compose-bar,.invite-btn,.sheet,.tr-dd[open]{background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);
+/* Frosted glass only for bars and windows that float over the page (top bar, phone bar, pop-up windows) */
+.glass,.hdr,.bnav,.sheet{background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);
  border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),0 8px 30px -12px rgba(40,20,5,.18)}
+/* Clear glass (no blur) for everything else that sits on the page: see-through, bright rim, light catching the top edge */
+.card,.hero,.hero-mini,.ex-box,.ex-card,.compose-bar,.compose,.invite-btn,.icon-btn,.ab,.pb.n,.btn:not(.pri):not(.danger):not(.wa-btn):not(.x-btn):not(.snap-btn):not(.ig-btn),.tr-dd,.app-box,.end-box,.empty-box,.mini,.plan,.inp,.chip:not(.ok):not(.mine):not(.demo),.c-side .badge,.drawer,.demand{
+ background:var(--clear)!important;border:1px solid var(--clear-rim)!important;box-shadow:var(--clear-sh);-webkit-backdrop-filter:none;backdrop-filter:none}
+.poll{background:var(--clear-warm)!important;border:1px solid var(--clear-rim)!important;box-shadow:var(--clear-sh)}
+@media (hover:hover){.card:hover,.ex-card:hover{box-shadow:var(--clear-sh),var(--sh-hover)}}
 .hdr{border-width:0 0 1px;border-bottom-color:var(--glass-line);box-shadow:inset 0 -1px 0 var(--glass-lo)}
 body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .bnav{border-width:1px 0 0}
@@ -731,7 +743,7 @@ body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-
 .tab{font-weight:600;transition:color .2s}
 .tab.on::after{inset-inline:30%;height:3px;border-radius:3px}
 /* Welcome block: big clear headline */
-.hero{border:1px solid var(--glass-rim);background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);box-shadow:inset 0 1px 0 var(--glass-hi),var(--sh-card);border-radius:26px;padding:34px 28px 22px;gap:24px}
+.hero{border-radius:26px;padding:34px 28px 22px;gap:24px}
 .hero h1{font-size:clamp(28px,5.2vw,44px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .hero h1::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--wish),#E9A66B)}
 .hero-t p{font-size:16.5px}
@@ -758,8 +770,9 @@ body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-
 .compose-bar{border-style:solid;border-radius:18px;font-weight:500}
 .compose-bar .pl{background:linear-gradient(180deg,#E9A66B,var(--wish));color:#fff}
 /* Translate: one quiet line that opens */
-.tr-dd{flex-basis:100%}
-.tr-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:4px 10px;border-radius:99px;border:1px solid var(--glass-line)}
+.tr-dd{flex-basis:auto;border-radius:99px;align-self:flex-start}
+.tr-dd[open]{flex-basis:100%;border-radius:18px}
+.tr-dd summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:5px 12px;border-radius:99px}
 .tr-dd summary::-webkit-details-marker{display:none}
 .tr-dd summary svg{width:15px;height:15px}
 .tr-dd summary:hover{color:var(--fg)}
@@ -775,6 +788,16 @@ body::before{background:var(--glass);-webkit-backdrop-filter:blur(6px);backdrop-
 #view.enter>*{animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 #view.enter>*:nth-child(2){animation-delay:.04s}#view.enter>*:nth-child(3){animation-delay:.08s}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
+/* Examples: a single line that opens */
+.ex-box{padding:0;gap:0}
+.ex-box>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:16px 20px;border-radius:24px}
+.ex-box>summary::-webkit-details-marker{display:none}
+.ex-box>summary h2{font-size:16px}
+.ex-box>summary p{grid-column:1/-1;font-size:13.5px;margin:0}
+.ex-chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--clear);border:1px solid var(--clear-rim);box-shadow:var(--clear-sh);font-size:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ex-box[open] .ex-chev{transform:rotate(180deg)}
+.ex-box[open] .ex-row{padding:0 16px 16px;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.ex-box:not([open]) summary p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 /* Install-the-app box */
 .app-box{border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
 .app-h{display:flex;gap:12px;align-items:center}
@@ -1097,7 +1120,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011142',LOADING={};
+const LANGV='202612011159',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1465,10 +1488,8 @@ function repaintHero(){const el=document.querySelector('#view .hero, #view .hero
 function endPeek(){clearTimeout(UI.peekT);if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}}
 const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.heart];return `<ol class="story">${st.map((s,k)=>`<li style="--k:${k}"><span class="ic">${ic[k]}</span><span>${s}</span></li>`).join('')}</ol>`};
 function heroHTML(){
- const ic=[I.bulb,I.phone,I.factory,I.heart];
- /* Collapsed strip: tapping it opens the animated story for one cycle, then it folds back by itself */
- if(UI.heroCollapsed&&!UI.heroPeek)return `<div class="hero-mini" data-act="hero-peek" role="button" tabindex="0" aria-label="${T('heroShowL')}"><span class="hm-steps" aria-hidden="true">${ic.map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('<i></i>')}</span><span class="hm-t">${T('miniTag')}<br><span class="hero-stats tnum">${heroStats()}</span></span><button class="link" data-act="how">${T('heroHow')}</button></div>`;
- return `<section class="hero${UI.heroPeek?' peek':''}" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p><p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
+ /* The welcome block always stays open at the top (tapping it used to hide it for good, which looked like it had vanished) */
+ return `<section class="hero${UI.heroPeek?' peek':''}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p><p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
 }
 function composeHTML(){
  if(!UI.composeOpen)return `<div class="compose-row"><button class="compose-bar" data-act="compose-open"><span class="pl">${I.plus}</span>${T('composePh')}</button><button class="invite-btn" data-act="invite" title="${T('invite')}" aria-label="${T('invite')}">${I.share}<span>${T('invite')}</span></button></div>`;
@@ -1508,8 +1529,10 @@ function examplesHTML(){let d=S.ideas.filter(i=>i.demo);if(!d.length)return '';
  const tab=UI.tab==='top'||UI.tab==='made'?UI.tab:'new',k=tab==='top'?'exTop':tab==='made'?'exMade':'ex';
  if(tab==='top')d=d.slice().sort((a,b)=>yesN(b)-yesN(a));
  const extra=(i,n)=>tab==='top'?`<span class="ex-meta tnum">#${n+1} · ${fmt(yesN(i))} ${T('wishers')}</span>`:tab==='made'&&i.product?`<span class="ex-meta tnum">${money(i.product.price)} · ${esc(i.product.factory)}</span>`:'';
- return `<section class="ex-box" aria-labelledby="ex-h"><div class="ex-head"><h2 id="ex-h">${T(k+'T')}</h2><p>${T(k+'P')}</p></div><div class="ex-row">${d.map((i,n)=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
-  return `<a class="ex-card" href="#idea-${i.id}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<span class="chip demo">🧪 ${T('demoL')}</span><b>${esc(tx(i.title))}</b>${extra(i,n)}<span class="ex-go">${T('exGo')} ${RTL.has(S.me.lang)?'←':'→'}</span></a>`}).join('')}</div></section>`}
+ /* Folded by default: one line that drops down to show the examples when tapped */
+ return `<details class="ex-box"${UI.exOpen?' open':''}><summary class="ex-head"><h2 id="ex-h">${T(k+'T')}</h2><span class="ex-chev" aria-hidden="true">${I.chevron||'▾'}</span><p>${T(k+'P')}</p></summary><div class="ex-row">${d.map((i,n)=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
+  return `<a class="ex-card" href="#idea-${i.id}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<span class="chip demo">🧪 ${T('demoL')}</span><b>${esc(tx(i.title))}</b>${extra(i,n)}<span class="ex-go">${T('exGo')} ${RTL.has(S.me.lang)?'←':'→'}</span></a>`}).join('')}</div></details>`}
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ex-box'))UI.exOpen=e.target.open},true);
 /* Business contact: the WhatsApp number takes messages only */
 const WA_ONLY={ar:'واتساب فقط، بدون مكالمات',en:'WhatsApp only, no calls',nl:'Alleen WhatsApp, niet bellen',zh:'仅限 WhatsApp,不接电话',tr:'Sadece WhatsApp, arama yok',ru:'Только WhatsApp, без звонков',pl:'Tylko WhatsApp, bez połączeń',ur:'صرف واٹس ایپ، کال نہیں',hi:'सिर्फ़ WhatsApp, कॉल नहीं',fil:'WhatsApp lang, walang tawag',es:'Solo WhatsApp, sin llamadas',de:'Nur WhatsApp, keine Anrufe',vi:'Chỉ WhatsApp, không gọi điện',id:'Hanya WhatsApp, tanpa telepon'};
 /* Bottom of the list: the site is new, invite people to share it */
