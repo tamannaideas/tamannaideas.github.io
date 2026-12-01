@@ -1067,10 +1067,10 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .mi-stats b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 /* Installed app on iPhone: the page starts below the clock bar, so the sticky top bar no longer slides over the first card */
 body{padding-top:env(safe-area-inset-top,0px)}
-/* Phone bar: on iPhone the area under the bar (home line / Safari's floating toolbar) showed as a black strip.
-   The bar is a little more solid and its colour now runs down to the very bottom of the screen. */
-@media (max-width:760px){.bnav{background:color-mix(in srgb,var(--surface) 90%,transparent)!important}
- .bnav::after{content:"";position:absolute;inset-inline:0;top:100%;height:200px;background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:inherit;backdrop-filter:inherit;pointer-events:none}}
+/* Phone bar: iPhone fills the strip under the bar (home line / Safari's floating toolbar) with the page's base colour.
+   The bar now uses exactly that colour, so bar and strip read as one surface down to the bottom edge. */
+@media (max-width:760px){.bnav{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 -10px 24px -18px rgba(0,0,0,.45)!important}
+ .bnav::after{content:"";position:absolute;inset-inline:0;top:100%;height:200px;background:var(--bg);pointer-events:none}}
 /* "Save your account" card: in the brand's warm colours like the rest of the site, not a black box with a white frame */
 .acct{background:var(--wish-soft)!important;border:1.5px solid color-mix(in srgb,var(--wish) 55%,transparent)!important;box-shadow:var(--sh-card)}
 .acct .btn:not(.pri){background:color-mix(in srgb,var(--surface) 55%,transparent)}
