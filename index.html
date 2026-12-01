@@ -1090,15 +1090,18 @@ body{padding-top:env(safe-area-inset-top,0px)}
  --glow-a:rgba(200,135,79,.28);--glow-b:rgba(232,150,92,.16);--glow-c:rgba(178,107,58,.15);--dots:rgba(255,196,150,.12);
  --glass:rgba(26,22,19,.55);--glass-rim:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.16);--glass-lo:rgba(255,255,255,.04);
  --clear:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.006));--clear-warm:linear-gradient(160deg,rgba(200,135,79,.10),rgba(200,135,79,.02));
- --clear-rim:rgba(255,255,255,.12);--pop-glass:rgba(20,17,15,.68);--pop-solid:rgba(22,19,16,.80);--hero-glass:rgba(56,37,22,.47);--glass-warm:rgba(37,25,16,.26)}}
+ --clear-rim:rgba(255,255,255,.12);--pop-glass:rgba(20,17,15,.68);--pop-solid:rgba(22,19,16,.80);--hero-glass:rgba(74,48,28,.44);--glass-warm:rgba(37,25,16,.26)}}
  :root[data-theme="dark"]{--bg:#110F0D;--surface:#191613;--surface-2:#221E1A;--fg:#E7E0D6;--muted:#9A9084;--line:#322D27;
  --pri:#E0D9CE;--on-pri:#110F0D;--pri-soft:#27221D;
  --wish:#B87B48;--wish-ink:#E2A876;--wish-soft:#2C1D15;--like:#66A584;--dislike:#CD7064;
  --glow-a:rgba(200,135,79,.28);--glow-b:rgba(232,150,92,.16);--glow-c:rgba(178,107,58,.15);--dots:rgba(255,196,150,.12);
  --glass:rgba(26,22,19,.55);--glass-rim:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.16);--glass-lo:rgba(255,255,255,.04);
  --clear:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.006));--clear-warm:linear-gradient(160deg,rgba(200,135,79,.10),rgba(200,135,79,.02));
- --clear-rim:rgba(255,255,255,.12);--pop-glass:rgba(20,17,15,.68);--pop-solid:rgba(22,19,16,.80);--hero-glass:rgba(56,37,22,.47);--glass-warm:rgba(37,25,16,.26)}
+ --clear-rim:rgba(255,255,255,.12);--pop-glass:rgba(20,17,15,.68);--pop-solid:rgba(22,19,16,.80);--hero-glass:rgba(74,48,28,.44);--glass-warm:rgba(37,25,16,.26)}
 }
+/* The welcome block ("Wish it… someone will make it") keeps its original warm look on phones in dark mode */
+@media (max-width:760px){@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) html:not(.lg) .hero,html:not([data-theme="light"]):not(.lg) .hero{background:color-mix(in srgb,#141210 86%,transparent)!important}}
+ html[data-theme="dark"]:not(.lg) .hero{background:color-mix(in srgb,#141210 86%,transparent)!important}}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1418,7 +1421,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012025',LOADING={};
+const LANGV='202612012030',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
