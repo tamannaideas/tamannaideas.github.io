@@ -907,8 +907,17 @@ select option{background:var(--surface);color:var(--fg)}
  background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 50%,rgba(255,255,255,.08));
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),
   inset 0 14px 22px -16px rgba(255,255,255,.35),inset 0 -16px 24px -18px rgba(0,0,0,.45),inset 12px 0 20px -18px rgba(255,255,255,.18),inset -12px 0 20px -18px rgba(0,0,0,.25)}
-html.lg .card.lens-on::before{-webkit-backdrop-filter:var(--lens) saturate(170%);backdrop-filter:var(--lens) saturate(170%)}
-html.scrolling .card.lens-on::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Edge lens strips (added by script to glass boxes on screen): four thin bands along the edges that bend the dots behind.
+   They sit under the box's own content and under the card's centre panel, and stay on while scrolling. */
+html.lg :is(.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box){position:relative;isolation:isolate}
+.lz{position:absolute;display:block;pointer-events:none;z-index:-1;--lzT:30px}
+.lens-on .lz{-webkit-backdrop-filter:var(--lz) saturate(170%);backdrop-filter:var(--lz) saturate(170%)}
+.lz-t,.lz-b{left:0;right:0;height:var(--lzT)}
+.lz-t{top:0;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.lz-b{bottom:0;border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}
+.lz-l,.lz-r{top:var(--lzT);bottom:var(--lzT);width:var(--lzT)}
+.lz-l{left:0}.lz-r{right:0}
+.lz-l,.lz-r{border-radius:0}
 /* ::after shows two parts only: the centre (14px in from the edge) and the outer 1.5px rim line; the 14px ring between
    them is left to the lens layer underneath */
 /* The flat centre is its own rounded panel 20px in from the edge, with soft corners of its own
@@ -1269,7 +1278,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011359',LOADING={};
+const LANGV='202612011407',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1644,10 +1653,10 @@ const LENS_RING={lgCardEdge:20,lgPop:22,lgSheet:24};
 /* The map is two one-pixel strips (horizontal pull depends only on x, vertical only on y), stretched over the element by the
    filter: drawing them takes well under a millisecond, so moving the mouse across cards never stutters. Strips are cached. */
 const LENS_CACHE=new Map();
-function lensStrip(n,w,horiz){
- const k=(horiz?'x':'y')+n+':'+w;if(LENS_CACHE.has(k))return LENS_CACHE.get(k);
+function lensStrip(n,w,horiz,mode){
+ mode=mode||'both';const k=(horiz?'x':'y')+n+':'+w+':'+mode;if(LENS_CACHE.has(k))return LENS_CACHE.get(k);
  const c=document.createElement('canvas');c.width=horiz?n:1;c.height=horiz?1:n;const x=c.getContext('2d'),img=x.createImageData(c.width,c.height),d=img.data;
- for(let i=0;i<n;i++){const a=i<w?((w-i)/w)**2:0,e=n-1-i,b=e<w?((w-e)/w)**2:0,v=128+127*(a-b),q=i*4;d[q]=horiz?v:0;d[q+1]=horiz?0:v;d[q+2]=0;d[q+3]=255}
+ for(let i=0;i<n;i++){const e=n-1-i,a=(mode==='both'||mode==='start')&&i<w?((w-i)/w)**2:0,b=(mode==='both'||mode==='end')&&e<w?((w-e)/w)**2:0,v=128+127*(a-b),q=i*4;d[q]=horiz?v:0;d[q+1]=horiz?0:v;d[q+2]=0;d[q+3]=255}
  x.putImageData(img,0,0);const url=c.toDataURL();LENS_CACHE.set(k,url);return url;
 }
 function applyLens(el,fid){
@@ -1659,31 +1668,44 @@ function applyLens(el,fid){
  im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
  f.querySelector('feDisplacementMap').setAttribute('scale',(0.7*w).toFixed(1)); /* max pull = 0.35w -> ~3x at the very edge */
 }
-/* Card rims: every card that is on screen gets its own lens filter (one per card size, cached), so the background dots
-   bend at the edges while scrolling. Cards off screen drop it, so only the 2-6 visible cards ever run a lens. */
-const CARD_LENS=new Map();
-function cardLensId(card){
- const W=Math.round(card.offsetWidth),H=Math.round(card.offsetHeight);if(W<40||H<40)return null;
- const id='lgCE'+W+'x'+H;if(CARD_LENS.has(id))return id;
+/* Edge lenses on every glass box that sits on the dotted background (idea cards, the "what product do you wish existed?" bar,
+   invite, the folded welcome strip, the examples box...). Each box on screen gets four thin strips along its edges
+   (top, bottom, left, right). Only those strips bend the picture, never the whole box: bending a whole card cost
+   ~21 fps while scrolling, the strips keep ~56 fps, so the lens can stay on all the time, scrolling included.
+   One filter per strip size, cached; boxes off screen switch their strips off. */
+const LENS_HOSTS='.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box';
+const LZ_FILTERS=new Map();
+function lzFilter(kind,W,H,w){
+ const id='lz'+kind+W+'x'+H+'w'+w;if(LZ_FILTERS.has(id))return id;
  const base=document.getElementById('lgCardEdge');if(!base)return null;
  const f=base.cloneNode(true);f.id=id;f.removeAttribute('data-key');base.parentNode.appendChild(f);
- const w=Math.min(LENS_RING.lgCardEdge,Math.floor(Math.min(W,H)/3)),im=f.querySelectorAll('feImage');
- im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
+ const im=f.querySelectorAll('feImage');
+ const xm=kind==='l'?'start':kind==='r'?'end':'both',ym=kind==='t'?'start':kind==='b'?'end':'none';
+ im[0].setAttribute('href',lensStrip(W,w,true,xm));im[1].setAttribute('href',lensStrip(H,w,false,ym));
  f.querySelector('feDisplacementMap').setAttribute('scale',(0.7*w).toFixed(1));
- CARD_LENS.set(id,f);
- if(CARD_LENS.size>40){const [k,old]=CARD_LENS.entries().next().value;old.remove();CARD_LENS.delete(k)}
+ LZ_FILTERS.set(id,f);
+ if(LZ_FILTERS.size>80){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
  return id;
 }
+function lensOn(host){
+ const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<40||H<30)return;
+ const w=Math.max(6,Math.min(20,Math.floor(Math.min(W,H)/3))),T=Math.min(w+10,Math.floor(H/2));
+ /* a closed <details> only draws its <summary>, so the strips go inside the summary (still placed against the box) */
+ const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
+ let z=box.querySelectorAll(':scope>.lz');
+ if(z.length!==4){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin','<i class="lz lz-t" aria-hidden="true"></i><i class="lz lz-b" aria-hidden="true"></i><i class="lz lz-l" aria-hidden="true"></i><i class="lz lz-r" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
+ host.style.setProperty('--lzT',T+'px');
+ const side=Math.max(1,H-2*T),ids={t:lzFilter('t',W,T,w),b:lzFilter('b',W,T,w),l:lzFilter('l',T,side,w),r:lzFilter('r',T,side,w)};
+ z.forEach(e=>{const k=e.className.match(/lz-(\w)/)[1];if(ids[k])e.style.setProperty('--lz','url(#'+ids[k]+')')});
+ host.classList.add('lens-on');
+}
 const LENS_IO='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es){const c=e.target;
- if(e.isIntersecting){const id=cardLensId(c);if(id){c.style.setProperty('--lens','url(#'+id+')');c.classList.add('lens-on')}}
- else c.classList.remove('lens-on')}}):null;
+ if(e.isIntersecting)lensOn(c);else c.classList.remove('lens-on')}}):null;
 const LENS_SEEN=new WeakSet();
-function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll('.card').forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c)}})}
+/* a box that changes size (the examples box opening, a card's text growing) gets strips cut to its new size */
+const LENS_RO='ResizeObserver' in window?new ResizeObserver(es=>{for(const e of es){const c=e.target;if(c.classList.contains('lens-on'))lensOn(c)}}):null;
+function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contains('lg'))return;document.querySelectorAll(LENS_HOSTS).forEach(c=>{if(!LENS_SEEN.has(c)){LENS_SEEN.add(c);LENS_IO.observe(c);LENS_RO&&LENS_RO.observe(c)}})}
 window.addEventListener('load',watchCardLens);
-/* The card-rim lenses pause while the page is scrolling (with them on, scrolling fell to ~21 fps) and come back
-   180 ms after it stops, so the bent dots show at the edges whenever the page stands still. */
-let LENS_SCROLL_T;
-window.addEventListener('scroll',()=>{const h=document.documentElement;if(!h.classList.contains('scrolling'))h.classList.add('scrolling');clearTimeout(LENS_SCROLL_T);LENS_SCROLL_T=setTimeout(()=>h.classList.remove('scrolling'),180)},{passive:true});
 /* Panels that open on demand get their lens map when they appear */
 new MutationObserver(()=>{
  watchCardLens();
