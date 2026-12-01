@@ -1120,7 +1120,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011202',LOADING={};
+const LANGV='202612011205',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2036,7 +2036,7 @@ document.addEventListener('click',async e=>{
  case 'hero-toggle':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=!UI.heroCollapsed;S.me.heroHidden=UI.heroCollapsed;save();repaintHero();break;
  /* One tap on the open story folds it (and remembers that); one tap on the strip replays it */
  case 'hero-tap':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=true;S.me.heroHidden=true;save();{const h=document.querySelector('#view .hero');if(h&&!RM.matches){h.classList.add('fold');setTimeout(repaintHero,260)}else repaintHero()}break;
- case 'hero-peek':UI.heroPeek=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(endPeek,RM.matches?4000:6800);break;
+ case 'hero-peek':UI.heroPeek=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(endPeek,15000);break;
  case 'hero-show':closeModal();UI.heroCollapsed=false;go('feed');break;
  case 'how':openModal(howHTML(el.dataset.fac==='1'),'how');$('.sheet').scrollTop=0;break;
  case 'compose-open':if(UI.modal==='demo')closeModal();openCompose();break;
@@ -3051,7 +3051,7 @@ enforce();
 const RECOVERY=(()=>{const h=location.hash.slice(1);if(!/(^|&)(type=recovery|error=)/.test(h))return null;const p=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);return p})();
 const h0=location.hash.slice(1);
 UI.view=VIEWS.includes(h0)?h0:'feed';
-if(!S.me.langSeen){UI.langOpen=true;UI.langWelcome=true;UI.langT=setTimeout(closeLang,10000)}
+if(!S.me.langSeen){UI.langOpen=true;UI.langWelcome=true;UI.langT=setTimeout(closeLang,5000)}
 if(LIVE){document.body.classList.add('live');if(sess&&sess.uid)S.me.token=sess.uid}
 render();
 if(h0.startsWith('idea-')||h0.startsWith('verify-')||h0==='team'||h0==='terms')route();
