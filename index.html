@@ -1144,8 +1144,8 @@ html.lg .card::after{box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px
 html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box):not(.lens-on){-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
 /* Welcome block: no single word left alone on the last line; the invitation sits under the intro; the numbers are centred */
 .hero-t p{text-wrap:pretty}
-.hero-t .hero-note{color:var(--fg);opacity:.9;font-size:17.5px;margin-top:10px;line-height:1.7}
-@media (min-width:761px){.hero-t p.hero-note{font-size:18px}}
+.hero-t .hero-note{color:var(--fg);font-weight:600;font-size:18px;margin-top:10px;line-height:1.7}
+@media (min-width:761px){.hero-t p.hero-note{font-size:19px}}
 .hero-t .hero-stats{text-align:center;max-width:none!important}
 @media (min-width:761px){.hero-t p{max-width:none}}
 /* "Hide ▴" stays on one line */
@@ -1467,7 +1467,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012115',LOADING={};
+const LANGV='202612012120',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
