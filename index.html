@@ -755,6 +755,30 @@ html.lg .icon-btn,html.lg .ab,html.lg .pb.n,html.lg .btn:not(.pri):not(.danger),
  .card:hover .poll:hover .pb:hover{transform:translateY(-2px) scale(1.05)}
 }
 .btn:active,.icon-btn:active,.ab:active,.pb:active{transform:scale(.96)!important;transition-duration:.12s}
+/* More things float on their own: the "what product do you wish existed?" bar, "invite a friend", currency, theme switch, chips and tags */
+.compose-bar,.invite-btn,.cur-box,.seg,.chip,.badge,.hero-mini,.tr-dd,select,.lang-btn{transition:transform .35s cubic-bezier(.2,.9,.25,1),box-shadow .35s cubic-bezier(.2,.9,.25,1)}
+.compose-bar,.invite-btn,.cur-box,.seg,.hero-mini,select{box-shadow:var(--clear-sh),0 10px 22px -12px rgba(0,0,0,.5)!important}
+.chip,.badge,.tr-dd{box-shadow:var(--clear-sh),0 6px 14px -8px rgba(0,0,0,.45)!important}
+@media (hover:hover){
+ .compose-bar:hover,.hero-mini:hover{transform:translateY(-3px) scale(1.015);box-shadow:var(--clear-sh),0 18px 34px -14px rgba(0,0,0,.6),0 8px 22px -12px rgba(196,116,51,.45)!important}
+ .invite-btn:hover,.cur-box:hover,.seg:hover,select:hover{transform:translateY(-2px) scale(1.05);box-shadow:var(--clear-sh),0 16px 30px -12px rgba(0,0,0,.6),0 8px 20px -10px rgba(196,116,51,.45)!important}
+ .chip:hover,.badge:hover,.tr-dd:hover{transform:translateY(-1px) scale(1.06)}
+}
+/* Drop-down lists (currency, AI language) open as a glass panel too, where the browser allows styling them (Chrome/Edge) */
+@supports (appearance:base-select){
+ select,::picker(select){appearance:base-select}
+ select{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;color:var(--fg)}
+ select::picker-icon{color:var(--muted);transition:rotate .3s}
+ select:open::picker-icon{rotate:180deg}
+ ::picker(select){background:var(--pop-glass);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid var(--clear-rim);border-radius:18px;box-shadow:var(--clear-sh),0 22px 50px -18px rgba(0,0,0,.55);padding:6px;max-height:min(60vh,420px);margin-block:6px;color:var(--fg)}
+ select option{background:transparent!important;color:var(--fg);border-radius:11px;padding:9px 12px;font-weight:600}
+ select option:hover,select option:focus-visible{background:var(--clear)!important}
+ select option:checked{background:var(--wish-soft)!important;color:var(--wish-ink)}
+ select option::checkmark{color:var(--wish)}
+ .cur-box select{opacity:1;color:transparent;background:transparent!important;border:0!important;box-shadow:none!important}
+ .cur-box select::picker-icon{display:none}
+ .cur-box ::picker(select){color:var(--fg);min-width:220px}
+}
 /* Language panel: iPhone-style glass, see-through with the lightest touch of blur so the list stays readable */
 .lang-pop{background:var(--pop-glass);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);border:1px solid var(--clear-rim);border-radius:20px;box-shadow:var(--clear-sh),0 18px 40px -18px rgba(0,0,0,.45);padding:10px}
 .lang-pop button{border-radius:12px}
@@ -1178,7 +1202,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011259',LOADING={};
+const LANGV='202612011302',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
