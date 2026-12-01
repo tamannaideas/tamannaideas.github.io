@@ -919,12 +919,7 @@ html.lg :is(.card,.compose-bar,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box)
 .lz-l,.lz-r{top:var(--lzT);bottom:var(--lzT);width:var(--lzT)}
 .lz-l{left:0}.lz-r{right:0}
 .lz-l,.lz-r{border-radius:0}
-/* boxes without the card's inner panel: the strips fade out toward the middle so their inner edge never shows as a line */
-.lz-t{-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
-.lz-b{-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
-.lz-l{-webkit-mask:linear-gradient(to right,#000 40%,transparent);mask:linear-gradient(to right,#000 40%,transparent)}
-.lz-r{-webkit-mask:linear-gradient(to left,#000 40%,transparent);mask:linear-gradient(to left,#000 40%,transparent)}
-.card>.lz{-webkit-mask:none;mask:none}
+.lz-a{inset:0;border-radius:inherit}
 /* ::after shows two parts only: the centre (14px in from the edge) and the outer 1.5px rim line; the 14px ring between
    them is left to the lens layer underneath */
 /* The flat centre is its own rounded panel 20px in from the edge, with soft corners of its own
@@ -1285,7 +1280,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011418',LOADING={};
+const LANGV='202612011421',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1687,7 +1682,7 @@ function lzFilter(kind,W,H,w){
  const base=document.getElementById('lgCardEdge');if(!base)return null;
  const f=base.cloneNode(true);f.id=id;f.removeAttribute('data-key');base.parentNode.appendChild(f);
  const im=f.querySelectorAll('feImage');
- const xm=kind==='l'?'start':kind==='r'?'end':'both',ym=kind==='t'?'start':kind==='b'?'end':'none';
+ const xm=kind==='l'?'start':kind==='r'?'end':'both',ym=kind==='t'?'start':kind==='b'?'end':kind==='a'?'both':'none';
  im[0].setAttribute('href',lensStrip(W,w,true,xm));im[1].setAttribute('href',lensStrip(H,w,false,ym));
  f.querySelector('feDisplacementMap').setAttribute('scale',(0.7*w).toFixed(1));
  LZ_FILTERS.set(id,f);
@@ -1696,13 +1691,16 @@ function lzFilter(kind,W,H,w){
 }
 function lensOn(host){
  const W=Math.round(host.offsetWidth),H=Math.round(host.offsetHeight);if(W<40||H<30)return;
- const w=Math.max(6,Math.min(20,Math.floor(Math.min(W,H)/3))),T=Math.min(w+10,Math.floor(H/2));
+ const card=host.classList.contains('card'),w=Math.max(6,Math.min(20,Math.floor(Math.min(W,H)/3)));
  /* a closed <details> only draws its <summary>, so the strips go inside the summary (still placed against the box) */
  const box=host.tagName==='DETAILS'?host.querySelector(':scope>summary')||host:host;
- let z=box.querySelectorAll(':scope>.lz');
- if(z.length!==4){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin','<i class="lz lz-t" aria-hidden="true"></i><i class="lz lz-b" aria-hidden="true"></i><i class="lz lz-l" aria-hidden="true"></i><i class="lz lz-r" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
- host.style.setProperty('--lzT',T+'px');
- const side=Math.max(1,H-2*T),ids={t:lzFilter('t',W,T,w),b:lzFilter('b',W,T,w),l:lzFilter('l',T,side,w),r:lzFilter('r',T,side,w)};
+ /* Cards: four strips exactly as wide as the rim (20px), so where a strip ends is hidden by the edge of the centre panel.
+    Other boxes have no centre panel, so any strip edge showed as a line across them: they get one lens layer over the
+    whole box instead (they are small, so it stays cheap). */
+ const want=card?4:1;let z=box.querySelectorAll(':scope>.lz');
+ if(z.length!==want){z.forEach(e=>e.remove());box.insertAdjacentHTML('afterbegin',card?'<i class="lz lz-t" aria-hidden="true"></i><i class="lz lz-b" aria-hidden="true"></i><i class="lz lz-l" aria-hidden="true"></i><i class="lz lz-r" aria-hidden="true"></i>':'<i class="lz lz-a" aria-hidden="true"></i>');z=box.querySelectorAll(':scope>.lz')}
+ const T=20;host.style.setProperty('--lzT',T+'px');
+ const side=Math.max(1,H-2*T),ids=card?{t:lzFilter('t',W,T,w),b:lzFilter('b',W,T,w),l:lzFilter('l',T,side,w),r:lzFilter('r',T,side,w)}:{a:lzFilter('a',W,H,w)};
  z.forEach(e=>{const k=e.className.match(/lz-(\w)/)[1];if(ids[k])e.style.setProperty('--lz','url(#'+ids[k]+')')});
  host.classList.add('lens-on');
 }
