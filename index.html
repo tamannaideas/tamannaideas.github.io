@@ -1323,7 +1323,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011635',LOADING={};
+const LANGV='202612011638',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1753,8 +1753,8 @@ function lzFilter(W,H,w,calm){
   '<feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1" result="rgb"/>'+
   /* colour boost for the rainbow only: amplify the difference between the split picture and the plain one (2.6x).
      Flat areas (the orange glows behind) have no difference and keep their own calm colour */
-  '<feComposite in="rgb" in2="dg" operator="arithmetic" k2="'+(calm?1:1.5)+'" k3="'+(calm?0:-.5)+'" result="vivid"/>'+
-  '<feGaussianBlur in="vivid" stdDeviation="'+(calm?1.6:0.5)+'"/>';
+  '<feComposite in="rgb" in2="dg" operator="arithmetic" k2="1" k3="0" result="vivid"/>'+ /* no colour amplification anywhere: it turned the dark glow's faint steps into sharp lines */
+  '<feGaussianBlur in="vivid" stdDeviation="'+(calm?1.6:0.9)+'"/>';
  defs.parentNode.appendChild(f);
  LZ_FILTERS.set(id,f);
  if(LZ_FILTERS.size>200){const [k,old]=LZ_FILTERS.entries().next().value;old.remove();LZ_FILTERS.delete(k)}
