@@ -935,7 +935,9 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 :root[data-theme="dark"]{--dots:rgba(255,196,150,.09)}
 /* Speed: card masks are only needed while the lens is on (cards on screen). Other cards drop them, so 24 masked
    layers are not recomputed on every scroll step. Without a mask the centre tint simply stays inside its content box. */
-.card:not(.lens-on)::before{-webkit-mask:none;mask:none}
+/* No cut-out mask on the lens layer at all: its square-cornered hole showed as a sharp corner next to the rounded centre panel.
+   The centre panel sits on top and covers the middle anyway (and the lens map is neutral there). */
+.card::before{-webkit-mask:none!important;mask:none!important}
 /* The little step animations in the welcome block play twice, then rest (they used to loop forever and kept the page busy) */
 .story .ic,.hm-steps span{animation-iteration-count:2!important}
 /* The open welcome block ("Wish it... and someone will make it") is frosted like the top bar; the folded strip stays clear */
@@ -1265,7 +1267,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011353',LOADING={};
+const LANGV='202612011356',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
