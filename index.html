@@ -1140,7 +1140,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011238',LOADING={};
+const LANGV='202612011240',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1509,7 +1509,9 @@ function repaintHero(){const el=document.querySelector('#view .hero, #view .hero
 (()=>{const b=navigator.userAgentData&&navigator.userAgentData.brands;if(b&&b.some(x=>/Chromium|Google Chrome|Microsoft Edge/.test(x.brand)))document.documentElement.classList.add('lg')})();
 /* Laptop/desktop (real mouse): hovering the folded strip opens the welcome block, moving the mouse away folds it again */
 const CAN_HOVER=matchMedia('(hover:hover) and (pointer:fine)');
-document.addEventListener('mouseover',e=>{if(!CAN_HOVER.matches||UI.heroPeek||UI.view!=='feed')return;if(e.target.closest&&e.target.closest('.hero-mini')){UI.heroPeek=true;UI.heroHover=true;clearTimeout(UI.peekT);repaintHero()}});
+/* After a click closes it, the strip ignores the mouse until the mouse has left it once (otherwise it would pop straight open again) */
+document.addEventListener('mouseout',e=>{if(!UI.heroNoHover)return;const m=e.target.closest&&e.target.closest('.hero-mini');if(m&&!m.contains(e.relatedTarget))UI.heroNoHover=false});
+document.addEventListener('mouseover',e=>{if(!CAN_HOVER.matches||UI.heroPeek||UI.heroNoHover||UI.view!=='feed')return;if(e.target.closest&&e.target.closest('.hero-mini')){UI.heroPeek=true;UI.heroHover=true;clearTimeout(UI.peekT);repaintHero()}});
 document.addEventListener('mouseout',e=>{if(!UI.heroHover)return;const h=e.target.closest&&e.target.closest('.hero');if(h&&!h.contains(e.relatedTarget)){UI.heroHover=false;endPeek()}});
 function endPeek(){clearTimeout(UI.peekT);UI.heroHover=false;if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}}
 const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.heart];return `<ol class="story">${st.map((s,k)=>`<li style="--k:${k}"><span class="ic">${ic[k]}</span><span>${s}</span></li>`).join('')}</ol>`};
@@ -1570,7 +1572,8 @@ const endBoxHTML=()=>`<div class="end-box"><b>${T('endT')}</b><p>${T('endP')}</p
 let io;
 function renderFeed(){
  const list=sortedFeed();
- $('#view').innerHTML=`<div class="col">${heroHTML()}${appBannerHTML()}${examplesHTML()}${composeHTML()}<div class="feed" id="feed">${list.length?list.slice(0,UI.limit).map(cardHTML).join(''):UI.tab==='made'?`<div class="empty-box">🏭<p>${T('madeEmpty')}</p></div>`:''}</div>${list.length>UI.limit||moreOnServer()?'<div id="sentinel" class="sentinel"></div>':list.length?endBoxHTML():''}</div>`;
+ /* The welcome block belongs to the main list (New ideas) only, not to the Top and Made tabs */
+ $('#view').innerHTML=`<div class="col">${UI.tab==='top'||UI.tab==='made'?'':heroHTML()}${appBannerHTML()}${examplesHTML()}${composeHTML()}<div class="feed" id="feed">${list.length?list.slice(0,UI.limit).map(cardHTML).join(''):UI.tab==='made'?`<div class="empty-box">🏭<p>${T('madeEmpty')}</p></div>`:''}</div>${list.length>UI.limit||moreOnServer()?'<div id="sentinel" class="sentinel"></div>':list.length?endBoxHTML():''}</div>`;
  const s=$('#sentinel');if(io)io.disconnect();
  if(s&&'IntersectionObserver' in window){let busy=false,stop=false;const tab=UI.tab;
   const ob=io=new IntersectionObserver(async es=>{if(!es[0].isIntersecting||busy||stop)return;busy=true;
@@ -2065,7 +2068,7 @@ document.addEventListener('click',async e=>{
  case 'modal-close':closeModal();break;
  case 'hero-toggle':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=!UI.heroCollapsed;S.me.heroHidden=UI.heroCollapsed;save();repaintHero();break;
  /* One tap on the open story folds it (and remembers that); one tap on the strip replays it */
- case 'hero-tap':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=true;S.me.heroHidden=true;save();{const h=document.querySelector('#view .hero');if(h&&!RM.matches){h.classList.add('fold');setTimeout(repaintHero,260)}else repaintHero()}break;
+ case 'hero-tap':if(UI.heroPeek){if(CAN_HOVER.matches)UI.heroNoHover=true;endPeek();break}UI.heroCollapsed=true;S.me.heroHidden=true;save();{const h=document.querySelector('#view .hero');if(h&&!RM.matches){h.classList.add('fold');setTimeout(repaintHero,260)}else repaintHero()}break;
  case 'hero-peek':UI.heroPeek=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(endPeek,15000);break;
  case 'hero-show':closeModal();UI.heroCollapsed=false;go('feed');break;
  case 'how':openModal(howHTML(el.dataset.fac==='1'),'how');$('.sheet').scrollTop=0;break;
