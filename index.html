@@ -750,7 +750,8 @@ html.lg .hdr,html.lg .bnav,html.lg .lang-pop{box-shadow:inset 0 1px 0 var(--glas
 
 /* Real-glass light on every glass part (Chromium): the page behind bends at the rim and splits into red/green/blue fringes.
    Big panels use a gentle lens, small buttons a tighter one. Cards keep only the colour fringe on their rim (lighter on the phone). */
-html.lg .sheet{-webkit-backdrop-filter:url(#lgSheet) saturate(185%)!important;backdrop-filter:url(#lgSheet) saturate(185%)!important}
+/* low colour boost: 185% turned the slightly coloured edge pixels into a pink-purple rim around the "More" panel */
+html.lg .sheet{-webkit-backdrop-filter:url(#lgSheet) saturate(115%)!important;backdrop-filter:url(#lgSheet) saturate(115%)!important}
 html.lg .icon-btn,html.lg .ab,html.lg .pb.n,html.lg .btn:not(.pri):not(.danger),html.lg .tr-dd,html.lg .ex-chev,html.lg .chip,html.lg .badge,html.lg select,html.lg .inp,html.lg .seg,html.lg .invite-btn,html.lg 
 /* Buttons float on their own: a soft shadow under each, and a small grow-and-lift when the mouse is on them */
 .btn,.icon-btn,.ab,.pb,.invite-btn,.tr-dd summary,.ex-chev,.seg button,.compose-bar .pl,.bnav .bpost span.pl{transition:transform .2s cubic-bezier(.2,.9,.25,1),box-shadow .2s cubic-bezier(.2,.9,.25,1),filter .2s,background .25s}
@@ -1328,7 +1329,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612011720',LOADING={};
+const LANGV='202612011725',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1717,7 +1718,12 @@ function applyLens(el,fid){
     yellow or cyan line down the side - fill that gap with the same colour unshifted, as on the cards */
  if(!f.dataset.edgeFix){f.dataset.edgeFix=1;f.querySelectorAll('feOffset').forEach(o=>{const res=o.getAttribute('result'),src=o.getAttribute('in');
   o.setAttribute('result',res+'s');const c=document.createElementNS('http://www.w3.org/2000/svg','feComposite');
-  c.setAttribute('in',res+'s');c.setAttribute('in2',src);c.setAttribute('operator','over');c.setAttribute('result',res);o.after(c)})}
+  c.setAttribute('in',res+'s');c.setAttribute('in2',src);c.setAttribute('operator','over');c.setAttribute('result',res);o.after(c)});
+  /* the bend near the panel's edge reaches past the area the browser hands it and gets nothing back there, which left a
+     pink-purple rim around the "More" panel: fill those holes with the unbent picture */
+  f.querySelectorAll('feDisplacementMap').forEach(d=>{const res=d.getAttribute('result')||'d';d.setAttribute('result',res+'0');
+   const c=document.createElementNS('http://www.w3.org/2000/svg','feComposite');c.setAttribute('in',res+'0');c.setAttribute('in2','SourceGraphic');
+   c.setAttribute('operator','over');c.setAttribute('result',res);d.after(c)})}
  const key=W+'x'+H;if(f.dataset.key===key)return;f.dataset.key=key;
  const w=Math.min(LENS_RING[fid]||20,Math.floor(Math.min(W,H)/3)),im=f.querySelectorAll('feImage');
  im[0].setAttribute('href',lensStrip(W,w,true));im[1].setAttribute('href',lensStrip(H,w,false));
