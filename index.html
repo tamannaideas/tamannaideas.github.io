@@ -1142,6 +1142,10 @@ html.lg .card::after{box-shadow:inset 1px 1px 0 rgba(255,255,255,.16),inset -1px
 /* Glass boxes whose full glass lens is still being prepared (after a very fast scroll or a jump to the top/bottom)
    show the plain frosted glass meanwhile, instead of looking bare until the scrolling stops */
 html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-box,.end-box,.app-box):not(.lens-on){-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%)}
+/* Welcome block: no single word left alone on the last line; the invitation sits under the intro; the numbers are centred */
+.hero-t p{text-wrap:pretty}
+.hero-t .hero-note{color:var(--fg);opacity:.85;font-size:.92em;margin-top:10px;line-height:1.7}
+.hero-t .hero-stats{text-align:center;max-width:none!important}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 </style>
@@ -1461,7 +1465,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612012100',LOADING={};
+const LANGV='202612012105',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1539,6 +1543,21 @@ const DEMO_TX={
  '1ebd0785-6e1e-49f3-8940-9fd0b0b11758':{ar:'هيكل استوديو متنقل ينطوي لنصف طوله',
   t:{en:'A mobile studio frame that folds to half its height',nl:'Verrijdbaar studioframe dat inklapt tot de helft',zh:'可折叠到一半高度的移动工作室支架',tr:'Yarı boyuna katlanan tekerlekli stüdyo iskeleti',ru:'Мобильная студийная рама, которая складывается вдвое',pl:'Mobilna rama studyjna składana do połowy wysokości',ur:'آدھی لمبائی تک تہہ ہونے والا چلتا پھرتا اسٹوڈیو فریم',hi:'आधी ऊँचाई तक मुड़ने वाला चलता-फिरता स्टूडियो फ़्रेम',fil:'Mobile na studio frame na natitiklop hanggang kalahati',es:'Estructura de estudio con ruedas que se pliega a la mitad',de:'Fahrbares Studiogestell, das sich auf halbe Höhe falten lässt',vi:'Khung studio di động gập lại còn một nửa chiều cao',id:'Rangka studio beroda yang bisa dilipat setengah tinggi'},
   d:{en:'One steel frame on wheels instead of many separate stands: lights, camera, mic, mirror and shelves mount at any height, it folds to half its height to fit in a car, and you never have to drill into the walls.',nl:'Eén stalen frame op wielen in plaats van losse statieven: lampen, camera, microfoon, spiegel en planken op elke hoogte. Het klapt in tot de helft zodat het in de auto past, en je hoeft nooit in de muur te boren.',zh:'一个带轮子的钢架代替一堆分散的支架:灯、相机、麦克风、镜子和置物架都能装在任意高度;折叠到一半高度就能放进车里,而且不用在墙上打孔。',tr:'Ayrı ayrı sehpalar yerine tekerlekli tek bir çelik iskelet: ışık, kamera, mikrofon, ayna ve raflar her yüksekliğe takılır; yarı boyuna katlanıp arabaya sığar ve duvarı delmene gerek kalmaz.',ru:'Одна стальная рама на колёсах вместо множества стоек: свет, камера, микрофон, зеркало и полки крепятся на любой высоте. Складывается вдвое и помещается в машину, а стены сверлить не нужно.',pl:'Jedna stalowa rama na kółkach zamiast wielu statywów: światła, kamera, mikrofon, lustro i półki na dowolnej wysokości. Składa się do połowy, mieści się w aucie i nie trzeba wiercić w ścianach.',ur:'الگ الگ اسٹینڈز کے بجائے پہیوں والا ایک اسٹیل فریم: لائٹس، کیمرا، مائیک، آئینہ اور شیلف کسی بھی اونچائی پر لگ جاتے ہیں، یہ آدھی لمبائی تک تہہ ہو کر گاڑی میں آ جاتا ہے، اور دیواروں میں سوراخ کرنے کی ضرورت نہیں پڑتی۔',hi:'अलग-अलग स्टैंड की जगह पहियों वाला एक स्टील फ़्रेम: लाइट, कैमरा, माइक, शीशा और शेल्फ़ किसी भी ऊँचाई पर लग जाते हैं, यह आधी ऊँचाई तक मुड़कर कार में आ जाता है, और दीवारों में छेद करने की ज़रूरत नहीं पड़ती।',fil:'Isang bakal na frame na may gulong kapalit ng maraming hiwalay na stand: ilaw, camera, mic, salamin at estante sa kahit anong taas. Natitiklop hanggang kalahati para magkasya sa kotse, at hindi mo na kailangang butasan ang pader.',es:'Una sola estructura de acero con ruedas en lugar de muchos soportes: luces, cámara, micrófono, espejo y estantes a cualquier altura. Se pliega a la mitad para caber en el coche y no hace falta taladrar las paredes.',de:'Ein Stahlgestell auf Rollen statt vieler einzelner Stative: Licht, Kamera, Mikro, Spiegel und Ablagen in jeder Höhe. Es lässt sich auf halbe Höhe falten, passt ins Auto, und du musst nie in die Wand bohren.',vi:'Một khung thép có bánh xe thay cho nhiều chân đế riêng lẻ: đèn, máy quay, micro, gương và kệ gắn ở bất kỳ độ cao nào. Gập lại còn một nửa để cho vào ô tô, và không cần khoan tường.',id:'Satu rangka baja beroda sebagai ganti banyak stand terpisah: lampu, kamera, mikrofon, cermin, dan rak dipasang di ketinggian berapa pun. Bisa dilipat setengah tinggi agar muat di mobil, dan kamu tidak perlu mengebor dinding.'}}};;
+/* Line under the welcome text: invites visitors to take part (in every site language) */
+const HERO_NOTE={ar:'تمنّى لسّه في بدايته… كن جزءاً من القصة: ادعمه بكتابة أفكارك، وبمشاركته مع أشخاص دايماً تجيهم أفكار جميلة.',
+ en:'Tamanna is just getting started… Be part of the story: support it by posting your ideas, and by sharing it with people who always come up with great ideas.',
+ nl:'Tamanna is net begonnen… Wees deel van het verhaal: steun het door je ideeën te plaatsen en door het te delen met mensen die altijd mooie ideeën hebben.',
+ zh:'Tamanna 才刚刚起步……成为故事的一部分:发布你的创意,并把它分享给那些总有好点子的人。',
+ tr:'Tamanna daha yeni başlıyor… Hikâyenin bir parçası ol: fikirlerini paylaşarak ve onu hep güzel fikirleri olan insanlarla paylaşarak destek ol.',
+ ru:'Tamanna только начинается… Станьте частью этой истории: делитесь своими идеями и расскажите о сайте тем, у кого всегда есть классные идеи.',
+ pl:'Tamanna dopiero startuje… Bądź częścią tej historii: wspieraj ją, dodając swoje pomysły i polecając ją ludziom, którzy zawsze mają świetne pomysły.',
+ ur:'تمنا ابھی شروعات میں ہے… کہانی کا حصہ بنیں: اپنے آئیڈیاز لکھ کر اور اسے ایسے لوگوں سے شیئر کر کے ساتھ دیں جن کے پاس ہمیشہ اچھے آئیڈیاز ہوتے ہیں۔',
+ hi:'तमन्ना अभी शुरुआत में है… इस कहानी का हिस्सा बनिए: अपने आइडिया लिखकर, और इसे उन लोगों से शेयर करके साथ दीजिए जिनके पास हमेशा अच्छे आइडिया होते हैं।',
+ fil:'Nagsisimula pa lang ang Tamanna… Maging bahagi ng kuwento: suportahan ito sa pagsulat ng iyong mga ideya, at sa pagbabahagi nito sa mga taong laging may magagandang ideya.',
+ es:'Tamanna acaba de empezar… Forma parte de la historia: apóyala publicando tus ideas y compartiéndola con gente que siempre tiene buenas ideas.',
+ de:'Tamanna steht noch ganz am Anfang… Sei Teil der Geschichte: Unterstütze es mit deinen Ideen und teile es mit Menschen, die immer gute Ideen haben.',
+ vi:'Tamanna mới chỉ bắt đầu… Hãy là một phần của câu chuyện: ủng hộ bằng cách đăng ý tưởng của bạn và chia sẻ với những người luôn có ý tưởng hay.',
+ id:'Tamanna baru saja dimulai… Jadilah bagian dari ceritanya: dukung dengan menulis idemu, dan bagikan ke orang-orang yang selalu punya ide bagus.'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])).replace(/[\u{1F000}-\u{1FAFF}\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF]/gu,'\u2060$&');
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const genKey=()=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return 'TM-'+s.slice(0,4)+'-'+s.slice(4)};
@@ -2117,7 +2136,7 @@ function heroHTML(){
  if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(endPeek,15000)}
  const ic=[I.bulb,I.phone,I.factory,I.heart];
  if(!UI.heroPeek)return `<div class="hero-mini" data-act="hero-peek" role="button" tabindex="0" aria-label="${T('heroShowL')}"><span class="hm-steps" aria-hidden="true">${ic.map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('<i></i>')}</span><span class="hm-t">${T('miniTag')}<br><span class="hero-stats tnum">${heroStats()}</span></span><button class="link" data-act="how">${T('heroHow')}</button></div>`;
- return `<section class="hero peek" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p><p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
+ return `<section class="hero peek" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p><p class="hero-note">${HERO_NOTE[S.me.lang]||HERO_NOTE.en}</p><p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
 }
 function composeHTML(){
  if(!UI.composeOpen)return `<div class="compose-row"><button class="compose-bar" data-act="compose-open"><span class="pl">${I.plus}</span>${T('composePh')}</button><button class="invite-btn" data-act="invite" title="${T('invite')}" aria-label="${T('invite')}">${I.share}<span>${T('invite')}</span></button></div>`;
