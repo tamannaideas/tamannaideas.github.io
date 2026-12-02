@@ -1150,10 +1150,14 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 @media (min-width:761px){.hero-t p{max-width:none}}
 /* typing line: the part not typed yet keeps its place but is invisible; a blinking caret follows the text, then fades out */
 .hero-note .tw-r{visibility:hidden}
-.hero-note .tw-c{display:inline-block;width:2px;height:1.05em;vertical-align:-.15em;margin-inline:1px;background:var(--wish);border-radius:1px;animation:twBlink 1s steps(1) infinite}
+/* The caret floats over the text (placed by script at the end of the typed part). As a box inside the line it added a
+   break point in the middle of the word being typed: on phones the line break moved while a word was typed (it jumped
+   down, up, and a letter seemed to vanish) and Arabic letters came apart around it. */
+.hero-note{position:relative}
+.hero-note .tw-c{position:absolute;left:0;top:0;width:2px;height:1.05em;background:var(--wish);border-radius:1px;pointer-events:none;animation:twBlink 1s steps(1) infinite}
 .hero-note .tw-c.end{animation:twBlink 1s steps(1) 3,twGone .3s 3s forwards}
 @keyframes twBlink{50%{opacity:0}}
-@keyframes twGone{to{opacity:0;width:0;margin:0}}
+@keyframes twGone{to{opacity:0}}
 /* The intro line ("An open platform…") is quieter: smaller than the invitation line under it */
 .hero-t p:not(.hero-note):not(.hero-stats){font-size:14px}
 @media (min-width:761px){.hero-t p:not(.hero-note):not(.hero-stats){font-size:15px}}
@@ -1489,7 +1493,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612020803',LOADING={};
+const LANGV='202612020814',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2160,13 +2164,22 @@ const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.hear
 const HN={n:0,t:0,text:''};
 function heroNoteHTML(){const txt=HERO_NOTE[S.me.lang]||HERO_NOTE.en;if(txt!==HN.text){HN.text=txt;HN.n=0}
  const ch=Array.from(txt),done=HN.n;setTimeout(heroType,0);
- return `<p class="hero-note" aria-label="${esc(txt)}"><span class="tw-d" aria-hidden="true">${esc(ch.slice(0,done).join(''))}</span><span class="tw-c${done>=ch.length?' end':''}" aria-hidden="true"></span><span class="tw-r" aria-hidden="true">${esc(ch.slice(done).join(''))}</span></p>`}
+ return `<p class="hero-note" aria-label="${esc(txt)}"><span class="tw-d" aria-hidden="true">${esc(ch.slice(0,done).join(''))}</span><span class="tw-r" aria-hidden="true">${esc(ch.slice(done).join(''))}</span><span class="tw-c${done>=ch.length?' end':''}" aria-hidden="true"></span></p>`}
+/* puts the floating caret right after the last typed letter (on the left of it in Arabic and Urdu) */
+function heroCaret(p){const c=p&&p.querySelector('.tw-c');if(!c)return;const d=p.querySelector('.tw-d').firstChild,r=p.querySelector('.tw-r').firstChild;
+ const g=document.createRange();let end=true;
+ if(d&&d.length){let a=d.length-1;const cc=d.data.charCodeAt(a);if(a>0&&cc>=0xDC00&&cc<=0xDFFF)a--;g.setStart(d,a);g.setEnd(d,d.length)}
+ else if(r&&r.length){g.setStart(r,0);g.setEnd(r,1);end=false}else return;
+ const rs=g.getClientRects(),b=rs[rs.length-1];if(!b)return;const P=p.getBoundingClientRect(),rtl=getComputedStyle(p).direction==='rtl';
+ const x=(rtl===end?b.left:b.right)-P.left,h=c.offsetHeight||b.height;
+ c.style.transform=`translate(${Math.round(x-1)}px,${Math.round(b.top-P.top+(b.height-h)/2)}px)`}
+addEventListener('resize',()=>heroCaret(document.querySelector('.hero-note')));
 function heroType(){clearTimeout(HN.t);const ch=Array.from(HN.text);
  const step=()=>{const p=document.querySelector('.hero-note');if(!p)return;const d=p.querySelector('.tw-d'),r=p.querySelector('.tw-r'),c=p.querySelector('.tw-c');if(!d||!r)return;
   if(HN.n>=ch.length){c&&c.classList.add('end');return}
-  HN.n++;d.textContent=ch.slice(0,HN.n).join('');r.textContent=ch.slice(HN.n).join('');
+  HN.n++;d.textContent=ch.slice(0,HN.n).join('');r.textContent=ch.slice(HN.n).join('');heroCaret(p);
   const k=ch[HN.n-1];HN.t=setTimeout(step,/[.…،,:!?]/.test(k)?550:k===' '?140:95)};
- if(HN.n<ch.length)HN.t=setTimeout(step,HN.n?60:500)}
+ requestAnimationFrame(()=>heroCaret(document.querySelector('.hero-note')));if(HN.n<ch.length)HN.t=setTimeout(step,HN.n?60:500)}
 function heroHTML(){
  /* Every visit opens with the full welcome block; it folds into a one-line strip by itself after 15 seconds (or when tapped).
     Tapping the strip opens it again for another 15 seconds. */
