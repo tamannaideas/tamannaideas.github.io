@@ -1149,6 +1149,9 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 .hero-t .hero-stats{text-align:center;max-width:none!important}
 @media (min-width:761px){.hero-t p{max-width:none}}
 /* typing line: the part not typed yet keeps its place but is invisible; a blinking caret follows the text, then fades out */
+/* plain line wrapping for the typing line: iPhone Safari's "pretty" wrapping re-plans the line breaks of the whole paragraph
+   every time a letter is typed, so the box grew for a moment as if a line was added */
+.hero-t p.hero-note{text-wrap:wrap}
 .hero-note .tw-r,.hero-note .tw-w{visibility:hidden}
 .hero-note .tw-w{position:relative}
 .hero-note .tw-o{visibility:visible;position:absolute;top:0;inset-inline-start:0;white-space:nowrap}
@@ -1495,7 +1498,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612020828',LOADING={};
+const LANGV='202612020832',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2182,13 +2185,15 @@ function heroCaret(p){const c=p&&p.querySelector('.tw-c');if(!c)return;
  const rs=g.getClientRects(),b=rs[rs.length-1];if(!b)return;const P=p.getBoundingClientRect(),rtl=getComputedStyle(p).direction==='rtl';
  const x=(rtl===end?b.left:b.right)-P.left,h=c.offsetHeight||b.height;
  c.style.transform=`translate(${Math.round(x-1)}px,${Math.round(b.top-P.top+(b.height-h)/2)}px)`}
-addEventListener('resize',()=>heroCaret(document.querySelector('.hero-note')));
+/* while it types, the line keeps the exact height of the finished sentence, so the box around it can never grow or shrink */
+function heroLock(p){if(!p)return;p.style.height='';if(HN.n<Array.from(HN.text).length)p.style.height=p.offsetHeight+'px'}
+addEventListener('resize',()=>{const p=document.querySelector('.hero-note');heroLock(p);heroCaret(p)});
 function heroType(){clearTimeout(HN.t);const ch=Array.from(HN.text);
  const step=()=>{const p=document.querySelector('.hero-note');if(!p||!p.querySelector('.tw-d'))return;
-  if(HN.n>=ch.length){const c=p.querySelector('.tw-c');c&&c.classList.add('end');return}
+  if(HN.n>=ch.length){const c=p.querySelector('.tw-c');c&&c.classList.add('end');p.style.height='';return}
   HN.n++;p.innerHTML=heroNoteInner(ch,HN.n);heroCaret(p);
   const k=ch[HN.n-1];HN.t=setTimeout(step,/[.…،,:!?]/.test(k)?550:k===' '?140:95)};
- requestAnimationFrame(()=>heroCaret(document.querySelector('.hero-note')));if(HN.n<ch.length)HN.t=setTimeout(step,HN.n?60:500)}
+ requestAnimationFrame(()=>{const p=document.querySelector('.hero-note');heroLock(p);heroCaret(p)});if(HN.n<ch.length)HN.t=setTimeout(step,HN.n?60:500)}
 function heroHTML(){
  /* Every visit opens with the full welcome block; it folds into a one-line strip by itself after 15 seconds (or when tapped).
     Tapping the strip opens it again for another 15 seconds. */
