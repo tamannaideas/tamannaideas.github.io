@@ -1517,7 +1517,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612022120',LOADING={};
+const LANGV='202612022324',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2180,7 +2180,17 @@ const CAN_HOVER=matchMedia('(hover:hover) and (pointer:fine)');
 document.addEventListener('mouseout',e=>{if(!UI.heroNoHover)return;const m=e.target.closest&&e.target.closest('.hero-mini');if(m&&!m.contains(e.relatedTarget))UI.heroNoHover=false});
 document.addEventListener('mouseover',e=>{if(!CAN_HOVER.matches||UI.heroPeek||UI.heroNoHover||UI.view!=='feed')return;if(e.target.closest&&e.target.closest('.hero-mini')){UI.heroPeek=true;UI.heroHover=true;clearTimeout(UI.peekT);repaintHero()}});
 document.addEventListener('mouseout',e=>{if(!UI.heroHover)return;const h=e.target.closest&&e.target.closest('.hero');if(h&&!h.contains(e.relatedTarget)){UI.heroHover=false;endPeek()}});
-function endPeek(){clearTimeout(UI.peekT);UI.heroHover=false;if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}}
+function endPeek(){clearTimeout(UI.peekT);UI.heroHover=false;if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}exFold()}
+/* The welcome block folds by itself only after the invitation line is fully typed plus 10 seconds (25 seconds at least),
+   and never while the mouse rests on it. After it folds by itself, a mouse resting where the strip appears doesn't
+   reopen it: the mouse has to leave the strip first. */
+const PEEK_MS=25000;
+function autoPeekEnd(){const typing=HN.n<Array.from(HN.text||'').length,hov=CAN_HOVER.matches&&document.querySelector('#view .hero.peek:hover');
+ if(typing||hov){UI.peekT=setTimeout(autoPeekEnd,typing?1000:2000);return}
+ if(Date.now()-(UI.peekDone||0)<10000){UI.peekT=setTimeout(autoPeekEnd,10000-(Date.now()-UI.peekDone));return}
+ if(CAN_HOVER.matches)UI.heroNoHover=true;endPeek()}
+/* The example board opens together with the welcome block on the first view and folds one second after it */
+function exFold(){if(!UI.exAuto)return;UI.exAuto=false;setTimeout(()=>{const d=document.querySelector('#view details.ex-box');UI.exOpen=false;if(d&&d.open){UI.exProg=true;d.open=false}},1000)}
 const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.heart];return `<ol class="story">${st.map((s,k)=>`<li style="--k:${k}"><span class="ic">${ic[k]}</span><span>${s}</span></li>`).join('')}</ol>`};
 
 /* The invitation line types itself out like a keyboard at a calm pace, once per visit (for everyone, as the owner asked).
@@ -2209,14 +2219,14 @@ function heroLock(p){if(!p)return;p.style.height='';if(HN.n<Array.from(HN.text).
 addEventListener('resize',()=>{const p=document.querySelector('.hero-note');heroLock(p);heroCaret(p)});
 function heroType(){clearTimeout(HN.t);const ch=Array.from(HN.text);
  const step=()=>{const p=document.querySelector('.hero-note');if(!p||!p.querySelector('.tw-d'))return;
-  if(HN.n>=ch.length){const c=p.querySelector('.tw-c');c&&c.classList.add('end');p.style.height='';return}
+  if(HN.n>=ch.length){const c=p.querySelector('.tw-c');c&&c.classList.add('end');p.style.height='';UI.peekDone=UI.peekDone||Date.now();return}
   HN.n++;p.innerHTML=heroNoteInner(ch,HN.n);heroCaret(p);
   const k=ch[HN.n-1];HN.t=setTimeout(step,/[.…،,:!?]/.test(k)?550:k===' '?140:95)};
  requestAnimationFrame(()=>{const p=document.querySelector('.hero-note');heroLock(p);heroCaret(p)});if(HN.n<ch.length)HN.t=setTimeout(step,HN.n?60:500)}
 function heroHTML(){
  /* Every visit opens with the full welcome block; it folds into a one-line strip by itself after 15 seconds (or when tapped).
     Tapping the strip opens it again for another 15 seconds. */
- if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(endPeek,15000)}
+ if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);if(UI.exOpen===undefined){UI.exOpen=true;UI.exAuto=true}}
  const ic=[I.bulb,I.phone,I.factory,I.heart];
  if(!UI.heroPeek)return `<div class="hero-mini" data-act="hero-peek" role="button" tabindex="0" aria-label="${T('heroShowL')}"><span class="hm-steps" aria-hidden="true">${ic.map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('<i></i>')}</span><span class="hm-t">${T('miniTag')}<br><span class="hero-stats tnum">${heroStats()}</span></span><button class="link" data-act="how">${T('heroHow')}</button></div>`;
  return `<section class="hero peek" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p>${heroNoteHTML()}<p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
@@ -2262,7 +2272,7 @@ function examplesHTML(){let d=S.ideas.filter(i=>i.demo);if(!d.length)return '';
  /* Folded by default: one line that drops down to show the examples when tapped */
  return `<details class="ex-box"${UI.exOpen?' open':''}><summary class="ex-head"><h2 id="ex-h">${T(k+'T')}</h2><span class="ex-chev" aria-hidden="true">${I.chevron||'▾'}</span><p>${T(k+'P')}</p></summary><div class="ex-row">${d.map((i,n)=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
   return `<a class="ex-card" href="#idea-${i.id}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<span class="chip demo">🧪 ${T('demoL')}</span><b>${esc(tx(i.title))}</b>${extra(i,n)}<span class="ex-go">${T('exGo')} ${RTL.has(S.me.lang)?'←':'→'}</span></a>`}).join('')}</div></details>`}
-document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ex-box'))UI.exOpen=e.target.open},true);
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ex-box')){UI.exOpen=e.target.open;if(UI.exProg)UI.exProg=false;else if(!UI.exOpen)UI.exAuto=false}},true);
 /* Business contact: the WhatsApp number takes messages only */
 const WA_ONLY={ar:'واتساب فقط، بدون مكالمات',en:'WhatsApp only, no calls',nl:'Alleen WhatsApp, niet bellen',zh:'仅限 WhatsApp,不接电话',tr:'Sadece WhatsApp, arama yok',ru:'Только WhatsApp, без звонков',pl:'Tylko WhatsApp, bez połączeń',ur:'صرف واٹس ایپ، کال نہیں',hi:'सिर्फ़ WhatsApp, कॉल नहीं',fil:'WhatsApp lang, walang tawag',es:'Solo WhatsApp, sin llamadas',de:'Nur WhatsApp, keine Anrufe',vi:'Chỉ WhatsApp, không gọi điện',id:'Hanya WhatsApp, tanpa telepon'};
 /* Bottom of the list: the site is new, invite people to share it */
@@ -2713,7 +2723,10 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   if(!swHad){swHad=true;return}
   const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;
   if(document.querySelector('#modal:not([hidden])'))return;
-  location.reload();
+  /* Pages come from the network, so a page opened just now is usually already the new version: reloading it made the
+     welcome block open, fold and open again (owner, 2026-12-02). Reload only when the new worker is a newer build. */
+  fetch('/sw.js',{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/tm-(\d{12})/);
+   if(!m||/^__/.test(LANGV)||m[1]===LANGV)return;location.reload()}).catch(()=>{});
  });
 }
 function moreHTML(){
@@ -2813,7 +2826,7 @@ document.addEventListener('click',async e=>{
  case 'hero-toggle':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=!UI.heroCollapsed;S.me.heroHidden=UI.heroCollapsed;save();repaintHero();break;
  /* One tap on the open story folds it (and remembers that); one tap on the strip replays it */
  case 'hero-tap':if(UI.heroPeek){if(CAN_HOVER.matches)UI.heroNoHover=true;endPeek();break}UI.heroCollapsed=true;S.me.heroHidden=true;save();{const h=document.querySelector('#view .hero');if(h&&!RM.matches){h.classList.add('fold');setTimeout(repaintHero,260)}else repaintHero()}break;
- case 'hero-peek':UI.heroPeek=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(endPeek,15000);break;
+ case 'hero-peek':UI.heroPeek=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);break;
  case 'hero-show':closeModal();UI.heroCollapsed=false;go('feed');break;
  case 'how':openModal(howHTML(el.dataset.fac==='1'),'how');$('.sheet').scrollTop=0;break;
  case 'compose-open':if(UI.modal==='demo')closeModal();openCompose();break;
