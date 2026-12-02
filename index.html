@@ -10,11 +10,11 @@
 <meta property="og:description" content="Post the product you wish existed. People vote, and factories make the most wished-for ideas.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tamannaideas.github.io/">
-<meta property="og:image" content="https://tamannaideas.github.io/og/og-en.png">
+<meta property="og:image" content="https://tamannaideas.github.io/og/og-en.png?v=ember1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1B1814">
+<meta name="theme-color" content="#172325">
 <meta name="darkreader-lock">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/apple-180.png">
@@ -44,12 +44,12 @@
   --font:"IBM Plex Sans Arabic","IBM Plex Sans","IBM Plex Sans Devanagari","Noto Sans SC",system-ui,-apple-system,"Segoe UI","SF Arabic","Noto Sans Arabic","PingFang SC","Microsoft YaHei","Nirmala UI",Tahoma,Arial,sans-serif;
   --r:18px;
   /* Clear "liquid glass": see-through, barely blurred, with a bright rim like Apple's glass */
-  --glass:rgba(255,252,246,.52); --glass-rim:rgba(255,255,255,.75); --glass-hi:rgba(255,255,255,.9); --glass-lo:rgba(255,255,255,.25); --glass-line:rgba(60,40,20,.10);
-  --sh-card:0 1px 2px rgba(60,35,10,.05),0 12px 32px -16px rgba(60,35,10,.24);
-  --sh-hover:0 2px 6px rgba(60,35,10,.07),0 22px 44px -18px rgba(60,35,10,.34);
+  --glass:rgba(247,250,249,.52); --glass-rim:rgba(255,255,255,.75); --glass-hi:rgba(255,255,255,.9); --glass-lo:rgba(255,255,255,.25); --glass-line:rgba(16,36,40,.10);
+  --sh-card:0 1px 2px rgba(16,36,40,.05),0 12px 32px -16px rgba(16,36,40,.24);
+  --sh-hover:0 2px 6px rgba(16,36,40,.07),0 22px 44px -18px rgba(16,36,40,.34);
   --glow-a:rgba(190,115,62,.28); --glow-b:rgba(240,186,135,.24);
-  --clear:linear-gradient(160deg,rgba(255,255,255,.40),rgba(255,255,255,.10)); --clear-warm:linear-gradient(160deg,rgba(255,224,190,.42),rgba(248,226,207,.12));
-  --clear-rim:rgba(255,255,255,.9); --clear-sh:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.25),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22);
+  --clear:linear-gradient(160deg,rgba(255,255,255,.40),rgba(255,255,255,.10)); --clear-warm:linear-gradient(160deg,rgba(236,244,243,.42),rgba(226,236,235,.12));
+  --clear-rim:rgba(255,255,255,.9); --clear-sh:inset 0 1px 0 rgba(255,255,255,1),inset 0 -1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.25),0 1px 2px rgba(16,36,40,.05),0 10px 28px -16px rgba(16,36,40,.22);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141210; --surface:#1C1916; --surface-2:#26221E; --fg:#F1ECE3; --muted:#A59C8F; --line:#3A342D;
@@ -729,7 +729,7 @@ h1,h2,h3,.c-title,.brand b{letter-spacing:-.012em}
 /* Glass: see-through with a light touch of blur (not frosted), a bright rim on top and a soft edge */
 /* Frosted glass only for bars and windows that float over the page (top bar, phone bar, pop-up windows) */
 .glass,.hdr,.sheet{background:var(--glass);-webkit-backdrop-filter:blur(6px) saturate(185%);backdrop-filter:blur(6px) saturate(185%);
- border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),0 8px 30px -12px rgba(40,20,5,.18)}
+ border:1px solid var(--glass-rim);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 -1px 0 var(--glass-lo),0 8px 30px -12px rgba(10,28,30,.18)}
 /* Clear glass (no blur) for everything else that sits on the page: see-through, bright rim, light catching the top edge */
 .card,.hero,.hero-mini,.ex-box,.ex-card,.compose-bar,.compose,.invite-btn,.icon-btn,.ab,.pb.n,.btn:not(.pri):not(.danger):not(.wa-btn):not(.x-btn):not(.snap-btn):not(.ig-btn),.tr-dd,.app-box,.end-box,.empty-box,.mini,.plan,.inp,.chip:not(.ok):not(.mine):not(.demo),.c-side .badge,.drawer,.demand{
  background:var(--spec),var(--clear)!important;border:1px solid var(--clear-rim)!important;box-shadow:var(--clear-sh);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -963,7 +963,7 @@ html.lz-out .lz{opacity:0!important;transition:opacity .5s ease!important}
 .nudge-chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.55;margin:8px 0 2px;cursor:pointer}
 .nudge-chk input{margin-top:3px;accent-color:var(--wish);flex:none;width:16px;height:16px}
 /* Warm glass tints: the welcome block a little deeper orange so it gives the page some warmth */
-:root{--glass-warm:rgba(255,248,240,.20);--hero-glass:rgba(238,204,172,.40)}
+:root{--glass-warm:rgba(248,251,250,.20);--hero-glass:rgba(222,232,231,.45)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(74,48,28,.44)}}
 :root[data-theme="dark"]{--glass-warm:rgba(46,30,19,.26);--hero-glass:rgba(74,48,28,.44)}
 /* Cards: the whole card is the glass. The inner panel is gone; its rim light moves to the outer edge. */
@@ -991,8 +991,8 @@ html.lg .hero{background:var(--hero-glass)!important}
    glass rim to the card's top edge */
 .card>.c-side{border-inline-start-color:transparent!important;position:relative}
 .card>.c-side::before{content:"";position:absolute;inset-inline-start:-1px;top:20px;bottom:0;width:1px;background:rgba(255,255,255,.08);pointer-events:none}
-:root[data-theme="light"] .card>.c-side::before{background:rgba(60,35,10,.10)}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .card>.c-side::before{background:rgba(60,35,10,.10)}}
+:root[data-theme="light"] .card>.c-side::before{background:rgba(16,36,40,.10)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .card>.c-side::before{background:rgba(16,36,40,.10)}}
 @media (max-width:640px){.card>.c-side::before{display:none}}
 :root{--card-tint:rgba(255,252,246,.72)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--card-tint:rgba(40,28,19,.66)}}
@@ -1042,7 +1042,7 @@ html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .btn.pri .emo,.bpost .emo,.badge .emo,.chip .emo,.ok-t .emo{color:currentColor}
 /* Language list: solid enough to read; the page behind no longer shows through the names */
 .lang-pop,.gs-panel{background:var(--pop-solid)!important;-webkit-backdrop-filter:blur(16px) saturate(170%)!important;backdrop-filter:blur(16px) saturate(170%)!important}
-:root{--pop-solid:rgba(255,252,246,.80)}
+:root{--pop-solid:rgba(246,250,249,.80)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pop-solid:rgba(28,24,21,.80)}}
 :root[data-theme="dark"]{--pop-solid:rgba(28,24,21,.80)}
 .lang-pop button{gap:10px}
@@ -1175,18 +1175,20 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 .sheet :is(h2,h3,b,strong,a,code,label,.link,.btn:not(.pri):not(.danger):not(.wa-btn):not(.x-btn):not(.snap-btn):not(.ig-btn)){color:var(--warm-fg)}
 .sheet .muted{color:color-mix(in srgb,var(--muted) 82%,var(--wish))}
 /* Light mode: rims of cards, icon buttons and glass boxes in warm cream instead of pure white */
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--glass:rgba(250,238,222,.55);--glass-rim:rgba(234,210,184,.78);--glass-hi:rgba(255,242,226,.85);--glass-lo:rgba(240,220,198,.35);--clear-rim:rgba(232,206,178,.85);--clear-sh:inset 0 1px 0 rgba(255,244,230,.95),inset 0 -1px 0 rgba(240,218,194,.5),inset 0 0 0 1px rgba(236,212,186,.3),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22)}}
-:root[data-theme="light"]{--glass:rgba(250,238,222,.55);--glass-rim:rgba(234,210,184,.78);--glass-hi:rgba(255,242,226,.85);--glass-lo:rgba(240,220,198,.35);--clear-rim:rgba(232,206,178,.85);--clear-sh:inset 0 1px 0 rgba(255,244,230,.95),inset 0 -1px 0 rgba(240,218,194,.5),inset 0 0 0 1px rgba(236,212,186,.3),0 1px 2px rgba(60,35,10,.05),0 10px 28px -16px rgba(60,35,10,.22)}
-@media (prefers-color-scheme: light){html:not([data-theme="dark"]) .card::before{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 6px 6px 14px -10px rgba(255,236,214,.35),inset -8px -8px 16px -10px rgba(120,70,30,.12)!important}html:not([data-theme="dark"]).lg .card::after{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 8px 8px 18px -12px rgba(255,236,214,.35),inset -10px -10px 20px -12px rgba(120,70,30,.12)!important}}
-html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 6px 6px 14px -10px rgba(255,236,214,.35),inset -8px -8px 16px -10px rgba(120,70,30,.12)!important}html[data-theme="light"].lg .card::after{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 8px 8px 18px -12px rgba(255,236,214,.35),inset -10px -10px 20px -12px rgba(120,70,30,.12)!important}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--glass:rgba(244,248,247,.55);--glass-rim:rgba(200,214,214,.78);--glass-hi:rgba(255,255,255,.85);--glass-lo:rgba(222,232,231,.35);--clear-rim:rgba(205,218,218,.85);--clear-sh:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(214,226,226,.5),inset 0 0 0 1px rgba(208,221,221,.3),0 1px 2px rgba(16,36,40,.05),0 10px 28px -16px rgba(16,36,40,.22)}}
+:root[data-theme="light"]{--glass:rgba(244,248,247,.55);--glass-rim:rgba(200,214,214,.78);--glass-hi:rgba(255,255,255,.85);--glass-lo:rgba(222,232,231,.35);--clear-rim:rgba(205,218,218,.85);--clear-sh:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(214,226,226,.5),inset 0 0 0 1px rgba(208,221,221,.3),0 1px 2px rgba(16,36,40,.05),0 10px 28px -16px rgba(16,36,40,.22)}
+@media (prefers-color-scheme: light){html:not([data-theme="dark"]) .card::before{box-shadow:inset 1px 1px 0 rgba(178,200,200,.55),inset -1px -1px 0 rgba(178,200,200,.3),inset 0 0 0 1px rgba(178,200,200,.15),inset 6px 6px 14px -10px rgba(255,255,255,.35),inset -8px -8px 16px -10px rgba(30,60,64,.12)!important}html:not([data-theme="dark"]).lg .card::after{box-shadow:inset 1px 1px 0 rgba(178,200,200,.55),inset -1px -1px 0 rgba(178,200,200,.3),inset 0 0 0 1px rgba(178,200,200,.15),inset 8px 8px 18px -12px rgba(255,255,255,.35),inset -10px -10px 20px -12px rgba(30,60,64,.12)!important}}
+html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(178,200,200,.55),inset -1px -1px 0 rgba(178,200,200,.3),inset 0 0 0 1px rgba(178,200,200,.15),inset 6px 6px 14px -10px rgba(255,255,255,.35),inset -8px -8px 16px -10px rgba(30,60,64,.12)!important}html[data-theme="light"].lg .card::after{box-shadow:inset 1px 1px 0 rgba(178,200,200,.55),inset -1px -1px 0 rgba(178,200,200,.3),inset 0 0 0 1px rgba(178,200,200,.15),inset 8px 8px 18px -12px rgba(255,255,255,.35),inset -10px -10px 20px -12px rgba(30,60,64,.12)!important}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
 /* Ember look (owner approved 2026-12-02): colours taken from the owner's photo. Oranges are the warm rim light, the sky is a
    dull dark blue-green grey, soft smoke and glowing bokeh lights replace the old dot grid behind the glass.
    Smoke and bokeh stay still: anything moving behind the glass makes every lens redraw on every frame. */
-:root:root{--bg:#E3E9E8!important;--surface:#F3F6F5!important;--surface-2:#DCE4E3!important;--line:#C3CFCE!important;--pri-soft:#D8E1E0!important;--glass:rgba(245,249,248,.55)!important;--wish:#D0652A!important;--wish-ink:#963F10!important;--wish-soft:#FCE0C8!important;--focus:#C2581C!important;--wish-2:#F4A456;--glow-a:rgba(236,128,56,.16)!important;--glow-b:rgba(140,180,180,.22)!important;--glow-c:rgba(220,110,45,.18)!important;--dots:transparent!important}
+:root:root{--bg:#E3E9E8!important;--surface:#F3F6F5!important;--surface-2:#DCE4E3!important;--line:#C3CFCE!important;--pri-soft:#D8E1E0!important;--glass:rgba(245,249,248,.55)!important;--wish:#D0652A!important;--wish-ink:#963F10!important;--wish-soft:#F4E1D3!important;--focus:#C2581C!important;--wish-2:#F4A456;--glow-a:rgba(236,128,56,.16)!important;--glow-b:rgba(140,180,180,.22)!important;--glow-c:rgba(220,110,45,.18)!important;--dots:transparent!important}
 @media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){--bg:#172325!important;--surface:#1C2A2D!important;--surface-2:#233437!important;--line:#33464A!important;--pri-soft:#22302F!important;--wish:#EE8743!important;--wish-ink:#FFBC82!important;--wish-soft:#3A2113!important;--focus:#EE8743!important;--wish-2:#FFB866;--glow-a:rgba(238,130,60,.20)!important;--glow-b:rgba(120,165,165,.14)!important;--glow-c:rgba(214,104,40,.10)!important;--glass:rgba(22,34,37,.50)!important;--pop-glass:rgba(18,28,30,.70)!important;--pop-solid:rgba(20,31,33,.82)!important;--hero-glass:rgba(40,58,60,.40)!important;--glass-warm:rgba(26,38,40,.26)!important;--clear-warm:linear-gradient(160deg,rgba(238,135,67,.12),rgba(238,135,67,.02))!important}}
 :root:root[data-theme="dark"]{--bg:#172325!important;--surface:#1C2A2D!important;--surface-2:#233437!important;--line:#33464A!important;--pri-soft:#22302F!important;--wish:#EE8743!important;--wish-ink:#FFBC82!important;--wish-soft:#3A2113!important;--focus:#EE8743!important;--wish-2:#FFB866;--glow-a:rgba(238,130,60,.20)!important;--glow-b:rgba(120,165,165,.14)!important;--glow-c:rgba(214,104,40,.10)!important;--glass:rgba(22,34,37,.50)!important;--pop-glass:rgba(18,28,30,.70)!important;--pop-solid:rgba(20,31,33,.82)!important;--hero-glass:rgba(40,58,60,.40)!important;--glass-warm:rgba(26,38,40,.26)!important;--clear-warm:linear-gradient(160deg,rgba(238,135,67,.12),rgba(238,135,67,.02))!important}
+@media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){--fg:#13252A!important;--muted:#56686B!important;--pri:#16292D!important;--on-pri:#EEF3F2!important;}}
+:root:root[data-theme="light"]{--fg:#13252A!important;--muted:#56686B!important;--pri:#16292D!important;--on-pri:#EEF3F2!important;}
 .hero h1::after,.av{background:linear-gradient(90deg,var(--wish),var(--wish-2))!important}
 .compose-bar .pl{background:linear-gradient(180deg,var(--wish-2),var(--wish))!important}
 /* Smoke is a small ready-made picture (no live filter, no blending), on its own layer, so phones never redraw it while scrolling */
@@ -1515,7 +1517,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612021217',LOADING={};
+const LANGV='202612021307',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1627,7 +1629,7 @@ const I={
  spark:sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'),search:sv('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
  img:sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/>'),copy:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
  /* Brand mark: a lit idea rising out of a product box. Full-colour tile for the header, one-colour stamp for badges. */
- logo:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#D0652A"/><path d="M24 46Q24 76 50 76Q76 76 76 46" fill="none" stroke="#FFFCF6" stroke-width="11" stroke-linecap="round"/><path d="M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z" fill="#1C1916"/></svg>',
+ logo:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#D0652A"/><path d="M24 46Q24 76 50 76Q76 76 76 46" fill="none" stroke="#FFFCF6" stroke-width="11" stroke-linecap="round"/><path d="M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z" fill="#172325"/></svg>',
  mark:'<svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M32 4a12 12 0 0 0-7.2 21.6c1.1.9 1.6 2.1 1.6 3.4V31h11.2v-2c0-1.3.5-2.5 1.6-3.4A12 12 0 0 0 32 4z" fill="currentColor"/><path d="M13 38l19 7 19-7v15l-19 7-19-7z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/></svg>',
  share:sv('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>'),
  globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),
@@ -2406,22 +2408,25 @@ const inviteImage=()=>drawCard({top:T('invTop'),title:T('invBig'),sub:T('invSub'
 function drawCard(o){return new Promise(res=>{
  const W=1080,c=document.createElement('canvas');c.width=c.height=W;const ctx=c.getContext('2d'),rtl=RTL.has(S.me.lang),F2='system-ui,"Segoe UI","SF Arabic","Noto Sans Arabic","PingFang SC","Microsoft YaHei","Nirmala UI","Noto Sans Devanagari",Tahoma,sans-serif';
  ctx.direction=rtl?'rtl':'ltr';ctx.textAlign=rtl?'right':'left';const X=rtl?W-90:90;
- /* flat ink card with a thin brass frame (no gradients) */
- ctx.fillStyle='#1B1814';ctx.fillRect(0,0,W,W);
- ctx.strokeStyle='#B8893F';ctx.lineWidth=4;ctx.strokeRect(36,36,W-72,W-72);
+ ctx.fillStyle='#172325';ctx.fillRect(0,0,W,W);
+ /* Ember look: blue-green grey sky, a warm glow and a few bokeh lights, then a thin misty frame */
+ const glow=(x,y,r,c)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)};
+ glow(W*.9,-40,620,'rgba(238,130,60,.22)');glow(60,W+40,560,'rgba(120,165,165,.16)');
+ [[80,260,10],[990,120,7],[1000,640,30],[150,700,24],[930,420,5],[260,980,6],[760,60,20]].forEach(([x,y,r])=>{glow(x,y,r*3,'rgba(255,150,70,.18)');glow(x,y,r,'rgba(255,205,140,.85)')});
+ ctx.strokeStyle='rgba(143,184,182,.30)';ctx.lineWidth=3;ctx.beginPath();ctx.roundRect?ctx.roundRect(36,36,W-72,W-72,30):ctx.rect(36,36,W-72,W-72);ctx.stroke();
  const draw=logo=>{
   if(logo)ctx.drawImage(logo,rtl?W-90-110:90,90,110,110);
-  ctx.fillStyle='#F6F1E8';ctx.font=`800 52px ${F2}`;ctx.fillText(BRAND[S.me.lang]||'Tamanna',rtl?W-90-140:90+140,165);
-  ctx.fillStyle='#C9A063';ctx.font=`700 40px ${F2}`;wrapLines(ctx,o.top,W-180,2).forEach((l,k)=>ctx.fillText(l,X,330+k*54));
-  ctx.fillStyle='#F6F1E8';ctx.font=`800 72px ${F2}`;const lines=wrapLines(ctx,o.title,W-180,3);lines.forEach((l,k)=>ctx.fillText(l,X,440+k*94));
+  ctx.fillStyle='#EEF3F2';ctx.font=`800 52px ${F2}`;ctx.fillText(BRAND[S.me.lang]||'Tamanna',rtl?W-90-140:90+140,165);
+  ctx.fillStyle='#FFB866';ctx.font=`700 40px ${F2}`;wrapLines(ctx,o.top,W-180,2).forEach((l,k)=>ctx.fillText(l,X,330+k*54));
+  ctx.fillStyle='#EEF3F2';ctx.font=`800 72px ${F2}`;const lines=wrapLines(ctx,o.title,W-180,3);lines.forEach((l,k)=>ctx.fillText(l,X,440+k*94));
   const after=440+(lines.length-1)*94;
   if(o.desc){/* description in a smaller, softer type, filling the space down to the button */
-   const start=after+72,maxL=Math.max(1,Math.min(4,Math.floor((770-start)/52)+1));ctx.fillStyle='#CFC6B8';ctx.font=`500 38px ${F2}`;wrapLines(ctx,o.desc.replace(/\s+/g,' '),W-180,maxL).forEach((l,k)=>ctx.fillText(l,X,start+k*52));
-  }else if(o.sub){ctx.fillStyle='#C9A063';ctx.font=`800 50px ${F2}`;ctx.fillText(o.sub,X,after+86)}
-  ctx.fillStyle='#B8893F';ctx.beginPath();ctx.roundRect?ctx.roundRect(90,800,W-180,104,14):ctx.rect(90,800,W-180,104);ctx.fill();
-  ctx.fillStyle='#1B1206';ctx.font=`800 44px ${F2}`;ctx.textAlign='center';ctx.fillText(o.cta,W/2,867);
+   const start=after+72,maxL=Math.max(1,Math.min(4,Math.floor((770-start)/52)+1));ctx.fillStyle='#A9C0C0';ctx.font=`500 38px ${F2}`;wrapLines(ctx,o.desc.replace(/\s+/g,' '),W-180,maxL).forEach((l,k)=>ctx.fillText(l,X,start+k*52));
+  }else if(o.sub){ctx.fillStyle='#FFB866';ctx.font=`800 50px ${F2}`;ctx.fillText(o.sub,X,after+86)}
+  {const g=ctx.createLinearGradient(0,800,0,904);g.addColorStop(0,'#FFB866');g.addColorStop(1,'#EE8743');ctx.fillStyle=g}ctx.beginPath();ctx.roundRect?ctx.roundRect(90,800,W-180,104,14):ctx.rect(90,800,W-180,104);ctx.fill();
+  ctx.fillStyle='#172325';ctx.font=`800 44px ${F2}`;ctx.textAlign='center';ctx.fillText(o.cta,W/2,867);
   /* The link is printed as plain text so phones (e.g. iPhone Live Text) can detect it and open it straight from the image */
-  if(o.link){ctx.direction='ltr';ctx.fillStyle='#E8E0D2';let fs=32;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`;while(ctx.measureText(o.link).width>W-140&&fs>20){fs-=2;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`}ctx.fillText(o.link,W/2,980)}
+  if(o.link){ctx.direction='ltr';ctx.fillStyle='#CFE0DF';let fs=32;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`;while(ctx.measureText(o.link).width>W-140&&fs>20){fs-=2;ctx.font=`600 ${fs}px ui-monospace,Consolas,"SF Mono",monospace`}ctx.fillText(o.link,W/2,980)}
   res(c.toDataURL('image/png'));
  };
  const img=new Image(),u=URL.createObjectURL(new Blob([I.logo.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')],{type:'image/svg+xml'}));
@@ -3337,9 +3342,9 @@ async function myBadgesHTML(){let l=[];try{l=await rest('POST','rpc/my_licenses'
  const buy=can.length?`<section class="adm"><h3>🛒 ${T('buyBadge')} · ${moneyIn(49,'EUR')}</h3><ul class="lic-l">${can.map(i=>`<li><b>${esc(tx(i.title))}</b><button class="btn sm pri" data-act="buy-badge" data-pid="${i.id}">${T('planBuy')}</button></li>`).join('')}</ul></section>`:'';
  return `<h2>🏷️ ${T('myBadges')}</h2>${buy}${l.length?`<ul class="lic-l">${l.map(x=>`<li><b>${esc(x.title)}</b><small class="muted" dir="ltr">TM-${esc(x.code)}</small>${x.status==='active'?`<button class="btn sm pri" data-act="badge-dl" data-c="${esc(x.code)}" data-w="${x.wishes}">⬇️ ${T('badgeDl')}</button>`:`<span class="late-t">${T('vRevT')}</span>`}</li>`).join('')}</ul>`:`<p class="muted">${T('noBadges')}</p><button class="btn sm" data-act="plans">📦 ${T('subL')}</button>`}`}
 async function downloadBadge(code,wishes){await loadQR();const W=900,H=1150,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),F='system-ui,"Segoe UI","Noto Sans Arabic",Tahoma,sans-serif';
- x.fillStyle='#FFFFFF';x.fillRect(0,0,W,H);x.strokeStyle='#1B1814';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);
+ x.fillStyle='#FFFFFF';x.fillRect(0,0,W,H);x.strokeStyle='#172325';x.lineWidth=14;x.strokeRect(7,7,W-14,H-14);
  const fit=(t,w,s,wt)=>{let z=s;do{x.font=`${wt} ${z}px ${F}`;z-=2}while(x.measureText(t).width>w&&z>18)};
- x.fillStyle='#1B1814';x.fillRect(0,0,W,170);x.fillStyle='#C9A063';x.textAlign='center';fit('✓ Original idea from Tamanna',W-90,60,800);x.fillText('✓ Original idea from Tamanna',W/2,98);x.fillStyle='#FFFFFF';x.direction='rtl';fit('فكرة أصلية من تمنّى',W-90,42,700);x.fillText('فكرة أصلية من تمنّى',W/2,150);x.direction='ltr';
+ x.fillStyle='#172325';x.fillRect(0,0,W,170);x.fillStyle='#FFB866';x.textAlign='center';fit('✓ Original idea from Tamanna',W-90,60,800);x.fillText('✓ Original idea from Tamanna',W/2,98);x.fillStyle='#FFFFFF';x.direction='rtl';fit('فكرة أصلية من تمنّى',W-90,42,700);x.fillText('فكرة أصلية من تمنّى',W/2,150);x.direction='ltr';
  x.fillStyle='#1B1A2E';if(+wishes>0){fit(`⭐ ${Number(wishes).toLocaleString('en')} people wished for it`,W-90,40,700);x.fillText(`⭐ ${Number(wishes).toLocaleString('en')} people wished for it`,W/2,240)}
  const q=qrcode(0,'M');q.addData(VERIFY_URL(code));q.make();const n=q.getModuleCount(),cell=Math.floor(600/n),sz=cell*n,ox=(W-sz)/2,oy=290;x.fillStyle='#1B1A2E';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+k*cell,oy+r*cell,cell,cell);
  x.font=`800 46px ui-monospace,Consolas,monospace`;x.fillText('TM-'+code,W/2,oy+sz+75);x.fillStyle='#67667B';x.font=`500 34px ${F}`;x.fillText('Scan to verify  ·  امسح للتحقق',W/2,oy+sz+130);x.font=`600 28px ui-monospace,Consolas,monospace`;x.fillText('tamannaideas.github.io',W/2,H-40);
