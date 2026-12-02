@@ -918,7 +918,7 @@ html:not(.lg) :is(.lang-pop,.gs-panel){-webkit-backdrop-filter:blur(16px) satura
 .ex-box>summary p{grid-column:1/-1;font-size:13.5px;margin:0}
 .ex-chev{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--clear);border:1px solid var(--clear-rim);box-shadow:var(--clear-sh);font-size:14px;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .ex-box[open] .ex-chev{transform:rotate(180deg)}
-.ex-box[open] .ex-row{padding:0 16px 16px;animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.ex-box[open] .ex-row{padding:0 16px 16px}.ex-box[open].ex-in .ex-row{animation:rise .3s cubic-bezier(.2,.8,.2,1)}
 .ex-box:not([open]) summary p{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 /* ===== Idea card as a thick piece of Liquid Glass (iOS 26 style) =====
    Layer 1 (::before) - the rim, 14px wide: masked to a ring; it bends, stretches and magnifies whatever passes behind
@@ -1518,7 +1518,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612022342',LOADING={};
+const LANGV='202612022346',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2272,8 +2272,11 @@ function examplesHTML(){let d=S.ideas.filter(i=>i.demo);if(!d.length)return '';
  if(tab==='top')d=d.slice().sort((a,b)=>yesN(b)-yesN(a));
  const extra=(i,n)=>tab==='top'?`<span class="ex-meta tnum">#${n+1} · ${fmt(yesN(i))} ${T('wishers')}</span>`:tab==='made'&&i.product?`<span class="ex-meta tnum">${money(i.product.price)} · ${esc(i.product.factory)}</span>`:'';
  /* Folded by default: one line that drops down to show the examples when tapped */
- return `<details class="ex-box"${UI.exOpen?' open':''}><summary class="ex-head"><h2 id="ex-h">${T(k+'T')}</h2><span class="ex-chev" aria-hidden="true">${I.chevron||'▾'}</span><p>${T(k+'P')}</p></summary><div class="ex-row">${d.map((i,n)=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
+ const exA=UI.exOpen&&!UI.exShown;if(UI.exOpen)UI.exShown=true;
+ return `<details class="ex-box${exA?' ex-in':''}"${UI.exOpen?' open':''}><summary class="ex-head"><h2 id="ex-h">${T(k+'T')}</h2><span class="ex-chev" aria-hidden="true">${I.chevron||'▾'}</span><p>${T(k+'P')}</p></summary><div class="ex-row">${d.map((i,n)=>{const img=(prodImgs(i)[0])||i.imgs[0]||'';
   return `<a class="ex-card" href="#idea-${i.id}">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}<span class="chip demo">🧪 ${T('demoL')}</span><b>${esc(tx(i.title))}</b>${extra(i,n)}<span class="ex-go">${T('exGo')} ${RTL.has(S.me.lang)?'←':'→'}</span></a>`}).join('')}</div></details>`}
+/* only a real tap on the header plays the opening animation (a redraw of an open box fires 'toggle' too) */
+document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.ex-box>summary');if(sm){const d=sm.parentElement;d.classList.toggle('ex-in',!d.open)}},true);
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ex-box')){UI.exOpen=e.target.open;if(UI.exProg)UI.exProg=false;else if(!UI.exOpen)UI.exAuto=false}},true);
 /* Business contact: the WhatsApp number takes messages only */
 const WA_ONLY={ar:'واتساب فقط، بدون مكالمات',en:'WhatsApp only, no calls',nl:'Alleen WhatsApp, niet bellen',zh:'仅限 WhatsApp,不接电话',tr:'Sadece WhatsApp, arama yok',ru:'Только WhatsApp, без звонков',pl:'Tylko WhatsApp, bez połączeń',ur:'صرف واٹس ایپ، کال نہیں',hi:'सिर्फ़ WhatsApp, कॉल नहीं',fil:'WhatsApp lang, walang tawag',es:'Solo WhatsApp, sin llamadas',de:'Nur WhatsApp, keine Anrufe',vi:'Chỉ WhatsApp, không gọi điện',id:'Hanya WhatsApp, tanpa telepon'};
