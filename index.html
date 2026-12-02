@@ -1489,7 +1489,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612020211',LOADING={};
+const LANGV='202612020803',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2107,15 +2107,6 @@ function watchCardLens(){if(!LENS_IO||!document.documentElement.classList.contai
   /* the welcome block opens at the top of the page: start its glass at once instead of waiting for the visibility check */
   if(c.classList.contains('hero')&&c.getBoundingClientRect().top<innerHeight)lensOn(c)}})}
 window.addEventListener('load',watchCardLens);
-/* iPhone Safari: after a quick scroll the browser bars resize the screen, and the bottom bar can stay where the old
-   screen edge was, floating above the page with a strip of the page showing under it. This keeps the bar glued to the
-   real bottom edge of what is visible. (Only moves it down; the keyboard case is left to the browser.) */
-(()=>{const v=window.visualViewport;if(!v)return;let raf=0;
- const pin=()=>{raf=0;const b=document.getElementById('bnav');if(!b)return;
-  const d=Math.round(v.height+v.offsetTop-innerHeight);b.style.transform=d>0&&d<160?`translateY(${d}px)`:''};
- const ask=()=>{if(!raf)raf=requestAnimationFrame(pin)};
- v.addEventListener('resize',ask);v.addEventListener('scroll',ask);addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
- let t=0;addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(ask,120)},{passive:true})})();
 /* Background picture drawn at the screen's real resolution: the four orange glows computed pixel by pixel with the same
    smooth fade as before (no browser gradient speckle), a 1-level invisible dither so no colour steps appear, and the dot
    grid drawn as clean round dots. Redrawn when the window size or the light/dark theme changes. */
