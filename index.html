@@ -143,7 +143,8 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .hm-steps span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;animation:beat 6s infinite;animation-delay:calc(var(--k) * 1.5s)}
 .hero-mini[data-act="hero-peek"]{cursor:pointer}
 .hero-mini[data-act="hero-peek"]:hover{border-color:var(--wish)}
-.hero.peek{animation:unfold .3s ease-out;overflow:hidden}
+/* the unfold plays only when the block really opens, not each time the list is redrawn (that looked like close + reopen) */
+.hero.peek{overflow:hidden}.hero.peek.peek-in{animation:unfold .3s ease-out}
 .hero.fold{animation:foldup .26s ease-in forwards;overflow:hidden}
 .hero[data-act="hero-tap"]{cursor:pointer}
 /* movement only, no fading: while a box is see-through the glass inside it cannot see the page and turns dark, then snaps light when the fade ends */
@@ -1517,7 +1518,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612022324',LOADING={};
+const LANGV='202612022332',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2178,7 +2179,7 @@ new MutationObserver(()=>{
 const CAN_HOVER=matchMedia('(hover:hover) and (pointer:fine)');
 /* After a click closes it, the strip ignores the mouse until the mouse has left it once (otherwise it would pop straight open again) */
 document.addEventListener('mouseout',e=>{if(!UI.heroNoHover)return;const m=e.target.closest&&e.target.closest('.hero-mini');if(m&&!m.contains(e.relatedTarget))UI.heroNoHover=false});
-document.addEventListener('mouseover',e=>{if(!CAN_HOVER.matches||UI.heroPeek||UI.heroNoHover||UI.view!=='feed')return;if(e.target.closest&&e.target.closest('.hero-mini')){UI.heroPeek=true;UI.heroHover=true;clearTimeout(UI.peekT);repaintHero()}});
+document.addEventListener('mouseover',e=>{if(!CAN_HOVER.matches||UI.heroPeek||UI.heroNoHover||UI.view!=='feed')return;if(e.target.closest&&e.target.closest('.hero-mini')){UI.heroPeek=true;UI.heroHover=true;UI.heroAnim=true;clearTimeout(UI.peekT);repaintHero()}});
 document.addEventListener('mouseout',e=>{if(!UI.heroHover)return;const h=e.target.closest&&e.target.closest('.hero');if(h&&!h.contains(e.relatedTarget)){UI.heroHover=false;endPeek()}});
 function endPeek(){clearTimeout(UI.peekT);UI.heroHover=false;if(!UI.heroPeek)return;UI.heroPeek=false;const el=document.querySelector('#view .hero.peek');if(el){el.classList.add('fold');setTimeout(repaintHero,RM.matches?0:260)}exFold()}
 /* The welcome block folds by itself only after the invitation line is fully typed plus 10 seconds (25 seconds at least),
@@ -2189,8 +2190,8 @@ function autoPeekEnd(){const typing=HN.n<Array.from(HN.text||'').length,hov=CAN_
  if(typing||hov){UI.peekT=setTimeout(autoPeekEnd,typing?1000:2000);return}
  if(Date.now()-(UI.peekDone||0)<10000){UI.peekT=setTimeout(autoPeekEnd,10000-(Date.now()-UI.peekDone));return}
  if(CAN_HOVER.matches)UI.heroNoHover=true;endPeek()}
-/* The example board opens together with the welcome block on the first view and folds one second after it */
-function exFold(){if(!UI.exAuto)return;UI.exAuto=false;setTimeout(()=>{const d=document.querySelector('#view details.ex-box');UI.exOpen=false;if(d&&d.open){UI.exProg=true;d.open=false}},1000)}
+/* The example board opens together with the welcome block on the first view and folds three seconds after it */
+function exFold(){if(!UI.exAuto)return;UI.exAuto=false;setTimeout(()=>{const d=document.querySelector('#view details.ex-box');UI.exOpen=false;if(d&&d.open){UI.exProg=true;d.open=false}},3000)}
 const storyAnim=()=>{const st=T('heroSteps'),ic=[I.bulb,I.phone,I.factory,I.heart];return `<ol class="story">${st.map((s,k)=>`<li style="--k:${k}"><span class="ic">${ic[k]}</span><span>${s}</span></li>`).join('')}</ol>`};
 
 /* The invitation line types itself out like a keyboard at a calm pace, once per visit (for everyone, as the owner asked).
@@ -2229,7 +2230,8 @@ function heroHTML(){
  if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);if(UI.exOpen===undefined){UI.exOpen=true;UI.exAuto=true}}
  const ic=[I.bulb,I.phone,I.factory,I.heart];
  if(!UI.heroPeek)return `<div class="hero-mini" data-act="hero-peek" role="button" tabindex="0" aria-label="${T('heroShowL')}"><span class="hm-steps" aria-hidden="true">${ic.map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('<i></i>')}</span><span class="hm-t">${T('miniTag')}<br><span class="hero-stats tnum">${heroStats()}</span></span><button class="link" data-act="how">${T('heroHow')}</button></div>`;
- return `<section class="hero peek" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p>${heroNoteHTML()}<p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
+ const anim=UI.heroAnim!==false;UI.heroAnim=false;
+ return `<section class="hero peek${anim?' peek-in':''}" data-act="hero-tap" role="button" tabindex="0" aria-label="${T('heroHide')}"><div class="hero-t"><h1>${T('tagline')}</h1><p>${T('heroSub')}</p>${heroNoteHTML()}<p class="hero-stats tnum" style="margin-top:8px">${heroStats()}</p></div>${storyAnim()}<button class="link" style="align-self:flex-start" data-act="how">${T('heroHow')}</button></section>`;
 }
 function composeHTML(){
  if(!UI.composeOpen)return `<div class="compose-row"><button class="compose-bar" data-act="compose-open"><span class="pl">${I.plus}</span>${T('composePh')}</button><button class="invite-btn" data-act="invite" title="${T('invite')}" aria-label="${T('invite')}">${I.share}<span>${T('invite')}</span></button></div>`;
@@ -2826,7 +2828,7 @@ document.addEventListener('click',async e=>{
  case 'hero-toggle':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=!UI.heroCollapsed;S.me.heroHidden=UI.heroCollapsed;save();repaintHero();break;
  /* One tap on the open story folds it (and remembers that); one tap on the strip replays it */
  case 'hero-tap':if(UI.heroPeek){if(CAN_HOVER.matches)UI.heroNoHover=true;endPeek();break}UI.heroCollapsed=true;S.me.heroHidden=true;save();{const h=document.querySelector('#view .hero');if(h&&!RM.matches){h.classList.add('fold');setTimeout(repaintHero,260)}else repaintHero()}break;
- case 'hero-peek':UI.heroPeek=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);break;
+ case 'hero-peek':UI.heroPeek=true;UI.heroAnim=true;repaintHero();clearTimeout(UI.peekT);UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);break;
  case 'hero-show':closeModal();UI.heroCollapsed=false;go('feed');break;
  case 'how':openModal(howHTML(el.dataset.fac==='1'),'how');$('.sheet').scrollTop=0;break;
  case 'compose-open':if(UI.modal==='demo')closeModal();openCompose();break;
