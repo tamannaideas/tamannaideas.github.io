@@ -59,7 +59,7 @@
   --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#C8874F; --ai:#AEB7CF; --ai-soft:#23262E;
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
-  --glow-a:rgba(200,135,79,.44); --glow-b:rgba(232,150,92,.26); --glow-c:rgba(178,107,58,.24);
+  --glow-a:rgba(200,135,79,.44); --glow-b:rgba(232,150,92,.26); --glow-c:rgba(208,101,42,.24);
   --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(200,135,79,.13),rgba(200,135,79,.025));
   --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}}
 :root[data-theme="dark"]{
@@ -70,7 +70,7 @@
   --verify:#8FB6CC; --verify-soft:#1B2830; --focus:#C8874F; --ai:#AEB7CF; --ai-soft:#23262E;
   --glass:rgba(32,28,24,.50); --glass-rim:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.22); --glass-lo:rgba(255,255,255,.05); --glass-line:rgba(255,255,255,.08);
   --sh-card:0 1px 2px rgba(0,0,0,.35),0 14px 34px -16px rgba(0,0,0,.7); --sh-hover:0 2px 6px rgba(0,0,0,.4),0 24px 48px -18px rgba(0,0,0,.8);
-  --glow-a:rgba(200,135,79,.44); --glow-b:rgba(232,150,92,.26); --glow-c:rgba(178,107,58,.24);
+  --glow-a:rgba(200,135,79,.44); --glow-b:rgba(232,150,92,.26); --glow-c:rgba(208,101,42,.24);
   --clear:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.008)); --clear-warm:linear-gradient(160deg,rgba(200,135,79,.13),rgba(200,135,79,.025));
   --clear-rim:rgba(255,255,255,.15); --clear-sh:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),inset 0 0 0 1px rgba(255,255,255,.03),0 14px 34px -18px rgba(0,0,0,.6); color-scheme:dark}
 
@@ -763,7 +763,7 @@ html.lg .icon-btn,html.lg .ab,html.lg .pb.n,html.lg .btn:not(.pri):not(.danger),
 .btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 22px -10px rgba(0,0,0,.55)}
 @media (hover:hover){
  .btn:hover,.icon-btn:hover,.ab:hover,.invite-btn:hover,.tr-dd summary:hover,.ex-chev:hover,.seg button:hover,.compose-bar:hover .pl{transform:translateY(-2px) scale(1.07)}
- .btn:hover,.icon-btn:hover,.ab:hover,.invite-btn:hover{box-shadow:var(--clear-sh),0 14px 26px -12px rgba(0,0,0,.55),0 6px 18px -10px rgba(178,107,58,.45)}
+ .btn:hover,.icon-btn:hover,.ab:hover,.invite-btn:hover{box-shadow:var(--clear-sh),0 14px 26px -12px rgba(0,0,0,.55),0 6px 18px -10px rgba(208,101,42,.45)}
  .pb:hover{transform:translateY(-2px) scale(1.04)}
  .card:hover .poll:hover .pb:hover{transform:translateY(-2px) scale(1.05)}
 }
@@ -773,8 +773,8 @@ html.lg .icon-btn,html.lg .ab,html.lg .pb.n,html.lg .btn:not(.pri):not(.danger),
 .compose-bar,.compose,.invite-btn,.cur-box,.seg,.hero-mini,select{box-shadow:var(--clear-sh),0 10px 22px -12px rgba(0,0,0,.5)!important}
 .chip,.badge,.tr-dd{box-shadow:var(--clear-sh),0 6px 14px -8px rgba(0,0,0,.45)!important}
 @media (hover:hover){
- .compose-bar:hover,.hero-mini:hover{transform:translateY(-3px) scale(1.015);box-shadow:var(--clear-sh),0 18px 34px -14px rgba(0,0,0,.6),0 8px 22px -12px rgba(178,107,58,.45)!important}
- .invite-btn:hover,.cur-box:hover,.seg:hover,select:hover{transform:translateY(-2px) scale(1.05);box-shadow:var(--clear-sh),0 16px 30px -12px rgba(0,0,0,.6),0 8px 20px -10px rgba(178,107,58,.45)!important}
+ .compose-bar:hover,.hero-mini:hover{transform:translateY(-3px) scale(1.015);box-shadow:var(--clear-sh),0 18px 34px -14px rgba(0,0,0,.6),0 8px 22px -12px rgba(208,101,42,.45)!important}
+ .invite-btn:hover,.cur-box:hover,.seg:hover,select:hover{transform:translateY(-2px) scale(1.05);box-shadow:var(--clear-sh),0 16px 30px -12px rgba(0,0,0,.6),0 8px 20px -10px rgba(208,101,42,.45)!important}
  .chip:hover,.badge:hover,.tr-dd:hover{transform:translateY(-1px) scale(1.06)}
 }
 /* The site's own glass drop-down (AI language, currency) */
@@ -836,12 +836,12 @@ html:not(.lg) :is(.lang-pop,.gs-panel){-webkit-backdrop-filter:blur(16px) satura
 .sheet{border-radius:24px}
 /* Brand: name in the visitor's language, with "Tamanna" in English beside it */
 .logo,.logo svg{width:36px;height:36px}
-.logo svg{border-radius:10px;box-shadow:0 4px 14px -6px rgba(178,107,58,.7)}
+.logo svg{border-radius:10px;box-shadow:0 4px 14px -6px rgba(208,101,42,.7)}
 /* The logo floats on its own like the other icons: on hover it lifts and grows a little, with a deeper glow under it */
 .logo{transition:transform .25s cubic-bezier(.2,.9,.25,1)}
 .logo svg{transition:box-shadow .25s cubic-bezier(.2,.9,.25,1)}
 @media (hover:hover){.brand:hover .logo{transform:translateY(-3px) scale(1.12) rotate(-4deg)}
- .brand:hover .logo svg{box-shadow:0 12px 24px -8px rgba(178,107,58,.75),0 4px 10px -4px rgba(0,0,0,.5)}}
+ .brand:hover .logo svg{box-shadow:0 12px 24px -8px rgba(208,101,42,.75),0 4px 10px -4px rgba(0,0,0,.5)}}
 .brand:active .logo{transform:translateY(-1px) scale(1.04)}
 @media (prefers-reduced-motion:reduce){.logo{transition:none}.brand:hover .logo{transform:none}}
 .brand{gap:10px}
@@ -855,26 +855,26 @@ html:not(.lg) :is(.lang-pop,.gs-panel){-webkit-backdrop-filter:blur(16px) satura
 /* Welcome block: big clear headline */
 .hero{border-radius:26px;padding:34px 28px 22px;gap:24px}
 .hero h1{font-size:clamp(28px,5.2vw,44px);font-weight:700;line-height:1.2;letter-spacing:-.02em}
-.hero h1::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--wish),#D9A070)}
+.hero h1::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:14px;background:linear-gradient(90deg,var(--wish),#F4A456)}
 .hero-t p{font-size:16.5px}
 .hero-mini{border-radius:18px;padding:12px 16px}
 /* Cards: no heavy frames, a soft shadow, and a small lift on hover */
 /* Cards float up clearly on hover (soft spring, no bounce), and give a small press on touch */
 .card{border:1px solid var(--glass-line);border-radius:22px;box-shadow:var(--sh-card);transition:transform .26s cubic-bezier(.2,.9,.25,1),box-shadow .26s cubic-bezier(.2,.9,.25,1)}
-@media (hover:hover){.card:hover{transform:translateY(-6px);box-shadow:var(--clear-sh),var(--sh-hover),0 30px 60px -30px rgba(178,107,58,.35)!important}}
+@media (hover:hover){.card:hover{transform:translateY(-6px);box-shadow:var(--clear-sh),var(--sh-hover),0 30px 60px -30px rgba(208,101,42,.35)!important}}
 @media (hover:none){.card:active{transform:scale(.985);transition-duration:.15s}}
 /* The "would you wish for it?" box floats on its own: it has its own deeper shadow, stays put while the card lifts behind it,
    and grows a little when the mouse is on it */
 .poll{position:relative;z-index:1;box-shadow:var(--clear-sh),0 18px 36px -18px rgba(0,0,0,.45)!important;transition:transform .26s cubic-bezier(.2,.9,.25,1),box-shadow .26s cubic-bezier(.2,.9,.25,1)}
 @media (hover:hover){
  .card:hover .poll{transform:translateY(6px)}
- .card:hover .poll:hover{transform:translateY(2px) scale(1.035);box-shadow:var(--clear-sh),0 28px 50px -20px rgba(0,0,0,.55),0 10px 30px -14px rgba(178,107,58,.45)!important}
+ .card:hover .poll:hover{transform:translateY(2px) scale(1.035);box-shadow:var(--clear-sh),0 28px 50px -20px rgba(0,0,0,.55),0 10px 30px -14px rgba(208,101,42,.45)!important}
 }
 .c-side{border-inline-start:1px solid var(--glass-line)}
 .c-title{font-size:20px;font-weight:700;line-height:1.35}
 .c-title a{color:inherit;text-decoration:none}
 .c-desc{color:color-mix(in srgb,var(--fg) 82%,var(--muted))}
-.av{width:30px;height:30px;background:linear-gradient(135deg,var(--wish),#D9A070);color:#fff;font-weight:700}
+.av{width:30px;height:30px;background:linear-gradient(135deg,var(--wish),#F4A456);color:#fff;font-weight:700}
 .poll{background:linear-gradient(180deg,var(--wish-soft),color-mix(in srgb,var(--wish-soft) 55%,transparent));border:1px solid color-mix(in srgb,var(--wish) 18%,transparent);border-radius:18px}
 .pb{border-radius:14px;transition:transform .15s,box-shadow .2s,filter .2s}
 .pb.y{background:linear-gradient(180deg,color-mix(in srgb,var(--wish) 88%,#fff),var(--wish));border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -10px var(--wish)}
@@ -887,7 +887,7 @@ html:not(.lg) :is(.lang-pop,.gs-panel){-webkit-backdrop-filter:blur(16px) satura
 .btn{border-radius:13px;font-weight:600;transition:transform .15s,filter .2s,box-shadow .2s,border-color .2s}
 .btn.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px -12px rgba(0,0,0,.5)}
 .compose-bar{border-style:solid;border-radius:18px;font-weight:500}
-.compose-bar .pl{background:linear-gradient(180deg,#D9A070,var(--wish));color:#fff}
+.compose-bar .pl{background:linear-gradient(180deg,#F4A456,var(--wish));color:#fff}
 /* Translate: one quiet line that opens */
 .tr-dd{flex-basis:auto;border-radius:99px;align-self:flex-start}
 .tr-dd[open]{flex-basis:100%;border-radius:18px}
@@ -997,7 +997,7 @@ html.lg .hero{background:var(--hero-glass)!important}
 :root{--card-tint:rgba(255,252,246,.72)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--card-tint:rgba(40,28,19,.66)}}
 :root[data-theme="dark"]{--card-tint:rgba(40,28,19,.66)}
-@media (hover:hover){.card:hover{box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px -26px rgba(0,0,0,.65),0 30px 60px -30px rgba(178,107,58,.35)!important}}
+@media (hover:hover){.card:hover{box-shadow:0 2px 4px rgba(0,0,0,.2),0 30px 60px -26px rgba(0,0,0,.65),0 30px 60px -30px rgba(208,101,42,.35)!important}}
 /* A faint fixed dot pattern behind everything, so the lens at the card rims is visible while scrolling */
 /* Glows and dots sit on one fixed layer of their own: the browser paints it once instead of repainting a fixed background on every scroll step */
 body{background:var(--bg)!important}
@@ -1087,21 +1087,21 @@ body{padding-top:env(safe-area-inset-top,0px)}
  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#110F0D;--surface:#191613;--surface-2:#221E1A;--fg:#E7E0D6;--muted:#9A9084;--line:#322D27;
  --pri:#E0D9CE;--on-pri:#110F0D;--pri-soft:#27221D;
  --wish:#B87B48;--wish-ink:#E2A876;--wish-soft:#2C1D15;--like:#66A584;--dislike:#CD7064;
- --glow-a:rgba(200,135,79,.28);--glow-b:rgba(232,150,92,.16);--glow-c:rgba(178,107,58,.15);--dots:rgba(255,196,150,.12);
+ --glow-a:rgba(200,135,79,.28);--glow-b:rgba(232,150,92,.16);--glow-c:rgba(208,101,42,.15);--dots:rgba(255,196,150,.12);
  --glass:rgba(26,22,19,.55);--glass-rim:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.16);--glass-lo:rgba(255,255,255,.04);
  --clear:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.006));--clear-warm:linear-gradient(160deg,rgba(200,135,79,.10),rgba(200,135,79,.02));
  --clear-rim:rgba(255,255,255,.12);--pop-glass:rgba(20,17,15,.68);--pop-solid:rgba(22,19,16,.80);--hero-glass:rgba(74,48,28,.44);--glass-warm:rgba(37,25,16,.26)}}
  :root[data-theme="dark"]{--bg:#110F0D;--surface:#191613;--surface-2:#221E1A;--fg:#E7E0D6;--muted:#9A9084;--line:#322D27;
  --pri:#E0D9CE;--on-pri:#110F0D;--pri-soft:#27221D;
  --wish:#B87B48;--wish-ink:#E2A876;--wish-soft:#2C1D15;--like:#66A584;--dislike:#CD7064;
- --glow-a:rgba(200,135,79,.28);--glow-b:rgba(232,150,92,.16);--glow-c:rgba(178,107,58,.15);--dots:rgba(255,196,150,.12);
+ --glow-a:rgba(200,135,79,.28);--glow-b:rgba(232,150,92,.16);--glow-c:rgba(208,101,42,.15);--dots:rgba(255,196,150,.12);
  --glass:rgba(26,22,19,.55);--glass-rim:rgba(255,255,255,.12);--glass-hi:rgba(255,255,255,.16);--glass-lo:rgba(255,255,255,.04);
  --clear:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.006));--clear-warm:linear-gradient(160deg,rgba(200,135,79,.10),rgba(200,135,79,.02));
  --clear-rim:rgba(255,255,255,.12);--pop-glass:rgba(20,17,15,.68);--pop-solid:rgba(22,19,16,.80);--hero-glass:rgba(74,48,28,.44);--glass-warm:rgba(37,25,16,.26)}
 }
 /* The welcome block ("Wish it… someone will make it") keeps its original warm look on phones in dark mode */
-@media (max-width:760px){@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) html:not(.lg) .hero,html:not([data-theme="light"]):not(.lg) .hero{background:color-mix(in srgb,#141210 86%,transparent)!important}}
- html[data-theme="dark"]:not(.lg) .hero{background:color-mix(in srgb,#141210 86%,transparent)!important}}
+@media (max-width:760px){@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) html:not(.lg) .hero,html:not([data-theme="light"]):not(.lg) .hero{background:color-mix(in srgb,#172325 86%,transparent)!important}}
+ html[data-theme="dark"]:not(.lg) .hero{background:color-mix(in srgb,#172325 86%,transparent)!important}}
 /* Top bar on phones, mirror of the bottom bar: solid in the page's base colour where it meets the clock strip
    (so both read as one piece), then gradually see-through toward its lower edge, which is soft and frosted, no line */
 @media (max-width:760px){
@@ -1181,6 +1181,21 @@ html.lg :is(.card,.poll,.hero,.compose-bar,.compose,.invite-btn,.hero-mini,.ex-b
 html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 6px 6px 14px -10px rgba(255,236,214,.35),inset -8px -8px 16px -10px rgba(120,70,30,.12)!important}html[data-theme="light"].lg .card::after{box-shadow:inset 1px 1px 0 rgba(222,186,150,.55),inset -1px -1px 0 rgba(222,186,150,.3),inset 0 0 0 1px rgba(222,186,150,.15),inset 8px 8px 18px -12px rgba(255,236,214,.35),inset -10px -10px 20px -12px rgba(120,70,30,.12)!important}
 /* "Hide ▴" stays on one line */
 .compose-h .btn{white-space:nowrap;flex:none}
+/* Ember look (owner approved 2026-12-02): colours taken from the owner's photo. Oranges are the warm rim light, the sky is a
+   dull dark blue-green grey, soft smoke and glowing bokeh lights replace the old dot grid behind the glass.
+   Smoke and bokeh stay still: anything moving behind the glass makes every lens redraw on every frame. */
+:root:root{--bg:#E3E9E8!important;--surface:#F3F6F5!important;--surface-2:#DCE4E3!important;--line:#C3CFCE!important;--pri-soft:#D8E1E0!important;--glass:rgba(245,249,248,.55)!important;--wish:#D0652A!important;--wish-ink:#963F10!important;--wish-soft:#FCE0C8!important;--focus:#C2581C!important;--wish-2:#F4A456;--glow-a:rgba(236,128,56,.16)!important;--glow-b:rgba(140,180,180,.22)!important;--glow-c:rgba(220,110,45,.18)!important;--dots:transparent!important}
+@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){--bg:#172325!important;--surface:#1C2A2D!important;--surface-2:#233437!important;--line:#33464A!important;--pri-soft:#22302F!important;--wish:#EE8743!important;--wish-ink:#FFBC82!important;--wish-soft:#3A2113!important;--focus:#EE8743!important;--wish-2:#FFB866;--glow-a:rgba(238,130,60,.20)!important;--glow-b:rgba(120,165,165,.14)!important;--glow-c:rgba(214,104,40,.10)!important;--glass:rgba(22,34,37,.50)!important;--pop-glass:rgba(18,28,30,.70)!important;--pop-solid:rgba(20,31,33,.82)!important;--hero-glass:rgba(40,58,60,.40)!important;--glass-warm:rgba(26,38,40,.26)!important;--clear-warm:linear-gradient(160deg,rgba(238,135,67,.12),rgba(238,135,67,.02))!important}}
+:root:root[data-theme="dark"]{--bg:#172325!important;--surface:#1C2A2D!important;--surface-2:#233437!important;--line:#33464A!important;--pri-soft:#22302F!important;--wish:#EE8743!important;--wish-ink:#FFBC82!important;--wish-soft:#3A2113!important;--focus:#EE8743!important;--wish-2:#FFB866;--glow-a:rgba(238,130,60,.20)!important;--glow-b:rgba(120,165,165,.14)!important;--glow-c:rgba(214,104,40,.10)!important;--glass:rgba(22,34,37,.50)!important;--pop-glass:rgba(18,28,30,.70)!important;--pop-solid:rgba(20,31,33,.82)!important;--hero-glass:rgba(40,58,60,.40)!important;--glass-warm:rgba(26,38,40,.26)!important;--clear-warm:linear-gradient(160deg,rgba(238,135,67,.12),rgba(238,135,67,.02))!important}
+.hero h1::after,.av{background:linear-gradient(90deg,var(--wish),var(--wish-2))!important}
+.compose-bar .pl{background:linear-gradient(180deg,var(--wish-2),var(--wish))!important}
+.fx-smoke{position:fixed;inset:-10%;z-index:-1;pointer-events:none;opacity:.46;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='1200'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0025 .0045' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78  0 0 0 0 .86  0 0 0 0 .86  0 0 0 2.6 -1.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") 0 0/2400px 2400px no-repeat}
+.fx-smoke.b{opacity:.3;background-size:3000px 3000px;background-position:-600px -300px}
+:root:not(.fx-dark) .fx-smoke{mix-blend-mode:multiply;opacity:.2;filter:sepia(.6) hue-rotate(-15deg)}
+.fx-bokeh{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.fx-bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,214,150,.95) 0,rgba(255,170,90,.75) 38%,rgba(255,140,60,.25) 62%,transparent 72%);box-shadow:0 0 14px 3px rgba(255,150,70,.45)}
+.fx-bokeh i.soft{background:radial-gradient(circle,rgba(255,190,120,.55) 0,rgba(255,160,80,.35) 50%,transparent 70%);box-shadow:0 0 30px 6px rgba(255,150,70,.25);filter:blur(1.5px)}
+:root:not(.fx-dark) .fx-bokeh i{background:radial-gradient(circle,rgba(255,170,90,.9) 0,rgba(230,120,50,.55) 40%,rgba(220,110,40,.18) 62%,transparent 72%);box-shadow:0 0 12px 2px rgba(230,120,50,.35)}
 </style>
 
 <!-- Liquid glass: the page behind is magnified a little and stretched toward the rim like a lens (refraction), and red/green/blue bend by slightly different amounts (chromatic aberration), like real glass. Chromium browsers only; others keep the plain glass. -->
@@ -1498,7 +1513,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612020832',LOADING={};
+const LANGV='202612021202',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1610,7 +1625,7 @@ const I={
  spark:sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'),search:sv('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
  img:sv('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/>'),copy:sv('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
  /* Brand mark: a lit idea rising out of a product box. Full-colour tile for the header, one-colour stamp for badges. */
- logo:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#C47433"/><path d="M24 46Q24 76 50 76Q76 76 76 46" fill="none" stroke="#FFFCF6" stroke-width="11" stroke-linecap="round"/><path d="M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z" fill="#1C1916"/></svg>',
+ logo:'<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#D0652A"/><path d="M24 46Q24 76 50 76Q76 76 76 46" fill="none" stroke="#FFFCF6" stroke-width="11" stroke-linecap="round"/><path d="M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z" fill="#1C1916"/></svg>',
  mark:'<svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M32 4a12 12 0 0 0-7.2 21.6c1.1.9 1.6 2.1 1.6 3.4V31h11.2v-2c0-1.3.5-2.5 1.6-3.4A12 12 0 0 0 32 4z" fill="currentColor"/><path d="M13 38l19 7 19-7v15l-19 7-19-7z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/></svg>',
  share:sv('<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/>'),
  globe:sv('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>'),
@@ -3845,6 +3860,16 @@ if(LIVE){liveRefresh();document.addEventListener('visibilitychange',()=>{if(!doc
 if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{if(d)DL.fn=d}).catch(()=>{})}
 if(window.claude&&typeof window.claude.use==='function'){window.claude.use('sample').then(s=>{if(!s)return;AI.fn=s;AI.ok=true;document.querySelectorAll('.card[data-id]').forEach(el=>{el.outerHTML=cardHTML(byId(el.dataset.id))});if(UI.view==='factory')refreshFactory()}).catch(()=>{})}
 })();
+/* Ember look: smoke and bokeh layers behind everything, plus a class that says whether the page is dark (light mode tints them differently) */
+(()=>{const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),up=()=>{const d=de.dataset.theme;de.classList.toggle('fx-dark',d?d==='dark':mq.matches)};
+ up();mq.addEventListener&&mq.addEventListener('change',up);new MutationObserver(up).observe(de,{attributes:true,attributeFilter:['data-theme']});
+ const add=()=>{if(document.querySelector('.fx-bokeh'))return;let r=11;const R=()=>{r=(r*9301+49297)%233280;return r/233280};let h='';
+  for(let k=0;k<34;k++){const big=R()<.35,z=big?14+R()*22:3+R()*6,y=R(),x=y>.35&&y<.75?(R()<.5?R()*.3:.7+R()*.3):R();
+   h+=`<i class="${big?'soft':''}" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;width:${z.toFixed(0)}px;height:${z.toFixed(0)}px"></i>`}
+  const b=document.createElement('div');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');b.innerHTML=h;
+  const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');const s2=s1.cloneNode();s2.className='fx-smoke b';
+  document.body.prepend(b);document.body.prepend(s2);document.body.prepend(s1)};
+ document.body?add():addEventListener('DOMContentLoaded',add)})();
 </script>
 
 </body>
