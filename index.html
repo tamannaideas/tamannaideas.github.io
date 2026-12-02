@@ -1518,7 +1518,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612022346',LOADING={};
+const LANGV='202612022359',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1553,7 +1553,7 @@ Object.assign(L.en,{endT:'🌱 Tamanna is just getting started…',endP:'The mor
 Object.assign(L.nl,{endT:'🌱 Tamanna is net begonnen…',endP:'Hoe meer mensen delen en meedoen, hoe enthousiaster fabrieken worden om te gaan maken. Jij bent deel van het verhaal: deel de site met je volgers en breng de dag dichterbij waarop wensen echte producten worden 😍',endBtn:'Deel Tamanna'});
 Object.assign(L.zh,{endT:'🌱 Tamanna 才刚刚起步…',endP:'分享和参与的人越多,工厂就越有动力去生产。你就是这个故事的一部分:把网站分享给你的关注者,让愿望变成真实产品的那一天早点到来 😍',endBtn:'分享 Tamanna'});
 Object.assign(L.tr,{endT:'🌱 Tamanna daha yeni başlıyor…',endP:'Ne kadar çok paylaşım ve etkileşim olursa, fabrikalar üretmeye o kadar hevesli olur. Sen de bu hikâyenin parçasısın: siteyi takipçilerinle paylaş ve dileklerin gerçek ürünlere dönüştüğü günü yaklaştır 😍',endBtn:'Tamanna’yı paylaş'});
-Object.assign(L.ar,{nudgeOpt:'ابعثوا لي تذكيرات وأفكار جديدة على الإيميل (كل 10 أيام تقريباً، وتقدر توقفها متى ما تبغى)',nudgeOff:'تم إلغاء اشتراكك في رسائل التذكير. تقدر ترجعها من «المزيد».',nudgeBad:'رابط إلغاء الاشتراك غير صالح أو مستخدم من قبل.'});
+Object.assign(L.ar,{nudgeOpt:'أرسلوا لي تذكيرات وأفكار جديدة على الإيميل (كل 10 أيام تقريباً، وتقدر توقفها متى ما تبغى)',nudgeOff:'تم إلغاء اشتراكك في رسائل التذكير. تقدر ترجعها من «المزيد».',nudgeBad:'رابط إلغاء الاشتراك غير صالح أو مستخدم من قبل.'});
 Object.assign(L.en,{nudgeOpt:'Send me reminders and new ideas by email (about every 10 days, stop any time)',nudgeOff:'You are unsubscribed from reminder emails. You can turn them back on under "More".',nudgeBad:'This unsubscribe link is not valid or was already used.'});
 Object.assign(L.nl,{nudgeOpt:'Stuur me herinneringen en nieuwe ideeën per e-mail (ongeveer elke 10 dagen, altijd te stoppen)',nudgeOff:'Je bent afgemeld voor herinneringsmails. Je kunt ze weer aanzetten onder "Meer".',nudgeBad:'Deze afmeldlink is ongeldig of al gebruikt.'});
 Object.assign(L.ar,{themeL:'المظهر',themeAuto:'حسب الجهاز',themeLight:'فاتح',themeDark:'داكن'});
