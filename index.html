@@ -26,7 +26,7 @@
 </head>
 <body><title>تَمَنّى Tamanna</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23C47433'/%3E%3Cpath d='M24 46Q24 76 50 76Q76 76 76 46' fill='none' stroke='%23FFFCF6' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z' fill='%231C1916'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23D0652A'/%3E%3Cpath d='M24 46Q24 76 50 76Q76 76 76 46' fill='none' stroke='%23FFFCF6' stroke-width='11' stroke-linecap='round'/%3E%3Cpath d='M50 14L54.5 28.5L69 33L54.5 37.5L50 52L45.5 37.5L31 33L45.5 28.5Z' fill='%23172325'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap">
 <meta name="description" content="Tamanna: an open idea platform where people post products they wish existed and factories build them.">
@@ -1517,7 +1517,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612021357',LOADING={};
+const LANGV='202612021409',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
