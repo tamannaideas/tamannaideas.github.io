@@ -223,6 +223,15 @@ main{max-width:1280px;margin:0 auto;padding-block:16px 110px}
 .diff-f textarea{border-color:var(--wish)}
 .sim-note{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 12px;line-height:1.6}
 .sim-note a{color:var(--pri);font-weight:700}
+/* Already sold in shops: badge, report link, search buttons in the composer */
+.mkt{font-size:13px;background:var(--surface-2);border-radius:10px;padding:8px 12px;line-height:1.6;border-inline-start:3px solid var(--dislike)}
+.mkt.near{border-inline-start-color:var(--muted)}
+.mkt a{color:var(--pri);font-weight:700}
+.mkt .link{font-size:13px}
+.mkt-ask{font-size:12.5px;color:var(--muted);align-self:flex-start;margin-top:2px}
+.mkt-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:-4px}
+.mkt-s button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:3px 11px;font:inherit;font-weight:600;cursor:pointer}
+.mkt-s button:hover{border-color:var(--pri)}
 
 /* Card */
 .feed{display:flex;flex-direction:column;gap:22px}
@@ -1518,7 +1527,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612030140',LOADING={};
+const LANGV='202612030816',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1561,6 +1570,11 @@ Object.assign(L.en,{themeL:'Appearance',themeAuto:'Device',themeLight:'Light',th
 Object.assign(L.nl,{themeL:'Weergave',themeAuto:'Apparaat',themeLight:'Licht',themeDark:'Donker'});
 Object.assign(L.zh,{themeL:'外观',themeAuto:'跟随设备',themeLight:'浅色',themeDark:'深色'});
 Object.assign(L.tr,{themeL:'Görünüm',themeAuto:'Cihaz',themeLight:'Açık',themeDark:'Koyu'});
+Object.assign(L.ar,{mktSearchL:"قبل النشر، تأكّد أنها لا تُباع بالفعل:",mktNeedTitle:"اكتب عنوان الفكرة أولاً",mktAsk:"تُباع في الأسواق؟",mktAskT:"هل هذه الفكرة تُباع بالفعل؟",mktAskP:"ضع رابط صفحة المنتج في المتجر. يفتحه الذكاء الاصطناعي ويقارنه بالفكرة، وإن كان المنتج نفسه تنزل الفكرة إلى آخر القائمة.",mktUrlL:"رابط صفحة المنتج",mktSend:"تحقّق",mktChecking:"يتحقق الذكاء الاصطناعي…",mktYes:"تأكدنا أنها تُباع بالفعل، فنزلت الفكرة إلى آخر القائمة. شكراً لك!",mktNo:"يرى الذكاء الاصطناعي أنه ليس المنتج نفسه:",mktLater:"وصلنا الرابط، وسيتحقق منه الذكاء الاصطناعي خلال ساعة.",mktAlready:"هذه الفكرة معروفة مسبقاً بأنها تُباع.",mktBadUrl:"الرابط غير صحيح. انسخه كاملاً من المتصفح.",mktBadge:"تُباع بالفعل في الأسواق",mktSee:"شاهد المنتج ↗",mktNear:"يوجد منتج قريب في الأسواق",mktDiffShown:"ما يميّز هذه الفكرة:",mktDiffBtn:"اكتب ما يميّز فكرتك",mktDiffT:"ما الذي يميّز فكرتك عن هذا المنتج؟",mktDiffP:"اكتب الميزة غير الموجودة في المنتج. إن وافق الذكاء الاصطناعي أنها فرق حقيقي، ترجع فكرتك إلى مكانها في القائمة.",mktDiffL:"الفرق",mktDiffOk:"تمت الموافقة، ورجعت فكرتك إلى مكانها.",mktDiffNo:"لم يعتبرها الذكاء الاصطناعي فرقاً حقيقياً:",mktDiffLen:"اكتب من 15 إلى 400 حرف.",mktAiBusy:"الذكاء الاصطناعي غير متاح الآن. حاول بعد قليل."});
+Object.assign(L.en,{mktSearchL:"Before posting, check it isn’t already sold:",mktNeedTitle:"Write the idea’s title first",mktAsk:"Already sold in shops?",mktAskT:"Is this idea already sold?",mktAskP:"Paste the link to the product page in a shop. An AI opens it and compares it with the idea. If it’s the same product, the idea moves to the bottom of the list.",mktUrlL:"Product page link",mktSend:"Check",mktChecking:"The AI is checking…",mktYes:"Confirmed: it’s already sold, so the idea moved to the bottom of the list. Thank you!",mktNo:"The AI didn’t find it to be the same product:",mktLater:"Got the link. The AI will check it within an hour.",mktAlready:"This idea is already marked as sold in shops.",mktBadUrl:"That link doesn’t look right. Copy the full address from your browser.",mktBadge:"Already sold in shops",mktSee:"See the product ↗",mktNear:"A similar product is sold in shops",mktDiffShown:"What makes this idea different:",mktDiffBtn:"Write what makes your idea different",mktDiffT:"What makes your idea different from this product?",mktDiffP:"Write the feature the product doesn’t have. If the AI agrees it’s a real difference, your idea goes back to its place in the list.",mktDiffL:"The difference",mktDiffOk:"Accepted. Your idea is back in its place.",mktDiffNo:"The AI didn’t see a real difference:",mktDiffLen:"Write 15 to 400 characters.",mktAiBusy:"The AI isn’t available right now. Try again in a little while."});
+Object.assign(L.nl,{mktSearchL:"Check vóór het plaatsen of het nog niet verkocht wordt:",mktNeedTitle:"Schrijf eerst de titel van het idee",mktAsk:"Al te koop in winkels?",mktAskT:"Wordt dit idee al verkocht?",mktAskP:"Plak de link naar de productpagina in een winkel. Een AI opent hem en vergelijkt hem met het idee. Is het hetzelfde product, dan zakt het idee naar onderen in de lijst.",mktUrlL:"Link naar de productpagina",mktSend:"Controleer",mktChecking:"De AI controleert…",mktYes:"Bevestigd: het wordt al verkocht, dus het idee staat nu onderaan de lijst. Bedankt!",mktNo:"Volgens de AI is het niet hetzelfde product:",mktLater:"Link ontvangen. De AI controleert hem binnen een uur.",mktAlready:"Dit idee staat al gemarkeerd als te koop in winkels.",mktBadUrl:"Die link klopt niet. Kopieer het volledige adres uit je browser.",mktBadge:"Al te koop in winkels",mktSee:"Bekijk het product ↗",mktNear:"Er is een vergelijkbaar product te koop",mktDiffShown:"Wat dit idee anders maakt:",mktDiffBtn:"Schrijf wat jouw idee anders maakt",mktDiffT:"Wat maakt jouw idee anders dan dit product?",mktDiffP:"Schrijf de functie die het product niet heeft. Vindt de AI het een echt verschil, dan gaat je idee terug naar zijn plek in de lijst.",mktDiffL:"Het verschil",mktDiffOk:"Goedgekeurd. Je idee staat weer op zijn plek.",mktDiffNo:"De AI zag geen echt verschil:",mktDiffLen:"Schrijf 15 tot 400 tekens.",mktAiBusy:"De AI is nu niet beschikbaar. Probeer het straks opnieuw."});
+Object.assign(L.zh,{mktSearchL:"发布前,先确认市面上还没有在卖:",mktNeedTitle:"请先填写创意标题",mktAsk:"市面上已有售?",mktAskT:"这个创意已经有人在卖吗?",mktAskP:"粘贴商店里的商品页面链接。AI 会打开它并与创意对比;如果是同一个产品,该创意会移到列表最下面。",mktUrlL:"商品页面链接",mktSend:"核查",mktChecking:"AI 正在核查…",mktYes:"已确认市面有售,创意已移到列表最下面。谢谢!",mktNo:"AI 认为不是同一个产品:",mktLater:"已收到链接,AI 会在一小时内核查。",mktAlready:"该创意已被标记为市面有售。",mktBadUrl:"链接不正确,请从浏览器复制完整地址。",mktBadge:"市面已有售",mktSee:"查看商品 ↗",mktNear:"市面上有类似产品",mktDiffShown:"这个创意的不同之处:",mktDiffBtn:"写下你的创意有何不同",mktDiffT:"你的创意和这个产品有什么不同?",mktDiffP:"写下该产品没有的功能。如果 AI 认为这是真正的区别,你的创意会回到列表中原来的位置。",mktDiffL:"不同之处",mktDiffOk:"已通过,你的创意回到了原来的位置。",mktDiffNo:"AI 认为这不是真正的区别:",mktDiffLen:"请写 15 到 400 个字符。",mktAiBusy:"AI 暂时不可用,请稍后再试。"});
+Object.assign(L.tr,{mktSearchL:"Paylaşmadan önce zaten satılmadığını kontrol et:",mktNeedTitle:"Önce fikrin başlığını yaz",mktAsk:"Zaten satılıyor mu?",mktAskT:"Bu fikir zaten satılıyor mu?",mktAskP:"Ürünün mağazadaki sayfa bağlantısını yapıştır. Yapay zekâ açıp fikirle karşılaştırır; aynı ürünse fikir listenin en altına iner.",mktUrlL:"Ürün sayfası bağlantısı",mktSend:"Kontrol et",mktChecking:"Yapay zekâ kontrol ediyor…",mktYes:"Doğrulandı: zaten satılıyor, fikir listenin en altına indi. Teşekkürler!",mktNo:"Yapay zekâ bunu aynı ürün olarak görmedi:",mktLater:"Bağlantı alındı. Yapay zekâ bir saat içinde kontrol edecek.",mktAlready:"Bu fikir zaten satılıyor olarak işaretli.",mktBadUrl:"Bağlantı hatalı görünüyor. Tarayıcıdan tam adresi kopyala.",mktBadge:"Zaten mağazalarda satılıyor",mktSee:"Ürünü gör ↗",mktNear:"Mağazalarda benzer bir ürün var",mktDiffShown:"Bu fikri farklı kılan:",mktDiffBtn:"Fikrini farklı kılanı yaz",mktDiffT:"Fikrini bu üründen farklı kılan ne?",mktDiffP:"Üründe olmayan özelliği yaz. Yapay zekâ bunun gerçek bir fark olduğunu kabul ederse fikrin listedeki yerine döner.",mktDiffL:"Fark",mktDiffOk:"Onaylandı. Fikrin yerine döndü.",mktDiffNo:"Yapay zekâ gerçek bir fark görmedi:",mktDiffLen:"15 ile 400 karakter arasında yaz.",mktAiBusy:"Yapay zekâ şu an kullanılamıyor. Biraz sonra tekrar dene."});
 Object.assign(L.ar,{regL:'رقم تسجيل الشركة',regHint:'رقم السجل التجاري أو الرقم الضريبي لمصنعك. كل رقم يُسجَّل لمصنع واحد فقط، ولا يظهر للناس.',regTaken:'رقم الشركة هذا مسجّل لمصنع آخر. كل شركة لها حساب مصنع واحد فقط.'});
 Object.assign(L.en,{regL:'Company registration number',regHint:'Your factory’s trade-register or VAT number. Each number can register only one factory, and it isn’t shown publicly.',regTaken:'This company number is already registered to another factory. Each company can have only one factory account.'});
 Object.assign(L.nl,{regL:'Registratienummer van het bedrijf',regHint:'Het KVK- of btw-nummer van je fabriek. Elk nummer kan maar één fabriek registreren en wordt niet openbaar getoond.',regTaken:'Dit bedrijfsnummer is al geregistreerd bij een andere fabriek. Elk bedrijf kan maar één fabrieksaccount hebben.'});
@@ -1966,7 +1980,7 @@ function cardHTML(i){
  const own=isOwner(i),v=vote(i),r=react(i),y=yesN(i),tot=y+noN(i),pct=tot?Math.round(y*100/tot):0;
  const title=esc(tx(i.title)),desc=esc(tx(i.desc)),long=tx(i.desc).length>170,ex=UI.expanded.has(i.id),editing=UI.editing===i.id,openC=UI.openC.has(i.id);
  const main=editing&&(!own||isMade(i))?(own?addFormHTML(i):fnoteFormHTML(i)):editing?`<form class="edit" data-form="edit"><label class="fld">${T('fTitle')}<input name="title" id="e-t-${i.id}" value="${title}" required minlength="4" maxlength="90"></label><label class="fld">${T('fDesc')}<textarea name="desc" id="e-d-${i.id}" rows="5" required>${desc}</textarea></label><div class="row"><button class="btn pri sm">${T('save')}</button><button type="button" class="btn ghost sm" data-act="edit-cancel">${T('cancel')}</button>${own&&!isMade(i)?`<button type="button" class="btn danger sm" style="margin-inline-start:auto" data-act="del-idea">${T('delIdea')}</button>`:''}</div>${isMade(i)?`<p class="muted" style="font-size:12.5px;line-height:1.6">${T(own?'revWarn':'propWarn')}</p>`:''}</form>`
-  :`<h3 class="c-title"><a href="#idea-${i.id}">${title}</a></h3>${prodPhotosHTML(i)}${galHTML(imgsOf(i).filter(u=>!prodImgs(i).includes(u)))}<p class="c-desc${long&&!ex?' clamp':''}">${desc}</p>${long?`<button class="more" data-act="expand" aria-expanded="${ex}">${ex?T('readLess'):T('readMore')} ${ex?'▴':'▾'}</button>`:''}${addsHTML(i)}${revHTML(i)}${fnoteHTML(i)}${simNoteHTML(i)}${trHTML('i_'+i.id)}`;
+  :`<h3 class="c-title"><a href="#idea-${i.id}">${title}</a></h3>${prodPhotosHTML(i)}${galHTML(imgsOf(i).filter(u=>!prodImgs(i).includes(u)))}<p class="c-desc${long&&!ex?' clamp':''}">${desc}</p>${long?`<button class="more" data-act="expand" aria-expanded="${ex}">${ex?T('readLess'):T('readMore')} ${ex?'▴':'▾'}</button>`:''}${addsHTML(i)}${revHTML(i)}${fnoteHTML(i)}${simNoteHTML(i)}${mktHTML(i)}${trHTML('i_'+i.id)}`;
  return `<article class="card" data-id="${i.id}">
  <div class="c-main"><div class="c-meta"><span class="av">${i.author?esc(i.author[0].toUpperCase()):'?'}</span><b>${whoHTML(i)}</b><span>·</span><time>${ago(i.created)}</time>${i.edited?`<span>· ${T('edited')}</span>`:''}${own?`<span class="chip mine">${T('mine')}</span>`:''}${i.demo?`<span class="chip demo" title="${T('demoHow')}">🧪 ${T('demoL')}</span>`:''}</div>${main}</div>
  <aside class="c-side">${sideHTML(i,own)}</aside>
@@ -2240,6 +2254,7 @@ function composeHTML(){
  <div class="compose-h"><b>${I.bulb}${T('composePh')}</b><button type="button" class="btn sm ghost" data-act="compose-hide" aria-expanded="true">${T('aiHide')} ▴</button></div>
  <label class="fld">${T('fTitle')}<input id="c-title" name="title" maxlength="90" placeholder="${T('fTitlePh')}" value="${esc(d.title)}" autocomplete="off"></label>
  <div id="similar"></div>
+ <div class="mkt-s"><span>🔎 ${T('mktSearchL')}</span><button type="button" data-act="mkt-search" data-s="g">Google</button><button type="button" data-act="mkt-search" data-s="a">Amazon</button><button type="button" data-act="mkt-search" data-s="x">AliExpress</button></div>
  <label class="fld">${T('fDesc')}<textarea id="c-desc" name="desc" rows="4" maxlength="2000" placeholder="${T('fDescPh')}">${esc(d.desc)}</textarea></label><p class="muted" style="font-size:12.5px;line-height:1.6;margin-top:-4px">💡 ${T('descTip')}</p>
  <label class="fld diff-f" id="diffF" hidden>${T('diffL')}<textarea id="c-diff" name="diff" rows="2" maxlength="400" placeholder="${T('diffPh')}">${esc(d.diff||'')}</textarea></label>
  <div class="row">${(d.imgs||[]).length<MAX_IMGS?`<label class="upl">${I.img}<span>${T('fImg')}</span><input type="file" id="c-img" accept="image/*" multiple></label>`:''}${(d.imgs||[]).map((u,k)=>`<div class="prev"><img src="${u}" alt=""><button type="button" data-act="img-clear" data-k="${k}" aria-label="${T('cancel')}">×</button></div>`).join('')}</div>
@@ -2256,13 +2271,14 @@ const riseTs=i=>Math.max(i.madeTs||madeAt(i)||0,...(i.rises||[]).filter(t=>t<=Da
 /* People bury bad posts: with at least SINK_MIN dislikes and more dislikes than likes + wishes, an idea goes below
    everything else in every list, and the more net dislikes the lower it goes (same rule as ideas.sink in the database) */
 const SINK_MIN=3,sinkOf=i=>{if(i.modOk)return 0;const d=disN(i),up=likeN(i)+yesN(i);return d>=SINK_MIN&&d>up?d-up:0};/* modOk: the team reviewed it and kept it */
-const sinkCmp=(a,b)=>sinkOf(a)-sinkOf(b);
+const mktSunk=i=>i.mkt&&i.mkt.url&&!i.mkt.diff?1:0,rankOf=i=>mktSunk(i)*1000+sinkOf(i);/* same order as msink, sink in the database */
+const sinkCmp=(a,b)=>rankOf(a)-rankOf(b);
 function sortedFeed(){let l=S.ideas.filter(i=>!i.demo);const tab=UI.tab==='top'||UI.tab==='made'?UI.tab:'new';
  if(tab==='top')l=l.filter(i=>!isMadeIdea(i)).sort((a,b)=>sinkCmp(a,b)||yesN(b)-yesN(a));
  else if(tab==='made')l=l.filter(isMadeIdea).sort((a,b)=>sinkCmp(a,b)||riseTs(b)-riseTs(a));
  else l=l.sort((a,b)=>sinkCmp(a,b)||b.created-a.created);
  /* Live: stop where this list's own pages stopped; ideas below that edge wait for their page */
- const p=LIVE&&PG[tab];if(p&&!p.done&&p.edge!==null)l=l.filter(i=>{if(!i.live)return true;const s=sinkOf(i);return s<p.edge.s||(s===p.edge.s&&pgKey[tab](i)>=p.edge.k)});
+ const p=LIVE&&PG[tab];if(p&&!p.done&&p.edge!==null)l=l.filter(i=>{if(!i.live)return true;const s=rankOf(i);return s<p.edge.s||(s===p.edge.s&&pgKey[tab](i)>=p.edge.k)});
  /* While the site is still young (few real ideas), the example ideas (with real photos) also appear in the list itself,
     only in New ideas, spread out lower down (after the 6th card, then every 4th) so they don't sit right under the examples box.
     Once there are DEMO_FEED_UNTIL real ideas they stay only in the examples box. */
@@ -2316,6 +2332,19 @@ const STOP=new Set('على الى إلى من في عن مع هذا هذه ال�
 const tok=s=>s.toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).map(x=>x.replace(/^(وال|بال|لل|ال)/,'')).filter(x=>x.length>=3&&!STOP.has(x));
 /* An idea posted after a similar one links back to it, with the difference its creator wrote */
 const olderOf=i=>(i.similarTo||[]).map(byId).filter(Boolean)[0]||null;
+/* Already sold in shops (found by the AI from a visitor's link): badge with the link; the creator can write what makes theirs different */
+function mktHTML(i){const m=i.mkt;let h='';
+ if(m&&m.url){const a=`<a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer nofollow">${m.name?esc(m.name)+' ↗':T('mktSee')}</a>`;
+  h=m.diff?`<p class="mkt near">🛒 ${T('mktNear')}: ${a}<br><span class="muted">${T('mktDiffShown')} “${esc(m.diff)}”</span></p>`
+   :`<p class="mkt">🛒 <b>${T('mktBadge')}</b>: ${a}${m.why?`<br><span class="muted">${esc(m.why)}</span>`:''}${LIVE&&isOwner(i)?`<br><button class="link" data-act="mkt-diff">${T('mktDiffBtn')}</button>`:''}</p>`}
+ const can=LIVE&&i.live&&!i.demo&&!mktSunk(i);
+ return h+(can?`<button class="link mkt-ask" data-act="mkt-report">🛒 ${T('mktAsk')}</button>`:'')}
+const mktFormHTML=(i,kind,head,note,field)=>`<h2>${T(head)}</h2><p class="muted">${esc(tx(i.title))}</p><form data-form="${kind}" data-pid="${i.id}" class="edit"><p class="muted" style="font-size:13px;line-height:1.6">${T(note)}</p>${field}<p class="err" id="mk-err" hidden></p><div class="row"><button class="btn pri">${T('mktSend')}</button><button type="button" class="btn ghost" data-act="modal-close">${T('cancel')}</button></div></form>`;
+const mktReportHTML=i=>mktFormHTML(i,'mkt-report','mktAskT','mktAskP',`<label class="fld">${T('mktUrlL')}<input name="url" type="url" dir="ltr" maxlength="500" placeholder="https://" autocomplete="off"></label>`);
+const mktDiffHTML=i=>mktFormHTML(i,'mkt-diff','mktDiffT','mktDiffP',`<label class="fld">${T('mktDiffL')}<textarea name="diff" rows="3" maxlength="400"></textarea></label>`);
+async function mktCall(route,body,auth){const h={'Content-Type':'application/json',apikey:SB.key};if(auth)h.Authorization='Bearer '+await token();
+ const r=await fetch(SB.url+'/functions/v1/market/'+route,{method:'POST',headers:h,body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return j||{}}
+async function mktReload(id){try{await mergeRows(await rowsByIds([id]),false)}catch(e){}renderView()}
 function simNoteHTML(i){const o=olderOf(i);if(!o)return '';return `<p class="sim-note">🔗 ${T('olderSim')} <a href="#idea-${o.id}">${esc(tx(o.title))}</a>${i.diff?`<br><span class="muted">${T('diffShown')} “${esc(i.diff)}”</span>`:''}</p>`}
 /* Duplicate guard:compares the draft's title + description with every idea (both languages of seeded ideas).
    >=75% match: can't be posted (vote or suggest instead). 45-75%: allowed only with a written difference; the idea then links to the older one, which keeps priority and credit. */
@@ -2380,7 +2409,7 @@ function kpisHTML(){
 function panelHTML(i){
  if(!i)return `<p class="p-empty">${T('pickRow')}</p>`;
  const tl=likeN(i)+disN(i),lr=tl?Math.round(likeN(i)*100/tl):0,sugs=i.comments.filter(c=>c.adopted&&!c.dismissed).slice(-3).reverse();
- return `<span>${statusChip(i)}</span><h3>${esc(tx(i.title))}</h3><p class="muted" style="font-size:13px">${whoHTML(i)} · ${ago(i.created)}</p>${galHTML(imgsOf(i))}<p style="white-space:pre-line">${esc(tx(i.desc))}</p>${olderOf(i)?`<p class="late-t">⚠️ ${T('olderFirst')} <a href="#idea-${olderOf(i).id}" style="color:inherit">${esc(tx(olderOf(i).title))}</a></p>`:''}${simNoteHTML(i)}${trHTML('i_'+i.id)}
+ return `<span>${statusChip(i)}</span><h3>${esc(tx(i.title))}</h3><p class="muted" style="font-size:13px">${whoHTML(i)} · ${ago(i.created)}</p>${galHTML(imgsOf(i))}<p style="white-space:pre-line">${esc(tx(i.desc))}</p>${olderOf(i)?`<p class="late-t">⚠️ ${T('olderFirst')} <a href="#idea-${olderOf(i).id}" style="color:inherit">${esc(tx(olderOf(i).title))}</a></p>`:''}${simNoteHTML(i)}${mktHTML(i)}${trHTML('i_'+i.id)}
  <div class="p-stats"><div><b>${fmt(yesN(i))}</b><span>${T('colWish')}</span></div><div><b>${fmt(noN(i))}</b><span>${T('colNo')}</span></div><div><b class="vel">+${fmt(vel(i))}</b><span>${T('colVel')}</span></div><div><b>${lr}%</b><span>${T('likesRatio')}</span></div></div>${pledgeLineHTML(i)}${demandHTML(i)}
  ${sugs.length?`<div><h3 style="font-size:13px;margin-bottom:6px">${T('topSugs')}</h3><ul class="p-sugs">${sugs.map(c=>`<li>${esc(tx(c.text))}</li>`).join('')}</ul></div>`:''}
  ${sellActHTML(i)}${msgBtn(i,'wide')}`;
@@ -2834,6 +2863,10 @@ document.addEventListener('click',async e=>{
  case 'disc-edit':{const p=byId(el.dataset.pid),o=editableOffer(p,el.dataset.oid);if(o)openModal(discHTML(p,o));break}
  case 'disc-remove':{const p=byId(el.dataset.pid),o=editableOffer(p,el.dataset.oid);if(o){o.discount=null;save();closeModal();renderView();toast(T('discRemoved'))}break}
  case 'modal-close':closeModal();break;
+ case 'mkt-search':{const q=(UI.draft.title||'').trim();if(q.length<3){toast(T('mktNeedTitle'));const t=$('#c-title');if(t)t.focus();break}
+  const u={g:'https://www.google.com/search?tbm=shop&q=',a:'https://www.amazon.com/s?k=',x:'https://www.aliexpress.com/wholesale?SearchText='}[el.dataset.s];if(u)window.open(u+encodeURIComponent(q),'_blank','noopener');break}
+ case 'mkt-report':if(i&&LIVE){openModal(mktReportHTML(i));setTimeout(()=>{const x=$('#mc input[name=url]');if(x)x.focus()},50)}break;
+ case 'mkt-diff':if(i&&LIVE&&isOwner(i)){openModal(mktDiffHTML(i));setTimeout(()=>{const x=$('#mc textarea');if(x)x.focus()},50)}break;
  case 'hero-toggle':if(UI.heroPeek){endPeek();break}UI.heroCollapsed=!UI.heroCollapsed;S.me.heroHidden=UI.heroCollapsed;save();repaintHero();break;
  /* One tap on the open story folds it (and remembers that); one tap on the strip replays it */
  case 'hero-tap':if(UI.heroPeek){if(CAN_HOVER.matches)UI.heroNoHover=true;endPeek();break}UI.heroCollapsed=true;S.me.heroHidden=true;save();{const h=document.querySelector('#view .hero');if(h&&!RM.matches){h.classList.add('fold');setTimeout(repaintHero,260)}else repaintHero()}break;
@@ -2919,6 +2952,19 @@ document.addEventListener('click',async e=>{
 document.addEventListener('submit',async e=>{
  const f=e.target,kind=f.dataset.form;if(!kind)return;e.preventDefault();
  const host=f.closest('[data-id]'),id=host?host.dataset.id:null,i=id?byId(id):null;
+ if(kind==='mkt-report'||kind==='mkt-diff'){const p=byId(f.dataset.pid),err=$('#mk-err'),btn=f.querySelector('.btn.pri');if(!p||btn.disabled)return;
+  const show=m=>{err.textContent=m;err.hidden=false;btn.disabled=false;btn.textContent=T('mktSend')};err.hidden=true;
+  if(kind==='mkt-report'){const url=f.url.value.trim();if(!/^https?:\/\/\S+\.\S+$/i.test(url))return show(T('mktBadUrl'));
+   btn.disabled=true;btn.textContent=T('mktChecking');
+   try{const rid=await rest('POST','rpc/report_market',{p_idea:p.id,p_url:url});if(!rid){closeModal();toast(T('mktAlready'));return}
+    const j=await mktCall('check',{report_id:rid});
+    if(j.status==='match'){closeModal();await mktReload(p.id);toast(T('mktYes'))}else if(j.status==='no_match')show(T('mktNo')+' '+(j.why||''));else{closeModal();toast(T('mktLater'))}}
+   catch(e){if(/bad_url/.test(e.message||''))show(T('mktBadUrl'));else{show(T('netErr'));console.warn('tamanna market',e)}}return}
+  const d=f.diff.value.trim();if(d.length<15||d.length>400)return show(T('mktDiffLen'));
+  btn.disabled=true;btn.textContent=T('mktChecking');
+  try{const j=await mktCall('diff',{idea_id:p.id,diff:d},true);
+   if(j.ok===true){closeModal();await mktReload(p.id);toast(T('mktDiffOk'))}else if(j.ok===false)show(T('mktDiffNo')+' '+(j.why||''));else show(T('mktAiBusy'))}
+  catch(e){show(T('mktAiBusy'))}return}
  if(kind==='compose'){
   const err=$('#c-err'),title=UI.draft.title.trim(),desc=UI.draft.desc.trim(),anon=$('#w-anon').checked,name=($('#c-name').value||'').trim();
   const fail=(m,elf)=>{err.textContent=m;err.hidden=false;if(elf)elf.focus()};
@@ -3113,7 +3159,7 @@ async function rest(method,path,body,prefer){const h={apikey:SB.key,'Content-Typ
  if(!r.ok){const e=new Error((j&&(j.message||j.msg))||('http '+r.status));e.status=r.status;throw e}return j}
 const sha256=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 function dbFail(e){console.warn('tamanna db',e);const m=e.message||'';toast(/rate_limit/.test(m)?T('rateErr'):/contact_limit/.test(m)?T('contactLimit'):/invite_max_3/.test(m)?T('invMax'):/not_a_factory/.test(m)?T('facNeed'):/reserved_name/.test(m)?T('nameReserved'):T('netErr'))}
-const IDEA_COLS='id,author_name,official,title,description,lang,image_url,images,yes_count,no_count,like_count,dislike_count,made_at,created_at,edited_at,similar_to,diff,sink,mod_ok,demo';
+const IDEA_COLS='id,author_name,official,title,description,lang,image_url,images,yes_count,no_count,like_count,dislike_count,made_at,created_at,edited_at,similar_to,diff,sink,mod_ok,demo,market_url,market_name,market_why,market_diff,msink';
 let liveAt=0;
 /* Ideas load page by page, so the site never stops at a fixed number of ideas.
    Each list (new / most wished / made) is read from the database in its own order; S.ideas is the cache of everything
@@ -3122,7 +3168,7 @@ let liveAt=0;
 const PAGE=Math.min(200,Math.max(2,+new URLSearchParams(location.search).get('pg')||48)),IDS_CHUNK=80;/* ?pg=N only for testing paging */
 const PG={new:{n:0,done:false,edge:null},top:{n:0,done:false,edge:null},made:{n:0,done:false,edge:null}};
 /* Example (demo) ideas are loaded on their own and shown at the top, so the lists page through real ideas only */
-const PG_Q={new:'demo=is.null&order=sink.asc,created_at.desc,id.desc',top:'demo=is.null&made_at=is.null&order=sink.asc,yes_count.desc,created_at.desc,id.desc',made:'demo=is.null&made_at=not.is.null&order=sink.asc,made_at.desc,id.desc'};
+const PG_Q={new:'demo=is.null&order=msink.asc,sink.asc,created_at.desc,id.desc',top:'demo=is.null&made_at=is.null&order=msink.asc,sink.asc,yes_count.desc,created_at.desc,id.desc',made:'demo=is.null&made_at=not.is.null&order=msink.asc,sink.asc,made_at.desc,id.desc'};
 const pgKey={new:i=>i.created,top:i=>yesN(i),made:i=>riseTs(i)};
 let STATS=null,RANKS={},mineSet=new Set(),RISEMAP={};
 const chunks=(a,n)=>{const o=[];for(let k=0;k<a.length;k+=n)o.push(a.slice(k,k+n));return o};
@@ -3140,7 +3186,7 @@ async function mergeRows(rows,withSugs=true){
   const i=Object.assign(o,{id:r.id,live:true,title:r.title,desc:r.description,official:!!r.official,madeTs:r.made_at?Date.parse(r.made_at):0,img:r.image_url||'',imgs:r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[]),author:r.author_name,owner:own?S.me.token:null,key:S.me.keys[r.id]||o.key||'',
    created:Date.parse(r.created_at),yes:r.yes_count-(v==='yes'?1:0),no:r.no_count-(v==='no'?1:0),likes:r.like_count-(rc===1?1:0),dislikes:r.dislike_count-(rc===-1?1:0),w7:o.w7||0,
    comments:sg?sg.map(s=>({id:s.id,author:s.author_name,by:(s.status==='pending'&&!own)?S.me.token:null,text:s.body,created:Date.parse(s.created_at),adopted:s.status==='adopted',dismissed:s.status==='dismissed'})):(o.comments||[]),
-   history:o.history||[],status:r.made_at?(o.status||'private'):'open',product:o.product||null,edited:!!r.edited_at,similarTo:r.similar_to?[r.similar_to]:(o.similarTo||[]),diff:r.diff||o.diff||'',rises:RISEMAP[r.id]||[],modOk:!!r.mod_ok,demo:r.demo||null});
+   history:o.history||[],status:r.made_at?(o.status||'private'):'open',product:o.product||null,edited:!!r.edited_at,similarTo:r.similar_to?[r.similar_to]:(o.similarTo||[]),diff:r.diff||o.diff||'',rises:RISEMAP[r.id]||[],modOk:!!r.mod_ok,demo:r.demo||null,mkt:r.market_url?{url:r.market_url,name:r.market_name||'',why:r.market_why||'',diff:r.market_diff||''}:null});
   {const dt=r.demo&&DEMO_TX[r.id];if(dt&&dt.ar===r.title){i.title=Object.assign({ar:r.title},dt.t);i.desc=Object.assign({ar:r.description},dt.d)}}
   if(!had)S.ideas.push(i);out.push(i)});
  /* The older idea each one links to must be loaded too, so its link shows */
@@ -3148,7 +3194,7 @@ async function mergeRows(rows,withSugs=true){
  if(need.length)try{await mergeRows(await rowsByIds(need),withSugs)}catch(e){}
  return out}
 async function pageRows(tab,from,n){return await rest('GET',`ideas?select=${IDEA_COLS}&${PG_Q[tab]}&limit=${n}&offset=${from}`)||[]}
-function notePage(tab,rows,asked){const p=PG[tab];p.n+=rows.length;p.done=rows.length<asked;if(rows.length){const last=rows[rows.length-1];p.edge={s:last.sink||0,k:tab==='new'?Date.parse(last.created_at):tab==='top'?last.yes_count:Date.parse(last.made_at)}}}
+function notePage(tab,rows,asked){const p=PG[tab];p.n+=rows.length;p.done=rows.length<asked;if(rows.length){const last=rows[rows.length-1];p.edge={s:(last.msink||0)*1000+(last.sink||0),k:tab==='new'?Date.parse(last.created_at):tab==='top'?last.yes_count:Date.parse(last.made_at)}}}
 async function liveLoad(){
  let mine=[],votes=[],reacts=[];
  if(sess){let rc,sc;[mine,votes,reacts,rc,sc]=await Promise.all([rest('POST','rpc/my_idea_ids',{}),restAll('votes?select=idea_id,value&order=idea_id'),restAll('reactions?select=idea_id,value&order=idea_id'),
