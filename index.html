@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612030833',LOADING={};
+const LANGV='202612030845',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1571,6 +1571,9 @@ Object.assign(L.en,{themeL:'Appearance',themeAuto:'Device',themeLight:'Light',th
 Object.assign(L.nl,{themeL:'Weergave',themeAuto:'Apparaat',themeLight:'Licht',themeDark:'Donker'});
 Object.assign(L.zh,{themeL:'外观',themeAuto:'跟随设备',themeLight:'浅色',themeDark:'深色'});
 Object.assign(L.tr,{themeL:'Görünüm',themeAuto:'Cihaz',themeLight:'Açık',themeDark:'Koyu'});
+Object.assign(L.ar,{admLivePay:"تجربة دفع حقيقي",admLivePayHint:"هذا دفع حقيقي بمبلغ صغير لتجربة Stripe. بعد الدفع نرجّع لك المبلغ."});
+Object.assign(L.en,{admLivePay:"Real payment test",admLivePayHint:"A small real payment to test Stripe. It is refunded after you pay."});
+Object.assign(L.nl,{admLivePay:"Echte betaaltest",admLivePayHint:"Een kleine echte betaling om Stripe te testen. Je krijgt het daarna terug."});
 Object.assign(L.ar,{admIssueAuto:"الشارات تصدر تلقائياً أول ما يدفع المصنع، وما تحتاج تسوي شي. الإصدار اليدوي تحت للحالات الخاصة فقط."});
 Object.assign(L.en,{admIssueAuto:"Badges are issued automatically as soon as the factory pays; you don’t need to do anything. Manual issuing below is for special cases only."});
 Object.assign(L.nl,{admIssueAuto:"Badges worden automatisch uitgegeven zodra de fabriek betaalt; je hoeft niets te doen. Handmatig uitgeven hieronder is alleen voor uitzonderingen."});
@@ -3477,9 +3480,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act=
  catch(x){row.querySelectorAll('button').forEach(x=>x.disabled=false);toast(/not_official/.test(x.message||'')?T('teamNot'):T('netErr'))}});
 async function adminHTML(){let lic=[],reps=[],mq=[],cl=[],dp=[],rf=[];try{[lic,reps,mq,cl,dp,rf]=await Promise.all([rest('POST','rpc/all_licenses',{}),rest('GET','badge_reports?select=id,idea_id,store_name,store_url,note,purchase_path,badge_path,status,created_at&status=eq.pending&order=created_at.asc'),rest('POST','rpc/mod_queue',{}).catch(()=>[]),
   rest('POST','rpc/vote_clusters',{}).catch(()=>[]),rest('POST','rpc/dup_photos',{}).catch(()=>[]),rest('POST','rpc/ref_flags',{}).catch(()=>[])])}catch(e){}
+ let lt=[];try{lt=await rest('GET','orders?select=id,amount_cents,status&status=eq.pending&item->>live_test=eq.true&order=created_at.desc&limit=3')||[]}catch(e){}
  const sign=async p=>{try{const r=await fetch(`${SB.url}/storage/v1/object/sign/reports/${p}`,{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify({expiresIn:900})});const j=await r.json();return j.signedURL?SB.url+'/storage/v1'+j.signedURL:''}catch(e){return ''}};
  const R=await Promise.all((reps||[]).map(async r=>Object.assign(r,{pu:await sign(r.purchase_path),bu:await sign(r.badge_path)})));
  return `<h2>🛡️ ${T('adminT')}</h2>${modHTML(mq||[])}${fraudHTML(cl||[],dp||[],rf||[])}${await moneyAdminHTML()}
+ ${lt.length?`<section class="adm"><h3>💳 ${T('admLivePay')}</h3><p class="muted" style="font-size:13px;line-height:1.6">${T('admLivePayHint')}</p>${lt.map(o=>`<button class="btn sm pri" data-act="ord-pay" data-id="${o.id}">💳 ${T('coPay')} ${moneyIn(o.amount_cents/100,'EUR')}</button>`).join(' ')}</section>`:''}
  <section class="adm"><p class="muted" style="font-size:13px;line-height:1.6">✅ ${T('admIssueAuto')}</p><details><summary style="cursor:pointer;font-weight:700">${T('admIssue')}</summary><form class="edit" data-form="issue"><div class="two"><label class="fld">${T('admHandle')}<input name="h" required dir="ltr" placeholder="@factory"></label><label class="fld">${T('admIdea')}<input name="i" required dir="ltr" placeholder="https://tamannaideas.github.io/#idea-…"></label></div>
  <div class="two"><label class="fld">${T('admPrice')}<input name="p" type="number" min="0" step="0.01" required></label><label class="fld">${T('curL')}<select class="inp" name="c">${curOptions('EUR')}</select></label></div>
  <label class="fld">${T('admProof')}<input name="u" type="url" dir="ltr" placeholder="https://"></label><p class="err" id="adm-err" hidden></p><button class="btn pri">${T('admIssueBtn')}</button></form><div id="adm-out"></div></details></section>
