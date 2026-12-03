@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612030845',LOADING={};
+const LANGV='202612030854',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1571,6 +1571,9 @@ Object.assign(L.en,{themeL:'Appearance',themeAuto:'Device',themeLight:'Light',th
 Object.assign(L.nl,{themeL:'Weergave',themeAuto:'Apparaat',themeLight:'Licht',themeDark:'Donker'});
 Object.assign(L.zh,{themeL:'外观',themeAuto:'跟随设备',themeLight:'浅色',themeDark:'深色'});
 Object.assign(L.tr,{themeL:'Görünüm',themeAuto:'Cihaz',themeLight:'Açık',themeDark:'Koyu'});
+Object.assign(L.ar,{facPreview:"معاينة لفريق تمنّى: تشوف وضع المصنع زي ما تشوفه المصانع، بس ما تقدر تعرض تصنيع أو ترسل رسائل.",facPreviewNo:"هذي معاينة فقط، ما تقدر تسوي هالشي من حساب الفريق."});
+Object.assign(L.en,{facPreview:"Tamanna team preview: you see factory mode as factories do, but you can’t offer to make or send messages.",facPreviewNo:"This is a preview only; the team account can’t do this."});
+Object.assign(L.nl,{facPreview:"Voorbeeld voor het Tamanna-team: je ziet de fabrieksmodus zoals fabrieken, maar je kunt niets aanbieden of berichten sturen.",facPreviewNo:"Dit is alleen een voorbeeld; het teamaccount kan dit niet."});
 Object.assign(L.ar,{admLivePay:"تجربة دفع حقيقي",admLivePayHint:"هذا دفع حقيقي بمبلغ صغير لتجربة Stripe. بعد الدفع نرجّع لك المبلغ."});
 Object.assign(L.en,{admLivePay:"Real payment test",admLivePayHint:"A small real payment to test Stripe. It is refunded after you pay."});
 Object.assign(L.nl,{admLivePay:"Echte betaaltest",admLivePayHint:"Een kleine echte betaling om Stripe te testen. Je krijgt het daarna terug."});
@@ -2435,13 +2438,14 @@ function sellActHTML(i){
 }
 function renderFactory(){
  if(LIVE&&!FAC){$('#view').innerHTML=facAuthHTML();return}
+ const pvB=LIVE&&FAC&&FAC.preview?`<p class="soon-n" style="margin:0 0 12px">👀 ${T('facPreview')}</p>`:'';
  const th=(k,l)=>`<th><button data-act="f-sort" data-k="${k}" class="${UI.fSort===k?'on':''}">${l}${UI.fSort===k?(UI.fDir<0?' ↓':' ↑'):''}</button></th>`;
  const head=`<div><h2>${T('facTitle')} <button class="link" style="font-size:13px;font-weight:600" data-act="how" data-fac="1">${T('heroHow')}</button></h2><p class="muted">${T('facSub')} · <span dir="ltr">${T('yourHandle')(myHandle())}</span> · <span class="tnum">${T('contactLeft')(fmt(Math.max(0,CONTACT_MAX-contactsUsed())),fmt(CONTACT_MAX))}</span>${LIVE&&FAC?` · <b>${esc(FAC.name)}</b> <button class="link" data-act="fac-logout">${T('facLogout')}</button> · <button class="link" data-act="my-badges">🏷️ ${T('myBadges')}</button>${LIVE?`<button class="btn sm" data-act="my-sales">📦 ${T('salesT')}</button>`:''}`:''} · <button class="link" data-act="promo">🚀 ${T('promoBtn')}</button> · <button class="link" data-act="plans">📦 ${T('subL')}</button></p><div class="seg" style="margin-top:8px" role="group"><button data-act="f-tab" data-v="ideas" class="${UI.fTab!=='orders'?'on':''}">${T('facIdeas')}</button><button data-act="f-tab" data-v="products" class="${UI.fTab==='products'?'on':''}">${T('facProducts')} (${fmt(myProducts().length)})</button><button data-act="f-tab" data-v="orders" class="${UI.fTab==='orders'?'on':''}">${T('facOrders')} (${fmt(myOrders().length)})</button></div></div>`;
- const fst=LIVE&&FAC?foundStatusHTML():'';
- if(UI.fTab==='orders'){$('#view').innerHTML=`<section class="fac"><div class="fac-top">${head}</div>${fst}${ordersHTML()}</section>`;return}
- if(UI.fTab==='products'){$('#view').innerHTML=`<section class="fac"><div class="fac-top">${head}</div>${productsHTML()}</section>`;return}
+ const fst=LIVE&&FAC&&!FAC.preview?foundStatusHTML():'';
+ if(UI.fTab==='orders'){$('#view').innerHTML=`<section class="fac">${pvB}<div class="fac-top">${head}</div>${fst}${ordersHTML()}</section>`;return}
+ if(UI.fTab==='products'){$('#view').innerHTML=`<section class="fac">${pvB}<div class="fac-top">${head}</div>${productsHTML()}</section>`;return}
  const nInv=S.ideas.filter(i=>(i.invites||[]).includes(myHandle())).length;
- $('#view').innerHTML=`<section class="fac"><div class="fac-top">${head}<div class="fac-tools"><div class="seg" role="group"><button data-act="f-quick" data-k="yes" class="${UI.fSort==='yes'&&!UI.fInv?'on':''}">${T('tabTop')}</button><button data-act="f-quick" data-k="created" class="${UI.fSort==='created'&&!UI.fInv?'on':''}">${T('tabNew')}</button><button data-act="f-quick" data-k="vel" class="${UI.fSort==='vel'&&!UI.fInv?'on':''}">${T('colVel')}</button><button data-act="f-inv" class="${UI.fInv?'on':''}">📩 ${T('invFilter')(fmt(nInv))}</button></div><label class="srch">${I.search}<input class="inp" id="fq" type="search" placeholder="${T('search')}" value="${esc(UI.q)}" aria-label="${T('search')}"></label></div></div>
+ $('#view').innerHTML=`<section class="fac">${pvB}<div class="fac-top">${head}<div class="fac-tools"><div class="seg" role="group"><button data-act="f-quick" data-k="yes" class="${UI.fSort==='yes'&&!UI.fInv?'on':''}">${T('tabTop')}</button><button data-act="f-quick" data-k="created" class="${UI.fSort==='created'&&!UI.fInv?'on':''}">${T('tabNew')}</button><button data-act="f-quick" data-k="vel" class="${UI.fSort==='vel'&&!UI.fInv?'on':''}">${T('colVel')}</button><button data-act="f-inv" class="${UI.fInv?'on':''}">📩 ${T('invFilter')(fmt(nInv))}</button></div><label class="srch">${I.search}<input class="inp" id="fq" type="search" placeholder="${T('search')}" value="${esc(UI.q)}" aria-label="${T('search')}"></label></div></div>
  ${fst}<div class="kpis" id="kpis">${kpisHTML()}</div>
  <div class="fac-body"><div class="tbl-wrap"><table><thead><tr><th><span style="display:block;padding:11px 12px">${T('colIdea')}</span></th>${th('yes',T('colWish'))}${th('no',T('colNo'))}${th('vel',T('colVel'))}${th('sug',T('colSug'))}<th><span style="display:block;padding:11px 12px">${T('colStatus')}</span></th></tr></thead><tbody id="ftb">${rowsHTML()}</tbody></table></div><aside class="fac-panel" id="fpanel">${panelHTML(byId(UI.fSel))}</aside></div></section>`;
 }
@@ -2927,7 +2931,7 @@ document.addEventListener('click',async e=>{
  case 'pl-later':if(i){S.me.pledgeSkip[id]=true;UI.pledgeOpen=null;save();renderView();updateBadges()}break;
  case 'pl-remove':if(i){delete S.me.pledges[id];UI.pledgeOpen=null;save();renderView();updateBadges()}break;
  case 'thread':{const t=byId(el.dataset.pid);openThread(t,el.dataset.t,el.dataset.role);break}
- case 'msg-creator':{const t=byId(el.dataset.pid);if(!t||isOwner(t))break;if(LIVE&&!FAC){closeModal();go('factory');toast(T('facNeed'));break}const th=(t.threads||[]).find(x=>x.fac===myHandle());if(!th&&!canContact(t)){toast(T('contactLimit'));break}openThread(t,th?th.id:null,'f');break}
+ case 'msg-creator':{const t=byId(el.dataset.pid);if(!t||isOwner(t))break;if(LIVE&&FAC&&FAC.preview){toast(T('facPreviewNo'));break}if(LIVE&&!FAC){closeModal();go('factory');toast(T('facNeed'));break}const th=(t.threads||[]).find(x=>x.fac===myHandle());if(!th&&!canContact(t)){toast(T('contactLimit'));break}openThread(t,th?th.id:null,'f');break}
  case 'inbox-idea':if(i){UI.inboxIdea=id;go('inbox')}break;
  case 'inbox-all':UI.inboxIdea=null;renderInbox();break;
  case 'block':{const u=UI.thread,t2=byId(u.pid),th=t2&&findThread(t2,u.tid);if(th&&isOwner(t2)){th.blocked=!th.blocked;if(LIVE)dbRpc('set_thread_blocked',{p_thread:th.id,p_blocked:th.blocked});save();repaintChat()}break}
@@ -2948,7 +2952,7 @@ document.addEventListener('click',async e=>{
  case 'f-sort':{const k=el.dataset.k;if(UI.fSort===k)UI.fDir*=-1;else{UI.fSort=k;UI.fDir=-1}renderFactory();break}
  case 'f-quick':UI.fSort=el.dataset.k;UI.fDir=-1;UI.fInv=false;renderFactory();break;
  case 'f-row':{if(!i)break;if(matchMedia('(max-width:1099px)').matches){openModal(panelHTML(i))}else{UI.fSel=id;document.querySelectorAll('#ftb tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));$('#fpanel').innerHTML=panelHTML(i)}break}
- case 'make':{const p=byId(el.dataset.pid);if(!p)break;if(LIVE&&!FAC){closeModal();go('factory');toast(T('facNeed'));break}
+ case 'make':{const p=byId(el.dataset.pid);if(!p)break;if(LIVE&&FAC&&FAC.preview){toast(T('facPreviewNo'));break}if(LIVE&&!FAC){closeModal();go('factory');toast(T('facNeed'));break}
   openModal(makeHTML(p));updFee();
   /* Live: selling on Tamanna arrives with payments; for now factories declare an outside sale with proof */
   if(LIVE){const r=$('#t-free');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));const fn=$('#mk-f');if(fn)fn.value=FAC.name}
@@ -3090,7 +3094,7 @@ document.addEventListener('submit',async e=>{
   const role=u.role;if(role==='c'&&!isOwner(i2))return;if(role==='f'&&isOwner(i2))return;
   let th=u.tid?findThread(i2,u.tid):null;
   let isNew=false;
-  if(!th){if(role!=='f')return;if(!canContact(i2)){toast(T('contactLimit'));return}th={id:LIVE?crypto.randomUUID():uid(),fac:myHandle(),facName:LIVE&&FAC?FAC.name:(S.me.factory||'My factory'),msgs:[],blocked:false};(i2.threads||(i2.threads=[])).push(th);u.tid=th.id;isNew=true}
+  if(!th){if(role!=='f')return;if(LIVE&&FAC&&FAC.preview){toast(T('facPreviewNo'));return}if(!canContact(i2)){toast(T('contactLimit'));return}th={id:LIVE?crypto.randomUUID():uid(),fac:myHandle(),facName:LIVE&&FAC?FAC.name:(S.me.factory||'My factory'),msgs:[],blocked:false};(i2.threads||(i2.threads=[])).push(th);u.tid=th.id;isNew=true}
   if(th.blocked)return;if(role==='f'&&th.msgs.length&&!th.msgs.some(m=>m.from==='c'))return;
   const msg={id:LIVE?crypto.randomUUID():uid(),from:role,text:txt,at:Date.now()};th.msgs.push(msg);if(LIVE)dbChat(i2,th,msg,isNew);S.me.tSeen[th.id+role]=Date.now();save();repaintChat();const ci=$('#chatIn');if(ci)ci.focus();if(UI.view==='inbox')renderInbox();if(UI.view==='factory')renderFactory();
  }else if(kind==='recover'){
@@ -3291,6 +3295,7 @@ async function liveLoadFac(){
  OFFICIAL=false;
  if(sess){const me=await rest('POST','rpc/my_factory',{});FAC=(me&&me[0])||null;if(FAC){S.me.factory=FAC.name;await loadFacPlan()}
   try{OFFICIAL=!!(await rest('POST','rpc/is_official',{}))}catch(e){}
+  if(!FAC&&OFFICIAL)FAC={name:'Tamanna',handle:'@tamanna',preview:true};
   [det,invs,thr]=await Promise.all([rest('POST','rpc/my_make_details',{}),restAll('invites?select=idea_id,handle&order=idea_id,handle'),restAll('threads?select=id,idea_id,handle,factory_name,blocked,created_at&order=created_at,id')]);
   if((thr||[]).length)msgs=await restAll('messages?select=id,thread_id,sender,body,created_at&order=created_at.asc,id.asc')}
  FACDATA={det,makes,notes,invs,thr,msgs,lists,revs};applyFac()}
@@ -3587,7 +3592,7 @@ async function payReturn(id){if(!/^[0-9a-f-]{36}$/.test(id))return;history.repla
  $('#mc').innerHTML=`<div class="done">${ok?I.check:''}<h2 style="padding:0">${ok?'✅ ':st==='pending'?'⏳ ':'❌ '}${msg}</h2>${ok&&kind==='product'?`<button class="btn pri" data-act="my-purch">${T('purchT')}</button>`:''}<button class="btn" data-act="modal-close">${T('close')}</button></div>`;
  if(ok){try{await loadFacPlan();await liveRefresh()}catch(e){}}}
 let FACPLAN=null;
-async function loadFacPlan(){if(!LIVE||!FAC){FACPLAN=null;return null}try{FACPLAN=await rest('POST','rpc/my_factory_plan',{})}catch(e){FACPLAN=null}return FACPLAN}
+async function loadFacPlan(){if(!LIVE||!FAC||FAC.preview){FACPLAN=null;return null}try{FACPLAN=await rest('POST','rpc/my_factory_plan',{})}catch(e){FACPLAN=null}return FACPLAN}
 async function facOrders(){try{return await rest('GET','orders?select=id,kind,item,amount_cents,status,created_at,paid_at&order=created_at.desc&limit=20')||[]}catch(e){return []}}
 const planName=k=>(T('plans')[k]||{}).n||k;
 function myPlanHTML(){if(!LIVE||!FAC||!FACPLAN)return '';const p=FACPLAN,act=p.plan!=='free';
@@ -3920,6 +3925,10 @@ Object.assign(L.tr,{officialL:'Resmi hesap',teamT:'Resmi Tamanna Team hesabı',t
 async function facLogout(){OFFICIAL=false;try{if(sess)await fetch(SB.url+'/auth/v1/logout',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+sess.at}})}catch(e){}
  sess=null;FAC=null;try{localStorage.removeItem(AUTHK)}catch(e){}S.me.token=uid()+uid();S.me.votes={};S.me.reacts={};
  try{await liveLoad()}catch(e){}render();toast(T('facBye'))}
+/* Team factory preview (owner, 2026-12-03): the team can open factory mode to check the design and show it to people, read-only */
+const PV_ACTS=new Set(['disc-edit','disc-remove','skip','buy-plan','buy-seats','buy-badge','buy-promo','make','msg-creator']);
+document.addEventListener('submit',e=>{if(LIVE&&FAC&&FAC.preview&&(e.target.closest('.fac')||['price','ship','make','offer'].includes(e.target.dataset.form))){e.preventDefault();e.stopImmediatePropagation();toast(T('facPreviewNo'))}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&LIVE&&FAC&&FAC.preview&&PV_ACTS.has(b.dataset.act)&&b.dataset.act!=='make'&&b.dataset.act!=='msg-creator'){e.preventDefault();e.stopImmediatePropagation();toast(T('facPreviewNo'))}},true);
 document.addEventListener('submit',e=>{const k=e.target.dataset.form;if(k==='fac-signup'||k==='fac-login'){e.preventDefault();facAuth(e.target,k==='fac-signup')}});
 Object.assign(L.ar,{facJoinT:'حساب المصنع',facJoinSub:'سجّل مصنعك لتتصفح الأفكار الأكثر طلباً، وتعلن أنك تصنع فكرة، وتراسل أصحاب الأفكار.',facSignup:'إنشاء حساب مصنع',facLogin:'تسجيل الدخول',facNameL:'اسم المصنع أو الشركة',facHandleL:'اسم المستخدم',facHandleHint:'يبدأ بـ @ ثم 3 إلى 24 حرفاً إنجليزياً صغيراً أو أرقاماً أو _ . هكذا يوجّه أصحاب الأفكار أفكارهم لك.',facCountryL:'الدولة',facWebL:'الموقع الإلكتروني (اختياري)',emailL:'البريد الإلكتروني',pwL:'كلمة المرور',pwHint:'8 أحرف على الأقل.',facSignNote:'احفظ بريدك وكلمة المرور جيداً، فاسترجاع كلمة المرور بالبريد غير متاح بعد.',handleTaken:'اسم المستخدم هذا مأخوذ، اختر غيره.',emailTaken:'هذا البريد مسجّل مسبقاً. سجّل الدخول بدلاً من ذلك.',authBad:'البريد أو كلمة المرور غير صحيحة.',confirmOn:'تأكيد البريد مفعّل في إعدادات الموقع؛ يجب إيقافه حالياً.',facWelcome:'أهلاً بك! حساب مصنعك جاهز.',facHi:'أهلاً بعودتك!',facBye:'سجّلت الخروج.',facLogout:'تسجيل الخروج',facNeed:'سجّل حساب مصنع أولاً.'});
 Object.assign(L.en,{facJoinT:'Factory account',facJoinSub:'Register your factory to browse the most-wished ideas, declare that you make an idea, and message creators.',facSignup:'Create factory account',facLogin:'Log in',facNameL:'Factory or company name',facHandleL:'Username',facHandleHint:'Starts with @, then 3–24 lowercase English letters, digits or _. Creators use it to direct ideas to you.',facCountryL:'Country',facWebL:'Website (optional)',emailL:'Email',pwL:'Password',pwHint:'At least 8 characters.',facSignNote:'Keep your email and password safe: password reset by email isn’t available yet.',handleTaken:'That username is taken. Choose another.',emailTaken:'This email is already registered. Log in instead.',authBad:'Wrong email or password.',confirmOn:'Email confirmation is switched on in the site settings; it must be off for now.',facWelcome:'Welcome! Your factory account is ready.',facHi:'Welcome back!',facBye:'Logged out.',facLogout:'Log out',facNeed:'Create a factory account first.'});
