@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612030820',LOADING={};
+const LANGV='202612030828',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -3586,7 +3586,7 @@ function planBtnHTML(k){if(!LIVE||!FAC)return '';const cur=FACPLAN&&FACPLAN.plan
  if(k==='free')return cur==='free'?`<span class="muted" style="font-size:12.5px">✓ ${T('planNow')}</span>`:'';
  return `<button class="btn sm ${k==='pro'?'pri':''}" data-act="buy-plan" data-v="${k}">${cur===k?T('planRenew'):T('planBuy')}</button>${k==='biz'&&cur==='biz'?` <button class="btn sm ghost" data-act="buy-seats">${T('seatsBuy')}</button>`:''}`}
 function facOrdersHTML(l){if(!l||!l.length)return '';const st=s=>T('ordSt')[s]||s,what=o=>o.kind==='plan'?planName(o.item.plan):o.kind==='seats'?T('seatsBuy'):o.kind==='badge'?'🏷️ '+T('qrT'):'🚀 '+T('promoT');
- return `<section class="adm"><h3>🧾 ${T('ordT')}</h3><ul class="lic-l">${l.map(o=>`<li><b>${esc(what(o))}</b><small class="tnum">${moneyIn(o.amount_cents/100,'EUR')} · ${ago(Date.parse(o.created_at))}</small><span class="${o.status==='paid'?'ok-t':'muted'}">${st(o.status)}</span>${o.status==='pending'?`<button class="btn sm ghost" data-act="ord-cancel" data-id="${o.id}">${T('cancel')}</button>${PAY_TEST&&OFFICIAL?` <button class="btn sm" data-act="ord-testpay" data-id="${o.id}">🧪 ${T('testPay')}</button>`:''}`:''}</li>`).join('')}</ul></section>`}
+ return `<section class="adm"><h3>🧾 ${T('ordT')}</h3><ul class="lic-l">${l.map(o=>`<li><b>${esc(what(o))}</b><small class="tnum">${moneyIn(o.amount_cents/100,'EUR')} · ${ago(Date.parse(o.created_at))}</small><span class="${o.status==='paid'?'ok-t':'muted'}">${st(o.status)}</span>${o.status==='pending'?`${PAY_ON?`<button class="btn sm pri" data-act="ord-pay" data-id="${o.id}">💳 ${T('coPay')}</button> `:''}<button class="btn sm ghost" data-act="ord-cancel" data-id="${o.id}">${T('cancel')}</button>${PAY_TEST&&OFFICIAL?` <button class="btn sm" data-act="ord-testpay" data-id="${o.id}">🧪 ${T('testPay')}</button>`:''}`:''}</li>`).join('')}</ul></section>`}
 /* What is being bought, shown before paying. o = {kind, item, title, lines, amount (EUR, display only)} */
 function checkoutHTML(o){UI.co=o;
  return `<h2>💳 ${T('coT')}</h2><div class="co"><b>${esc(o.title)}</b>${o.lines.map(l=>`<p class="muted" style="margin:4px 0">${l}</p>`).join('')}<p class="promo-tot">${T('promoTotal')}: <b class="tnum">${moneyIn(o.amount,'EUR')}</b></p></div>
@@ -3598,7 +3598,7 @@ function badgeBuyHTML(i){return `<h2>🏷️ ${T('qrT')}</h2><p class="muted" st
  <div class="two"><label class="fld">${T('admPrice')}<input name="p" type="number" min="0.01" step="0.01" required></label><label class="fld">${T('curL')}<select class="inp" name="c">${curOptions('EUR')}</select></label></div>
  <label class="fld">${T('admProof')}<input name="u" type="url" dir="ltr" placeholder="https://" maxlength="300"></label><small class="muted">${T('badgePriceWhy')}</small>
  <button class="btn pri wide">${T('coNext')}</button></form>`}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-act="buy-plan"],[data-act="buy-seats"],[data-act="buy-badge"],[data-act="buy-promo"],[data-act="co-pay"],[data-act="ord-cancel"],[data-act="ord-testpay"]');if(!b)return;e.preventDefault();const a=b.dataset.act;
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act="buy-plan"],[data-act="buy-seats"],[data-act="buy-badge"],[data-act="buy-promo"],[data-act="co-pay"],[data-act="ord-cancel"],[data-act="ord-testpay"],[data-act="ord-pay"]');if(!b)return;e.preventDefault();const a=b.dataset.act;
  if(a==='buy-plan'){const k=b.dataset.v,p=PLANS.find(x=>x.k===k);openModal(checkoutHTML({kind:'plan',item:{plan:k},title:'📦 '+planName(k),lines:[T('planCap')(fmt(p.cap)),T('planMonth')],amount:p.price}),'checkout')}
  else if(a==='buy-seats')openModal(checkoutHTML({kind:'seats',item:{},title:'👥 '+T('seatsBuy'),lines:[T('seatsD'),T('planMonth')],amount:49}),'checkout');
  else if(a==='buy-badge'){const i=byId(b.dataset.pid);if(i)openModal(badgeBuyHTML(i),'badge-buy')}
@@ -3608,6 +3608,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act=
    if(PAY_MOLLIE){await startPay(r.id);return}/* Stripe: the Edge Function makes the Checkout page and returns its address */
    $('#co-out').innerHTML=`<p class="ok-t">🧪 ${T('coTestMade')(moneyIn(r.amount_cents/100,'EUR'))}</p>${OFFICIAL?`<button class="btn sm" data-act="ord-testpay" data-id="${r.id}">🧪 ${T('testPay')}</button>`:''}`}
   catch(x){err.textContent=payErr(x.message||'');err.hidden=false;b.disabled=false}}
+ else if(a==='ord-pay'){b.disabled=true;try{await startPay(b.dataset.id)}catch(x){toast(payErr(x.message||''));b.disabled=false}}
  else if(a==='ord-cancel'){try{await rest('POST','rpc/cancel_order',{p_id:b.dataset.id});b.closest('li').querySelector('span').textContent=T('ordSt').canceled;b.remove()}catch(x){toast(T('netErr'))}}
  else if(a==='ord-testpay'){b.disabled=true;try{await rest('POST','rpc/test_pay',{p_id:b.dataset.id});toast('✓ '+T('ordSt').paid);await loadFacPlan();await liveRefresh()}catch(x){toast(/not_official/.test(x.message||'')?T('teamNot'):T('netErr'));b.disabled=false}}
 });
