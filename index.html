@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612030854',LOADING={};
+const LANGV='202612030902',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1571,6 +1571,9 @@ Object.assign(L.en,{themeL:'Appearance',themeAuto:'Device',themeLight:'Light',th
 Object.assign(L.nl,{themeL:'Weergave',themeAuto:'Apparaat',themeLight:'Licht',themeDark:'Donker'});
 Object.assign(L.zh,{themeL:'外观',themeAuto:'跟随设备',themeLight:'浅色',themeDark:'深色'});
 Object.assign(L.tr,{themeL:'Görünüm',themeAuto:'Cihaz',themeLight:'Açık',themeDark:'Koyu'});
+Object.assign(L.ar,{facPvOpen:"دخول لوحة المصنع (معاينة للفريق)",facPvClose:"رجوع لصفحة التسجيل"});
+Object.assign(L.en,{facPvOpen:"Open the factory dashboard (team preview)",facPvClose:"Back to sign-up page"});
+Object.assign(L.nl,{facPvOpen:"Fabrieksdashboard openen (teamvoorbeeld)",facPvClose:"Terug naar aanmelden"});
 Object.assign(L.ar,{facPreview:"معاينة لفريق تمنّى: تشوف وضع المصنع زي ما تشوفه المصانع، بس ما تقدر تعرض تصنيع أو ترسل رسائل.",facPreviewNo:"هذي معاينة فقط، ما تقدر تسوي هالشي من حساب الفريق."});
 Object.assign(L.en,{facPreview:"Tamanna team preview: you see factory mode as factories do, but you can’t offer to make or send messages.",facPreviewNo:"This is a preview only; the team account can’t do this."});
 Object.assign(L.nl,{facPreview:"Voorbeeld voor het Tamanna-team: je ziet de fabrieksmodus zoals fabrieken, maar je kunt niets aanbieden of berichten sturen.",facPreviewNo:"Dit is alleen een voorbeeld; het teamaccount kan dit niet."});
@@ -2438,7 +2441,7 @@ function sellActHTML(i){
 }
 function renderFactory(){
  if(LIVE&&!FAC){$('#view').innerHTML=facAuthHTML();return}
- const pvB=LIVE&&FAC&&FAC.preview?`<p class="soon-n" style="margin:0 0 12px">👀 ${T('facPreview')}</p>`:'';
+ const pvB=LIVE&&FAC&&FAC.preview?`<p class="soon-n" style="margin:0 0 12px">👀 ${T('facPreview')} <button class="link" data-act="fac-pv" data-v="0">${T('facPvClose')}</button></p>`:'';
  const th=(k,l)=>`<th><button data-act="f-sort" data-k="${k}" class="${UI.fSort===k?'on':''}">${l}${UI.fSort===k?(UI.fDir<0?' ↓':' ↑'):''}</button></th>`;
  const head=`<div><h2>${T('facTitle')} <button class="link" style="font-size:13px;font-weight:600" data-act="how" data-fac="1">${T('heroHow')}</button></h2><p class="muted">${T('facSub')} · <span dir="ltr">${T('yourHandle')(myHandle())}</span> · <span class="tnum">${T('contactLeft')(fmt(Math.max(0,CONTACT_MAX-contactsUsed())),fmt(CONTACT_MAX))}</span>${LIVE&&FAC?` · <b>${esc(FAC.name)}</b> <button class="link" data-act="fac-logout">${T('facLogout')}</button> · <button class="link" data-act="my-badges">🏷️ ${T('myBadges')}</button>${LIVE?`<button class="btn sm" data-act="my-sales">📦 ${T('salesT')}</button>`:''}`:''} · <button class="link" data-act="promo">🚀 ${T('promoBtn')}</button> · <button class="link" data-act="plans">📦 ${T('subL')}</button></p><div class="seg" style="margin-top:8px" role="group"><button data-act="f-tab" data-v="ideas" class="${UI.fTab!=='orders'?'on':''}">${T('facIdeas')}</button><button data-act="f-tab" data-v="products" class="${UI.fTab==='products'?'on':''}">${T('facProducts')} (${fmt(myProducts().length)})</button><button data-act="f-tab" data-v="orders" class="${UI.fTab==='orders'?'on':''}">${T('facOrders')} (${fmt(myOrders().length)})</button></div></div>`;
  const fst=LIVE&&FAC&&!FAC.preview?foundStatusHTML():'';
@@ -2863,6 +2866,7 @@ document.addEventListener('click',async e=>{
  if(el.tagName==='A')e.preventDefault();
  switch(act){
  case 'nav':if(!$('#modal').hidden)closeModal();go(el.dataset.v);break;
+ case 'fac-pv':if(!OFFICIAL)break;UI.facPv=el.dataset.v==='1';FAC=UI.facPv?{name:'Tamanna',handle:'@tamanna',preview:true}:null;render();scrollTo(0,0);break;
  case 'tab':if(UI.tab!==el.dataset.v){UI.tab=el.dataset.v;UI.limit=12;renderChrome();renderView();const f=$('#feed');if(f&&window.scrollY>f.offsetTop)window.scrollTo(0,f.offsetTop-110)}break;
  case 'setlang':setLang(el.dataset.l);break;
  case 'lang-menu':if(UI.langOpen)closeLang();else{UI.langOpen=true;UI.langWelcome=false;renderChrome()}break;
@@ -3295,7 +3299,7 @@ async function liveLoadFac(){
  OFFICIAL=false;
  if(sess){const me=await rest('POST','rpc/my_factory',{});FAC=(me&&me[0])||null;if(FAC){S.me.factory=FAC.name;await loadFacPlan()}
   try{OFFICIAL=!!(await rest('POST','rpc/is_official',{}))}catch(e){}
-  if(!FAC&&OFFICIAL)FAC={name:'Tamanna',handle:'@tamanna',preview:true};
+  if(!FAC&&OFFICIAL&&UI.facPv)FAC={name:'Tamanna',handle:'@tamanna',preview:true};
   [det,invs,thr]=await Promise.all([rest('POST','rpc/my_make_details',{}),restAll('invites?select=idea_id,handle&order=idea_id,handle'),restAll('threads?select=id,idea_id,handle,factory_name,blocked,created_at&order=created_at,id')]);
   if((thr||[]).length)msgs=await restAll('messages?select=id,thread_id,sender,body,created_at&order=created_at.asc,id.asc')}
  FACDATA={det,makes,notes,invs,thr,msgs,lists,revs};applyFac()}
@@ -3335,7 +3339,7 @@ async function dbInvite(i,h,add){try{if(add)await rest('POST','invites',{idea_id
 async function dbChat(i,th,m,isNew){try{if(isNew)await rest('POST','threads',{id:th.id,idea_id:i.id},'return=minimal');await rest('POST','messages',{id:m.id,thread_id:th.id,body:m.text},'return=minimal')}
  catch(e){th.msgs=th.msgs.filter(x=>x!==m);if(isNew&&!th.msgs.length)i.threads=i.threads.filter(x=>x!==th);save();repaintChat();const s=e.message||'';toast(/contact_limit/.test(s)?T('contactLimit'):/wait_reply/.test(s)?T('waitReply'):/blocked/.test(s)?T('blockedF'):T('netErr'))}}
 /* Factory sign-up / login: email + password (real accounts, never anonymous) */
-function facAuthHTML(){const up=UI.facMode!=='login';return `<section class="col"><div class="wl-h"><h2>${I.factory} ${T('facJoinT')}</h2><p class="muted">${T('facJoinSub')}</p></div>${up?foundOfferHTML():''}
+function facAuthHTML(){const up=UI.facMode!=='login';return `<section class="col"><div class="wl-h"><h2>${I.factory} ${T('facJoinT')}</h2><p class="muted">${T('facJoinSub')}</p></div>${LIVE&&OFFICIAL?`<div class="row" style="margin:0 0 12px"><button class="btn sm" data-act="fac-pv" data-v="1">👀 ${T('facPvOpen')}</button></div>`:''}${up?foundOfferHTML():''}
  <div class="seg" role="group"><button data-act="fac-mode" data-v="signup" class="${up?'on':''}">${T('facSignup')}</button><button data-act="fac-mode" data-v="login" class="${up?'':'on'}">${T('facLogin')}</button></div>
  <form class="edit" data-form="${up?'fac-signup':'fac-login'}" style="max-width:480px">
  ${up?`<label class="fld">${T('facNameL')}<input name="name" required minlength="2" maxlength="60" autocomplete="organization"></label>
