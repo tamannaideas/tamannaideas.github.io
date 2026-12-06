@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612040151',LOADING={};
+const LANGV='202612060449',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2790,7 +2790,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  });
 }
 function moreHTML(){
- return `<h2>${T('more')}</h2>${appBoxHTML(true)}${LIVE?acctSecHTML():''}
+ return `<h2>${T('more')}</h2>${appBoxHTML(true)}${LIVE?acctSecHTML():''}${OFFICIAL?'':nameSecHTML()}
  <div class="msec" style="border:0;padding:0"><h3>${I.sparkle} ${T('aiLang')}</h3><div class="gs-wrap" data-gs="tlangSel"><select class="inp" id="tlangSel" aria-label="${T('aiLang')}">${['auto'].concat(TL).map(c=>`<option value="${c}"${(S.me.tlang||'auto')===c?' selected':''}>${c==='auto'?T('aiAuto')(langName(autoCode())):langName(c)}</option>`).join('')}</select></div><p class="muted" style="font-size:13px">${T('aiNote')}</p></div>
  <div class="msec cur-row"><h3>💱 ${T('curL')}</h3><label class="cur-box" title="${esc(curName(myCur()))}"><b>${esc(curSym(myCur()))}</b><span>${myCur()}</span><select id="curSel" aria-label="${T('curL')}"><option value="auto"${S.me.cur?'':' selected'}>${T('curAuto')(autoCur())}</option>${curOptions(S.me.cur||'')}</select></label></div>
  <div class="msec cur-row"><h3>🎨 ${T('themeL')}</h3><div class="seg" role="radiogroup" aria-label="${T('themeL')}">${[['auto','🖥️',T('themeAuto')],['light','☀️',T('themeLight')],['dark','🌙',T('themeDark')]].map(([v,ic,n])=>`<button role="radio" aria-checked="${(S.me.theme||'dark')===v}" class="${(S.me.theme||'dark')===v?'on':''}" data-act="theme" data-v="${v}" title="${n}">${ic} ${n}</button>`).join('')}</div></div>
@@ -3989,6 +3989,38 @@ if(window.claude&&typeof window.claude.use==='function'){window.claude.use('samp
   const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
   document.body.prepend(b);document.body.prepend(s1)};
  document.body?add():addEventListener('DOMContentLoaded',add)})();
+
+/* Change my display name (owner asked 2026-12-06): new name for future posts, and optionally on everything already posted under a name */
+(()=>{const N={
+ ar:['👤 اسمك','حفظ الاسم','غيّره كمان على أفكاري واقتراحاتي ومراجعاتي السابقة','الأفكار اللي نشرتها كمجهول تبقى بدون اسم.','تم تغيير اسمك ✓','الاسم لازم يكون حرفين على الأقل.'],
+ en:['👤 Your name','Save name','Also change it on my earlier ideas, suggestions and reviews','Ideas you posted anonymously stay anonymous.','Your name has been changed ✓','The name needs at least 2 characters.'],
+ nl:['👤 Je naam','Naam opslaan','Ook aanpassen bij mijn eerdere ideeën, suggesties en reviews','Ideeën die je anoniem plaatste, blijven anoniem.','Je naam is gewijzigd ✓','De naam moet minstens 2 tekens hebben.'],
+ zh:['👤 你的名字','保存名字','同时修改我之前的想法、建议和评价','匿名发布的想法仍保持匿名。','名字已修改 ✓','名字至少需要 2 个字符。'],
+ tr:['👤 Adın','Adı kaydet','Önceki fikirlerimde, önerilerimde ve yorumlarımda da değiştir','Anonim paylaştığın fikirler anonim kalır.','Adın değiştirildi ✓','Ad en az 2 karakter olmalı.'],
+ ru:['👤 Ваше имя','Сохранить имя','Изменить и в моих прежних идеях, предложениях и отзывах','Идеи, опубликованные анонимно, останутся анонимными.','Имя изменено ✓','Имя должно содержать хотя бы 2 символа.'],
+ pl:['👤 Twoje imię','Zapisz imię','Zmień też w moich wcześniejszych pomysłach, sugestiach i opiniach','Pomysły dodane anonimowo pozostaną anonimowe.','Imię zostało zmienione ✓','Imię musi mieć co najmniej 2 znaki.'],
+ ur:['👤 آپ کا نام','نام محفوظ کریں','میرے پچھلے آئیڈیاز، تجاویز اور ریویوز پر بھی بدل دیں','جو آئیڈیاز آپ نے گمنام شائع کیے وہ گمنام ہی رہیں گے۔','آپ کا نام بدل دیا گیا ✓','نام کم از کم 2 حروف کا ہونا چاہیے۔'],
+ hi:['👤 आपका नाम','नाम सेव करें','मेरे पिछले आइडिया, सुझाव और रिव्यू पर भी बदलें','गुमनाम पोस्ट किए गए आइडिया गुमनाम ही रहेंगे।','आपका नाम बदल गया ✓','नाम में कम से कम 2 अक्षर होने चाहिए।'],
+ fil:['👤 Pangalan mo','I-save ang pangalan','Palitan din sa mga dati kong ideya, mungkahi at review','Mananatiling anonymous ang mga ideyang pinost mo nang anonymous.','Napalitan na ang pangalan mo ✓','Dapat may hindi bababa sa 2 character ang pangalan.'],
+ es:['👤 Tu nombre','Guardar nombre','Cambiarlo también en mis ideas, sugerencias y reseñas anteriores','Las ideas que publicaste de forma anónima siguen siendo anónimas.','Tu nombre se ha cambiado ✓','El nombre necesita al menos 2 caracteres.'],
+ de:['👤 Dein Name','Name speichern','Auch bei meinen früheren Ideen, Vorschlägen und Bewertungen ändern','Anonym gepostete Ideen bleiben anonym.','Dein Name wurde geändert ✓','Der Name braucht mindestens 2 Zeichen.'],
+ vi:['👤 Tên của bạn','Lưu tên','Đổi cả trên các ý tưởng, góp ý và đánh giá trước đây của tôi','Các ý tưởng bạn đăng ẩn danh vẫn giữ ẩn danh.','Đã đổi tên của bạn ✓','Tên cần ít nhất 2 ký tự.'],
+ id:['👤 Namamu','Simpan nama','Ubah juga di ide, saran, dan ulasanku sebelumnya','Ide yang kamu posting secara anonim tetap anonim.','Namamu sudah diganti ✓','Nama perlu minimal 2 karakter.']};
+ const K=['nmT','nmSave','nmAll','nmNote','nmDone','nmShort'];
+ for(const [l,v] of Object.entries(N))if(L[l])K.forEach((k,j)=>{L[l][k]=v[j]});
+})();
+function nameSecHTML(){return `<div class="msec"><h3>${T('nmT')}</h3>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><input class="inp" id="myName" maxlength="24" dir="auto" value="${esc(S.me.name||'')}" placeholder="${T('unamePh')}" aria-label="${T('nmT')}" style="flex:1;min-width:150px"><button class="btn sm pri" data-act="save-name">${T('nmSave')}</button></div>
+ <label class="muted" style="font-size:13px;display:flex;gap:6px;align-items:center;margin-top:8px"><input type="checkbox" id="nmAll" checked> ${T('nmAll')}</label>
+ <p class="muted" style="font-size:13px">${T('nmNote')}</p></div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-act="save-name"]');if(!b)return;
+ const inp=$('#myName'),v=(inp.value||'').trim().replace(/\s+/g,' ');if(v.length<2){toast(T('nmShort'));inp.focus();return}
+ const all=$('#nmAll')&&$('#nmAll').checked;b.disabled=true;
+ try{let n=v;if(all&&LIVE){const r=await rest('POST','rpc/rename_me',{p_name:v});if(r&&r.name)n=r.name}
+  S.me.name=n;if(all)S.ideas.forEach(i=>{if(i.owner&&i.owner===S.me.token&&i.author){i.author=n;(i.comments||[]).forEach(c=>{if(c.by===S.me.token&&c.author)c.author=n})}});
+  save();inp.value=n;toast(T('nmDone'));if(typeof renderView==='function'&&!UI.modal)renderView()}
+ catch(x){const m=(x&&x.message)||'';toast(/reserved_name/.test(m)?T('nameReserved'):/bad_name/.test(m)?T('nmShort'):T('netErr'))}
+ finally{b.disabled=false}});
 </script>
 
 </body>
