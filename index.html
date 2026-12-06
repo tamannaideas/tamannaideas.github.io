@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612060453',LOADING={};
+const LANGV='202612060503',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4004,7 +4004,9 @@ function nameSecHTML(){return `<div class="msec"><h3>${T('nmT')}</h3>
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-act="save-name"]');if(!b)return;
  const inp=$('#myName'),v=(inp.value||'').trim().replace(/\s+/g,' ');if(v.length<2){toast(T('nmShort'));inp.focus();return}
  const all=$('#nmAll')&&$('#nmAll').checked;b.disabled=true;
- try{let n=v;if(all&&LIVE){const r=await rest('POST','rpc/rename_me',{p_name:v});if(r&&r.name)n=r.name}
+ try{let n=v;if(all&&LIVE){/* ideas posted from this device under an older (temporary) account: bring them to this account first, using their keys */
+  for(const [id,k] of Object.entries(S.me.keys||{})){const i=byId(id);if(k&&(!i||i.owner!==S.me.token))await rest('POST','rpc/claim_idea',{p_key:k}).catch(()=>{})}
+  const r=await rest('POST','rpc/rename_me',{p_name:v});if(r&&r.name)n=r.name;await liveLoad().catch(()=>{})}
   S.me.name=n;if(all)S.ideas.forEach(i=>{if(i.owner&&i.owner===S.me.token&&i.author){i.author=n;(i.comments||[]).forEach(c=>{if(c.by===S.me.token&&c.author)c.author=n})}});
   save();inp.value=n;toast(T('nmDone'));if(typeof renderView==='function'&&!UI.modal)renderView()}
  catch(x){const m=(x&&x.message)||'';toast(/reserved_name/.test(m)?T('nameReserved'):/bad_name/.test(m)?T('nmShort'):T('netErr'))}
