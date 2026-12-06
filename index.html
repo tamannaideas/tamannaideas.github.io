@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612060449',LOADING={};
+const LANGV='202612060453',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -3978,18 +3978,6 @@ if(LIVE){liveRefresh();document.addEventListener('visibilitychange',()=>{if(!doc
 /* AI translation lights up only where the viewer can use it */
 if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{if(d)DL.fn=d}).catch(()=>{})}
 if(window.claude&&typeof window.claude.use==='function'){window.claude.use('sample').then(s=>{if(!s)return;AI.fn=s;AI.ok=true;document.querySelectorAll('.card[data-id]').forEach(el=>{el.outerHTML=cardHTML(byId(el.dataset.id))});if(UI.view==='factory')refreshFactory()}).catch(()=>{})}
-})();
-/* Ember look: smoke and bokeh layers behind everything, plus a class that says whether the page is dark (light mode tints them differently) */
-(()=>{const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),up=()=>{const d=de.dataset.theme;de.classList.toggle('fx-dark',d?d==='dark':mq.matches)};
- up();mq.addEventListener&&mq.addEventListener('change',up);new MutationObserver(up).observe(de,{attributes:true,attributeFilter:['data-theme']});
- const add=()=>{if(document.querySelector('.fx-bokeh'))return;let r=11;const R=()=>{r=(r*9301+49297)%233280;return r/233280};let h='';
-  for(let k=0;k<34;k++){const big=R()<.35,z=big?14+R()*22:3+R()*6,y=R(),x=y>.35&&y<.75?(R()<.5?R()*.3:.7+R()*.3):R();
-   h+=`<i class="${big?'soft':''}" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;width:${(z*2).toFixed(0)}px;height:${(z*2).toFixed(0)}px"></i>`}
-  const b=document.createElement('div');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');b.innerHTML=h;
-  const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
-  document.body.prepend(b);document.body.prepend(s1)};
- document.body?add():addEventListener('DOMContentLoaded',add)})();
-
 /* Change my display name (owner asked 2026-12-06): new name for future posts, and optionally on everything already posted under a name */
 (()=>{const N={
  ar:['👤 اسمك','حفظ الاسم','غيّره كمان على أفكاري واقتراحاتي ومراجعاتي السابقة','الأفكار اللي نشرتها كمجهول تبقى بدون اسم.','تم تغيير اسمك ✓','الاسم لازم يكون حرفين على الأقل.'],
@@ -4021,6 +4009,18 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   save();inp.value=n;toast(T('nmDone'));if(typeof renderView==='function'&&!UI.modal)renderView()}
  catch(x){const m=(x&&x.message)||'';toast(/reserved_name/.test(m)?T('nameReserved'):/bad_name/.test(m)?T('nmShort'):T('netErr'))}
  finally{b.disabled=false}});
+})();
+/* Ember look: smoke and bokeh layers behind everything, plus a class that says whether the page is dark (light mode tints them differently) */
+(()=>{const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),up=()=>{const d=de.dataset.theme;de.classList.toggle('fx-dark',d?d==='dark':mq.matches)};
+ up();mq.addEventListener&&mq.addEventListener('change',up);new MutationObserver(up).observe(de,{attributes:true,attributeFilter:['data-theme']});
+ const add=()=>{if(document.querySelector('.fx-bokeh'))return;let r=11;const R=()=>{r=(r*9301+49297)%233280;return r/233280};let h='';
+  for(let k=0;k<34;k++){const big=R()<.35,z=big?14+R()*22:3+R()*6,y=R(),x=y>.35&&y<.75?(R()<.5?R()*.3:.7+R()*.3):R();
+   h+=`<i class="${big?'soft':''}" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;width:${(z*2).toFixed(0)}px;height:${(z*2).toFixed(0)}px"></i>`}
+  const b=document.createElement('div');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');b.innerHTML=h;
+  const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
+  document.body.prepend(b);document.body.prepend(s1)};
+ document.body?add():addEventListener('DOMContentLoaded',add)})();
+
 </script>
 
 </body>
