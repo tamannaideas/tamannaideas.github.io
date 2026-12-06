@@ -1528,7 +1528,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612060503',LOADING={};
+const LANGV='202612060509',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2276,7 +2276,7 @@ function composeHTML(){
  <label class="fld">${T('fDesc')}<textarea id="c-desc" name="desc" rows="4" maxlength="2000" placeholder="${T('fDescPh')}">${esc(d.desc)}</textarea></label><p class="muted" style="font-size:12.5px;line-height:1.6;margin-top:-4px">💡 ${T('descTip')}</p>
  <label class="fld diff-f" id="diffF" hidden>${T('diffL')}<textarea id="c-diff" name="diff" rows="2" maxlength="400" placeholder="${T('diffPh')}">${esc(d.diff||'')}</textarea></label>
  <div class="row">${(d.imgs||[]).length<MAX_IMGS?`<label class="upl">${I.img}<span>${T('fImg')}</span><input type="file" id="c-img" accept="image/*" multiple></label>`:''}${(d.imgs||[]).map((u,k)=>`<div class="prev"><img src="${u}" alt=""><button type="button" data-act="img-clear" data-k="${k}" aria-label="${T('cancel')}">×</button></div>`).join('')}</div>
- <fieldset class="who"><legend>${T('postAs')}</legend><label class="pill"><input type="radio" name="who" value="anon" id="w-anon" ${d.anon?'checked':''}><span>${T('anon')}</span></label><label class="pill"><input type="radio" name="who" value="user" id="w-user" ${d.anon?'':'checked'}><span>${T('username')}</span></label><input class="inp" id="c-name" name="name" placeholder="${T('unamePh')}" maxlength="24" value="${esc(S.me.name)}" ${d.anon?'hidden':''} style="flex:1;min-width:140px" aria-label="${T('username')}"></fieldset>
+ <fieldset class="who"><legend>${T('postAs')}</legend><label class="pill"><input type="radio" name="who" value="anon" id="w-anon" ${d.anon?'checked':''}><span>${T('anon')}</span></label><label class="pill"><input type="radio" name="who" value="user" id="w-user" ${d.anon?'':'checked'}><span>${T('username')}</span></label><input class="inp" id="c-name" name="name" placeholder="${T('unamePh')}" maxlength="24" value="${esc(S.me.name)}" ${d.anon?'hidden':''} style="flex:1;min-width:140px" aria-label="${T('username')}"></fieldset>${LIVE&&!OFFICIAL&&!savedAcct()?`<p class="muted" style="font-size:13px;margin:6px 0 0">${T('postLoginHint')} <a href="#" class="link" data-act="acct-open" data-v="login">${T('acctHave')}</a></p>`:''}
  <p class="err" id="c-err" hidden></p>
  <div class="row"><button class="btn pri">${T('publish')}</button><button type="button" class="btn ghost" data-act="compose-cancel">${T('cancel')}</button></div>
  <p class="open-note">${I.open}<span>${T('openNote')}</span></p></form>`;
@@ -3898,7 +3898,10 @@ async function acctSubmit(f){const save=f.dataset.mode==='save',err=$('#ac-err')
    langPing();if(f.nudge&&f.nudge.checked){NUDGE_KNOWN=sess.uid;await nudgeSet(true)}
   }else{
    const prevVotes=Object.assign({},S.me.votes),prevReacts=Object.assign({},S.me.reacts),keys=Object.values(S.me.keys||{}),old=sess&&sess.anon?Object.assign({},sess):null;
+   /* while still the temporary account, take a one-time ticket so everything it posted moves to the saved account */
+   const ticket=old?await rest('POST','rpc/make_merge_ticket',{}).catch(()=>null):null;
    keepSess(await authReq('token?grant_type=password',{email,password:pw}));
+   if(ticket)await rest('POST','rpc/use_merge_ticket',{p_ticket:ticket}).catch(()=>{});
    /* the temporary device account's own wishes/likes are removed after the merge, so nothing is counted twice */
    const dropOld=async()=>{if(!old||!old.uid||old.uid===sess.uid)return;const h={apikey:SB.key,Authorization:'Bearer '+old.at};for(const t of ['votes','reactions'])await fetch(`${SB.url}/rest/v1/${t}?user_id=eq.${old.uid}`,{method:'DELETE',headers:h}).catch(()=>{})};
    /* merge this device's activity into the account */
@@ -3994,6 +3997,7 @@ if(window.claude&&typeof window.claude.use==='function'){window.claude.use('samp
  de:['👤 Dein Name','Name speichern','Auch bei meinen früheren Ideen, Vorschlägen und Bewertungen ändern','Anonym gepostete Ideen bleiben anonym.','Dein Name wurde geändert ✓','Der Name braucht mindestens 2 Zeichen.'],
  vi:['👤 Tên của bạn','Lưu tên','Đổi cả trên các ý tưởng, góp ý và đánh giá trước đây của tôi','Các ý tưởng bạn đăng ẩn danh vẫn giữ ẩn danh.','Đã đổi tên của bạn ✓','Tên cần ít nhất 2 ký tự.'],
  id:['👤 Namamu','Simpan nama','Ubah juga di ide, saran, dan ulasanku sebelumnya','Ide yang kamu posting secara anonim tetap anonim.','Namamu sudah diganti ✓','Nama perlu minimal 2 karakter.']};
+ const PH={"ar": "عندك حساب محفوظ؟ ادخل عليه قبل النشر عشان تنحفظ الفكرة فيه مع أفكارك الثانية.", "en": "Already have a saved account? Sign in before posting so the idea is kept with your other ideas.", "nl": "Heb je al een opgeslagen account? Log in voordat je plaatst, zodat het idee bij je andere ideeën komt.", "zh": "已有保存的账户？发布前先登录，这样想法会和你的其他想法保存在一起。", "tr": "Kayıtlı bir hesabın var mı? Fikrin diğer fikirlerinle birlikte saklanması için paylaşmadan önce giriş yap.", "ru": "Уже есть сохранённый аккаунт? Войдите перед публикацией, чтобы идея хранилась вместе с другими вашими идеями.", "pl": "Masz już zapisane konto? Zaloguj się przed publikacją, aby pomysł trafił do Twoich pozostałych pomysłów.", "ur": "پہلے سے محفوظ اکاؤنٹ ہے؟ شائع کرنے سے پہلے لاگ ان کریں تاکہ آئیڈیا آپ کے باقی آئیڈیاز کے ساتھ محفوظ رہے۔", "hi": "पहले से सेव किया हुआ अकाउंट है? पोस्ट करने से पहले साइन इन करें ताकि आइडिया आपके बाकी आइडिया के साथ रहे।", "fil": "May naka-save ka nang account? Mag-sign in bago mag-post para kasama ang ideya sa iba mo pang ideya.", "es": "¿Ya tienes una cuenta guardada? Inicia sesión antes de publicar para que la idea quede con tus otras ideas.", "de": "Du hast schon ein gespeichertes Konto? Melde dich vor dem Posten an, damit die Idee bei deinen anderen Ideen bleibt.", "vi": "Đã có tài khoản đã lưu? Hãy đăng nhập trước khi đăng để ý tưởng được lưu cùng các ý tưởng khác của bạn.", "id": "Sudah punya akun tersimpan? Masuk dulu sebelum memposting agar idenya tersimpan bersama ide-idemu yang lain."};for(const [l,v] of Object.entries(PH))if(L[l])L[l].postLoginHint=v;
  const K=['nmT','nmSave','nmAll','nmNote','nmDone','nmShort'];
  for(const [l,v] of Object.entries(N))if(L[l])K.forEach((k,j)=>{L[l][k]=v[j]});
 })();
