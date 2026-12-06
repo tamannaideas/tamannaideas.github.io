@@ -1,7 +1,7 @@
 /* Tamanna app worker: lets the installed app open fast and still show the last page on a weak connection.
    Pages and language files: network first, saved copy as fallback. Icons and fonts: saved copy first.
    Never touches the database, sign-in or payment calls (other origins and non-GET requests pass straight through). */
-const V = 'tm-202612060509';
+const V = 'tm-202612070031';
 const SHELL = ['/', '/icons/icon-192.png', '/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
