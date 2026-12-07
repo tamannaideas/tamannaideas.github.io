@@ -1539,7 +1539,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070536',LOADING={};
+const LANGV='202612070543',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4075,8 +4075,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
   let sd=20261207;const R=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   /* phones (owner 2026-12-07: on the phone it looked «كثيرة مرة ومزعجة وقريبة مرة»): smaller discs (~1.9% of the width, min 7px),
      blur and glow scaled down with the disc, and fewer groups on a small screen. Desktop (>=768px wide) stays exactly as approved. */
-  const W=innerWidth,H=innerHeight,AR=H/W,base=Math.max(7,Math.min(28,W*(.019-.0035*Math.min(1,Math.max(0,(W-400)/1000))))),
-   KB=Math.min(1,Math.max(.5,base/24)),DENS=W<768?Math.max(.4,Math.min(1,W*H/1.14e6)):1,NG=Math.round(26*DENS),NS=Math.round(45*DENS),L=[];
+  const W=innerWidth,H=innerHeight,AR=H/W,base=Math.max(8.5,Math.min(28,W*(.021-.0055*Math.min(1,Math.max(0,(W-400)/1000))))),
+   KB=Math.min(1,Math.max(.5,base/24)),DENS=W<768?Math.max(.68,Math.min(1,W*H/1.14e6)):1,NG=Math.round(26*DENS),NS=Math.round(45*DENS),L=[];
   const dot=(x,y,d,o,c)=>{L.push([x,y,d,o,c||''])};
   const pts=[],dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*AR);
   for(let n=0;n<NG;n++){let best=null,bd=-1;for(let c=0;c<10;c++){const p=[R()*1.04-.02,R()*1.04-.02];const m=pts.length?Math.min(...pts.map(q=>dist(p,q))):1;if(m>bd){bd=m;best=p}}pts.push(best)}
@@ -4088,6 +4088,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     const x=cx+s[0]+u*Math.cos(ang)-v*Math.sin(ang),y=cy+(s[1]+u*Math.sin(ang)+v*Math.cos(ang))/AR*.9,w=R();
     if(w<.6)dot(x,y,d*(.9+R()*.2),.1+R()*.2,'f');else if(w<.88)dot(x,y,d*(.95+R()*.12),.28+R()*.27);else dot(x,y,d*(1+R()*.1),.7+R()*.2,'h')}}
   for(let k=0;k<NS;k++)dot(R(),R(),base*(.6+R()*.5),.08+R()*.18,R()<.85?'f':'');
+  /* phones only: a very few NEAR lights (owner 2026-12-07: «بعضهم قريب بس مرة قليل»): bigger, softer, dim */
+  if(W<768)for(let k=0;k<3;k++)dot(.08+R()*.84,.1+R()*.8,base*(2.3+R()*.9),.16+R()*.12,'n');
   /* colours: [stop, "r,g,b", alpha] = the CSS radial-gradient(closest-side, ...); dark = screen, light mode = only a deeper gold (multiply) */
   const PAL={d:{m:[[0,'255,236,205',.95],[.55,'255,222,168',.9],[.8,'255,208,140',.75],[.93,'255,200,125',.25],[1,'255,200,125',0]],
      h:[[0,'255,252,240',1],[.45,'255,244,220',1],[.75,'255,224,170',.95],[.92,'255,205,135',.4],[1,'255,205,135',0]],
@@ -4095,7 +4097,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
    l:{m:[[0,'214,158,72',.8],[.55,'205,145,55',.78],[.8,'190,128,40',.7],[.93,'190,128,40',.22],[1,'190,128,40',0]],
      h:[[0,'200,135,40',.95],[.45,'196,130,38',.95],[.75,'185,120,32',.9],[.92,'185,120,32',.35],[1,'185,120,32',0]],
      z:[[0,'200,140,55',.14],[.6,'200,140,55',.06],[1,'200,140,55',0]],g:'rgba(190,130,45,.22)',op:'multiply'}};
-  const BLUR={'':1.4,f:2.2,h:1,z:24};   /* = the CSS filter:blur() of each kind (a Gaussian with that standard deviation) */
+  const BLUR={'':1.4,f:2.2,h:1,z:24,n:5};   /* = the CSS filter:blur() of each kind (a Gaussian with that standard deviation) */
   /* Gaussian blur of an RGBA sprite: three box blurs per axis (premultiplied, so edges stay clean) */
   const gblur=(cv,s)=>{if(s<.3)return;const w=cv.width,h=cv.height,cx=cv.getContext('2d',{willReadFrequently:true}),im=cx.getImageData(0,0,w,h),d=im.data,n=w*h;
    const A=new Float32Array(n*4);for(let i=0;i<n;i++){const a=d[i*4+3]/255;A[i*4]=d[i*4]*a;A[i*4+1]=d[i*4+1]*a;A[i*4+2]=d[i*4+2]*a;A[i*4+3]=a*255}
