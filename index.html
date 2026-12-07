@@ -1543,7 +1543,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070417',LOADING={};
+const LANGV='202612070421',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4067,12 +4067,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 (()=>{const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),up=()=>{const d=de.dataset.theme;de.classList.toggle('fx-dark',d?d==='dark':mq.matches)};
  up();mq.addEventListener&&mq.addEventListener('change',up);new MutationObserver(up).observe(de,{attributes:true,attributeFilter:['data-theme']});
  const add=()=>{if(document.querySelector('.fx-bokeh'))return;let r=11;const R=()=>{r=(r*9301+49297)%233280;return r/233280};let h='';
-  /* groups like out-of-focus lights: two big groups at shoulder height on the sides, two small ones, plus a few faint strays; small sharp discs + big soft near ones */
+  /* bokeh over the WHOLE page (owner 2026-12-07): a 6x5 grid of cells, each with a small group (2-4 discs) at a random spot inside it, some with a big soft near disc; natural, no empty areas */
   const dot=(x,y,z,o,c)=>{h+=`<i${c?' class="soft"':''} style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;width:${(z*2).toFixed(0)}px;height:${(z*2).toFixed(0)}px;opacity:${o.toFixed(2)}"></i>`};
-  [[.08,.55,.07,.13],[.92,.47,.07,.13],[.2,.2,.06,.06],[.83,.86,.07,.06]].forEach(([cx,cy,sx,sy],ci)=>{const n=ci<2?18:7,nb=ci<2?5:2;
-   for(let k=0;k<n;k++)dot(cx+(R()-.5)*2*sx,cy+(R()-.5)*2*sy,2.5+R()*R()*8,.45+R()*.55);
-   for(let k=0;k<nb;k++)dot(cx+(R()-.5)*2.4*sx,cy+(R()-.5)*2.4*sy,15+R()*22,.08+R()*.17,1)});
-  for(let k=0;k<7;k++)dot(R(),R(),2+R()*2.5,.2+R()*.25);
+  for(let gy=0;gy<5;gy++)for(let gx=0;gx<6;gx++){const cx=(gx+.15+R()*.7)/6,cy=(gy+.15+R()*.7)/5,n=2+Math.floor(R()*3);
+   for(let k=0;k<n;k++)dot(cx+(R()-.5)*.07,cy+(R()-.5)*.09,2.5+R()*R()*7,.35+R()*.6);
+   if(R()<.45)dot(cx+(R()-.5)*.1,cy+(R()-.5)*.12,15+R()*22,.07+R()*.15,1)}
   const b=document.createElement('div');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');b.innerHTML=h;
   const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
   document.body.prepend(b);document.body.prepend(s1)};
