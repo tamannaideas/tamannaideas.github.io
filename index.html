@@ -1218,18 +1218,9 @@ html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(178,200,2
 .fx-smoke{position:fixed;inset:-10%;z-index:-1;pointer-events:none;transform:translateZ(0);opacity:.5;background:var(--smk-d) 0 0/2400px 2400px no-repeat,var(--smk-d) -600px -300px/3000px 3000px no-repeat}
 :root:not(.fx-dark) .fx-smoke{opacity:.6;background:var(--smk-l) 0 0/2400px 2400px no-repeat,var(--smk-l) -600px -300px/3000px 3000px no-repeat}
 /* Bokeh lights: the glow is part of the gradient itself (no blur filter, no shadow), so they cost almost nothing to draw */
-.fx-bokeh{position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0)}
-/* Real distant-lights bokeh (owner 2026-12-07, from the owner's reference photos; design-identity.md point 1):
-   lights a little far behind the subject, out of focus with a pro lens. Each group = one depth = one disc size.
-   z = warm haze glow behind a group; f = far, dim discs melting into the haze; plain = mid; h = few bright ones with a near-white hot core and light spilling out. Overlaps brighten (screen). */
-.fx-bokeh i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;filter:blur(1.4px);background:radial-gradient(closest-side,rgba(255,236,205,.95) 0,rgba(255,222,168,.9) 55%,rgba(255,208,140,.75) 80%,rgba(255,200,125,.25) 93%,rgba(255,200,125,0) 100%)}
-.fx-bokeh i.h{filter:blur(1px);box-shadow:0 0 14px 4px rgba(255,196,115,.28);background:radial-gradient(closest-side,rgba(255,252,240,1) 0,rgba(255,244,220,1) 45%,rgba(255,224,170,.95) 75%,rgba(255,205,135,.4) 92%,rgba(255,205,135,0) 100%)}
-.fx-bokeh i.f{filter:blur(2.2px)}
-.fx-bokeh i.z{filter:blur(24px);background:radial-gradient(closest-side,rgba(255,188,105,.18) 0,rgba(255,188,105,.08) 60%,rgba(255,188,105,0) 100%)}
-/* light mode (owner rule 2026-12-07): same shape, sizes, blur, depth and spread; ONLY the colour changes to a deeper gold (multiply) so it shows on light */
-:root:not(.fx-dark) .fx-bokeh i{mix-blend-mode:multiply;background:radial-gradient(closest-side,rgba(214,158,72,.8) 0,rgba(205,145,55,.78) 55%,rgba(190,128,40,.7) 80%,rgba(190,128,40,.22) 93%,rgba(190,128,40,0) 100%)}
-:root:not(.fx-dark) .fx-bokeh i.h{box-shadow:0 0 14px 4px rgba(190,130,45,.22);background:radial-gradient(closest-side,rgba(200,135,40,.95) 0,rgba(196,130,38,.95) 45%,rgba(185,120,32,.9) 75%,rgba(185,120,32,.35) 92%,rgba(185,120,32,0) 100%)}
-:root:not(.fx-dark) .fx-bokeh i.z{background:radial-gradient(closest-side,rgba(200,140,55,.14) 0,rgba(200,140,55,.06) 60%,rgba(200,140,55,0) 100%)}
+.fx-bokeh{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;transform:translateZ(0);mix-blend-mode:screen}
+/* Approved bokeh (owner 2026-12-07): ONE canvas drawn once by JS (see the Ember look script; colours there). Dark = screen, light mode = multiply (only the colour changes) */
+:root:not(.fx-dark) .fx-bokeh{mix-blend-mode:multiply}
 </style>
 
 <!-- Liquid glass: the page behind is magnified a little and stretched toward the rim like a lens (refraction), and red/green/blue bend by slightly different amounts (chromatic aberration), like real glass. Chromium browsers only; others keep the plain glass. -->
@@ -1548,7 +1539,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070440',LOADING={};
+const LANGV='202612070531',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4071,16 +4062,19 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 /* Ember look: smoke and bokeh layers behind everything, plus a class that says whether the page is dark (light mode tints them differently) */
 (()=>{const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),up=()=>{const d=de.dataset.theme;de.classList.toggle('fx-dark',d?d==='dark':mq.matches)};
  up();mq.addEventListener&&mq.addEventListener('change',up);new MutationObserver(up).observe(de,{attributes:true,attributeFilter:['data-theme']});
- const add=()=>{if(document.querySelector('.fx-bokeh'))return;let h='';
-  /* APPROVED bokeh layout (owner 2026-12-07: «ابغاها كذا بالضبط»; reference: ~/.claude/bokeh-reference.md).
-     Good random numbers (mulberry32, fixed seed) - a weak generator lines the lights up on parallel lines.
-     26 group centres by best-candidate sampling (even cover, no grid look); each group a random kind:
-     big (14-23 lights), small (5-9) or loose (1-3), a tilted ellipse, sometimes two sub-clumps; one disc size per group (one depth).
-     Lights: 60% far/dim (f), 28% mid, 12% bright hot core (h); haze glow (z) behind bigger groups; 45 lone far lights fill any gap.
-     Disc size ~1.55% of the screen width (the approved distance). */
+ const add=()=>{if(document.querySelector('.fx-bokeh'))return;
+  /* APPROVED bokeh (owner 2026-12-07: «ابغاها كذا بالضبط»; reference: ~/.claude/bokeh-reference.md).
+     Layout: good random numbers (mulberry32, fixed seed; a weak generator lines the lights up), 26 group centres by
+     best-candidate sampling (even cover, no grid look); each group a random kind: big (14-23 lights), small (5-9) or
+     loose (1-3), a tilted ellipse, sometimes two sub-clumps; one disc size per group (one depth).
+     Lights: 60% far/dim (f), 28% mid, 12% bright hot core (h); haze glow (z) behind bigger groups; 45 lone far lights.
+     Disc size ~1.55% of the screen width (the approved distance).
+     DRAWN ONCE INTO ONE <canvas> (owner 2026-12-07: cards vanished on fast phone scrolls when the ~280 lights were
+     separate blurred, blended elements behind the glass). Each light is the same gradient + the same Gaussian blur
+     (and glow) the CSS version had, made as a small sprite, then stacked with the same blend. */
   let sd=20261207;const R=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const W=innerWidth,H=innerHeight,AR=H/W,base=Math.max(11,Math.min(28,W*.0155));
-  const dot=(x,y,d,o,c)=>{h+=`<i${c?` class="${c}"`:''} style="left:${(x*100).toFixed(2)}%;top:${(y*100).toFixed(2)}%;width:${d.toFixed(0)}px;height:${d.toFixed(0)}px;opacity:${o.toFixed(2)}"></i>`};
+  const W=innerWidth,H=innerHeight,AR=H/W,base=Math.max(11,Math.min(28,W*.0155)),L=[];
+  const dot=(x,y,d,o,c)=>{L.push([x,y,d,o,c||''])};
   const pts=[],dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*AR);
   for(let n=0;n<26;n++){let best=null,bd=-1;for(let c=0;c<10;c++){const p=[R()*1.04-.02,R()*1.04-.02];const m=pts.length?Math.min(...pts.map(q=>dist(p,q))):1;if(m>bd){bd=m;best=p}}pts.push(best)}
   for(const[cx,cy]of pts){const kind=R(),d=base*(.7+R()*.6),ang=R()*3.14,el=.4+R()*.6,sp=(kind<.35?.07:kind<.75?.04:.02)*(.8+R()*.5);
@@ -4091,9 +4085,46 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     const x=cx+s[0]+u*Math.cos(ang)-v*Math.sin(ang),y=cy+(s[1]+u*Math.sin(ang)+v*Math.cos(ang))/AR*.9,w=R();
     if(w<.6)dot(x,y,d*(.9+R()*.2),.1+R()*.2,'f');else if(w<.88)dot(x,y,d*(.95+R()*.12),.28+R()*.27);else dot(x,y,d*(1+R()*.1),.7+R()*.2,'h')}}
   for(let k=0;k<45;k++)dot(R(),R(),base*(.6+R()*.5),.08+R()*.18,R()<.85?'f':'');
-  const b=document.createElement('div');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');b.innerHTML=h;
+  /* colours: [stop, "r,g,b", alpha] = the CSS radial-gradient(closest-side, ...); dark = screen, light mode = only a deeper gold (multiply) */
+  const PAL={d:{m:[[0,'255,236,205',.95],[.55,'255,222,168',.9],[.8,'255,208,140',.75],[.93,'255,200,125',.25],[1,'255,200,125',0]],
+     h:[[0,'255,252,240',1],[.45,'255,244,220',1],[.75,'255,224,170',.95],[.92,'255,205,135',.4],[1,'255,205,135',0]],
+     z:[[0,'255,188,105',.18],[.6,'255,188,105',.08],[1,'255,188,105',0]],g:'rgba(255,196,115,.28)',op:'screen'},
+   l:{m:[[0,'214,158,72',.8],[.55,'205,145,55',.78],[.8,'190,128,40',.7],[.93,'190,128,40',.22],[1,'190,128,40',0]],
+     h:[[0,'200,135,40',.95],[.45,'196,130,38',.95],[.75,'185,120,32',.9],[.92,'185,120,32',.35],[1,'185,120,32',0]],
+     z:[[0,'200,140,55',.14],[.6,'200,140,55',.06],[1,'200,140,55',0]],g:'rgba(190,130,45,.22)',op:'multiply'}};
+  const BLUR={'':1.4,f:2.2,h:1,z:24};   /* = the CSS filter:blur() of each kind (a Gaussian with that standard deviation) */
+  /* Gaussian blur of an RGBA sprite: three box blurs per axis (premultiplied, so edges stay clean) */
+  const gblur=(cv,s)=>{if(s<.3)return;const w=cv.width,h=cv.height,cx=cv.getContext('2d',{willReadFrequently:true}),im=cx.getImageData(0,0,w,h),d=im.data,n=w*h;
+   const A=new Float32Array(n*4);for(let i=0;i<n;i++){const a=d[i*4+3]/255;A[i*4]=d[i*4]*a;A[i*4+1]=d[i*4+1]*a;A[i*4+2]=d[i*4+2]*a;A[i*4+3]=a*255}
+   const wi=Math.sqrt(12*s*s/3+1);let wl=Math.floor(wi);if(wl%2==0)wl--;const m=Math.round((12*s*s-3*wl*wl-12*wl-9)/(-4*wl-4));
+   const B=new Float32Array(n*4);
+   const pass=(src,dst,r,horiz)=>{const len=horiz?w:h,lines=horiz?h:w,st=horiz?4:w*4,ln=horiz?w*4:4,iv=1/(r+r+1);
+    for(let l=0;l<lines;l++)for(let c=0;c<4;c++){const o=l*ln+c;let acc=0;for(let k=-r;k<=r;k++){const j=Math.min(len-1,Math.max(0,k));acc+=src[o+j*st]}
+     for(let i=0;i<len;i++){dst[o+i*st]=acc*iv;const a=Math.min(len-1,i+r+1),b=Math.max(0,i-r);acc+=src[o+a*st]-src[o+b*st]}}};
+   for(let p=0;p<3;p++){const r=((p<m?wl:wl+2)-1)>>1;pass(A,B,r,true);pass(B,A,r,false)}
+   for(let i=0;i<n;i++){const a=A[i*4+3];d[i*4+3]=a;if(a>0){const k=255/a;d[i*4]=A[i*4]*k;d[i*4+1]=A[i*4+1]*k;d[i*4+2]=A[i*4+2]*k}}
+   cx.putImageData(im,0,0)};
+  const b=document.createElement('canvas');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');
+  const draw=()=>{const r=b.getBoundingClientRect(),cw=r.width||innerWidth,ch=r.height||innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+   b.width=Math.round(cw*dpr);b.height=Math.round(ch*dpr);
+   const cache={},g=b.getContext('2d'),P=de.classList.contains('fx-dark')?PAL.d:PAL.l;g.clearRect(0,0,b.width,b.height);g.globalCompositeOperation=P.op;
+   for(const[x0,y0,d,o,c]of L){
+    const q=c==='z'?.25:dpr,rad=Math.round(d*q)/2,bl=BLUR[c]*q,glow=c==='h'?(4+3*7)*q:0,pad=Math.ceil(bl*3+glow+2),S=Math.ceil(rad*2)+pad*2,
+     key=c+rad;let sp=cache[key];if(!sp){sp=cache[key]=document.createElement('canvas');sp.width=sp.height=S;const s=sp.getContext('2d',{willReadFrequently:true}),m=S/2;
+    if(c==='h'){/* box-shadow: 0 0 14px 4px, outside the disc only */s.save();s.filter='none';s.fillStyle=P.g;s.beginPath();s.arc(m,m,rad+4*q,0,6.2832);s.fill();s.restore();gblur(sp,7*q);
+     s.globalCompositeOperation='destination-out';s.beginPath();s.arc(m,m,rad,0,6.2832);s.fill();s.globalCompositeOperation='source-over'}
+    const gr=s.createRadialGradient(m,m,0,m,m,rad);for(const[t,col,a]of(c==='h'?P.h:c==='z'?P.z:P.m))gr.addColorStop(t,`rgba(${col},${a})`);
+    s.fillStyle=gr;s.beginPath();s.arc(m,m,rad,0,6.2832);s.fill();
+    gblur(sp,bl)}
+    g.globalAlpha=o;const X=x0*cw*dpr,Y=y0*ch*dpr,DS=S/q*dpr;g.drawImage(sp,X-DS/2,Y-DS/2,DS,DS)}
+   g.globalAlpha=1};
+
   const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
-  document.body.prepend(b);document.body.prepend(s1)};
+  document.body.prepend(b);document.body.prepend(s1);
+  let lastW=innerWidth,lastDark=de.classList.contains('fx-dark');const later=f=>(window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):setTimeout(f,60));
+  later(draw);
+  new MutationObserver(()=>{const dk=de.classList.contains('fx-dark');if(dk!==lastDark){lastDark=dk;later(draw)}}).observe(de,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;clearTimeout(add.t);add.t=setTimeout(draw,250)}})};
  document.body?add():addEventListener('DOMContentLoaded',add)})();
 
 </script>
