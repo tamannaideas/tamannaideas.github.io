@@ -1219,9 +1219,11 @@ html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(178,200,2
 :root:not(.fx-dark) .fx-smoke{opacity:.6;background:var(--smk-l) 0 0/2400px 2400px no-repeat,var(--smk-l) -600px -300px/3000px 3000px no-repeat}
 /* Bokeh lights: the glow is part of the gradient itself (no blur filter, no shadow), so they cost almost nothing to draw */
 .fx-bokeh{position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0)}
-.fx-bokeh i{position:absolute;border-radius:50%;transform:translate(-25%,-25%);background:radial-gradient(circle,rgba(255,240,212,.95) 0,rgba(240,210,160,.8) 18%,rgba(220,186,130,.28) 32%,rgba(220,186,130,.08) 44%,transparent 50%)}
-.fx-bokeh i.soft{background:radial-gradient(circle,rgba(250,228,190,.5) 0,rgba(236,206,155,.32) 24%,rgba(225,192,140,.1) 38%,transparent 50%)}
-:root:not(.fx-dark) .fx-bokeh i{background:radial-gradient(circle,rgba(225,188,115,.9) 0,rgba(200,162,85,.55) 20%,rgba(190,152,72,.16) 32%,transparent 46%)}
+/* Real-lens bokeh (owner 2026-12-07, design-identity.md point 1): flat discs with a soft edge and a faint brighter rim, never a bright centre that fades out; groups at two depths; overlaps brighten (screen) */
+.fx-bokeh i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;box-shadow:0 0 6px rgba(255,205,135,.35);background:radial-gradient(closest-side,rgba(255,221,165,.9) 0,rgba(255,218,160,.86) 70%,rgba(255,238,205,1) 82%,rgba(255,214,150,.45) 92%,rgba(255,214,150,0) 100%)}
+.fx-bokeh i.soft{box-shadow:none;filter:blur(1.5px);background:radial-gradient(closest-side,rgba(250,212,150,.6) 0,rgba(250,212,150,.56) 76%,rgba(255,228,185,.7) 86%,rgba(250,212,150,0) 100%)}
+:root:not(.fx-dark) .fx-bokeh i{mix-blend-mode:normal;box-shadow:none;background:radial-gradient(closest-side,rgba(205,165,90,.55) 0,rgba(205,165,90,.5) 72%,rgba(190,148,70,.7) 84%,rgba(190,148,70,0) 100%)}
+:root:not(.fx-dark) .fx-bokeh i.soft{background:radial-gradient(closest-side,rgba(205,165,90,.3) 0,rgba(205,165,90,.28) 78%,rgba(190,148,70,0) 100%)}
 </style>
 
 <!-- Liquid glass: the page behind is magnified a little and stretched toward the rim like a lens (refraction), and red/green/blue bend by slightly different amounts (chromatic aberration), like real glass. Chromium browsers only; others keep the plain glass. -->
@@ -1540,7 +1542,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070337',LOADING={};
+const LANGV='202612070415',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4064,8 +4066,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
 (()=>{const de=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),up=()=>{const d=de.dataset.theme;de.classList.toggle('fx-dark',d?d==='dark':mq.matches)};
  up();mq.addEventListener&&mq.addEventListener('change',up);new MutationObserver(up).observe(de,{attributes:true,attributeFilter:['data-theme']});
  const add=()=>{if(document.querySelector('.fx-bokeh'))return;let r=11;const R=()=>{r=(r*9301+49297)%233280;return r/233280};let h='';
-  for(let k=0;k<34;k++){const big=R()<.35,z=big?14+R()*22:3+R()*6,y=R(),x=y>.35&&y<.75?(R()<.5?R()*.3:.7+R()*.3):R();
-   h+=`<i class="${big?'soft':''}" style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;width:${(z*2).toFixed(0)}px;height:${(z*2).toFixed(0)}px"></i>`}
+  /* groups like out-of-focus lights: two big groups at shoulder height on the sides, two small ones, plus a few faint strays; small sharp discs + big soft near ones */
+  const dot=(x,y,z,o,c)=>{h+=`<i${c?' class="soft"':''} style="left:${(x*100).toFixed(1)}%;top:${(y*100).toFixed(1)}%;width:${(z*2).toFixed(0)}px;height:${(z*2).toFixed(0)}px;opacity:${o.toFixed(2)}"></i>`};
+  [[.08,.55,.07,.13],[.92,.47,.07,.13],[.2,.2,.06,.06],[.83,.86,.07,.06]].forEach(([cx,cy,sx,sy],ci)=>{const n=ci<2?18:7,nb=ci<2?5:2;
+   for(let k=0;k<n;k++)dot(cx+(R()-.5)*2*sx,cy+(R()-.5)*2*sy,2.5+R()*R()*8,.45+R()*.55);
+   for(let k=0;k<nb;k++)dot(cx+(R()-.5)*2.4*sx,cy+(R()-.5)*2.4*sy,15+R()*22,.08+R()*.17,1)});
+  for(let k=0;k<7;k++)dot(R(),R(),2+R()*2.5,.2+R()*.25);
   const b=document.createElement('div');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');b.innerHTML=h;
   const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
   document.body.prepend(b);document.body.prepend(s1)};
