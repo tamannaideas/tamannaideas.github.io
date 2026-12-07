@@ -1539,7 +1539,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070543',LOADING={};
+const LANGV='202612070546',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4088,8 +4088,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     const x=cx+s[0]+u*Math.cos(ang)-v*Math.sin(ang),y=cy+(s[1]+u*Math.sin(ang)+v*Math.cos(ang))/AR*.9,w=R();
     if(w<.6)dot(x,y,d*(.9+R()*.2),.1+R()*.2,'f');else if(w<.88)dot(x,y,d*(.95+R()*.12),.28+R()*.27);else dot(x,y,d*(1+R()*.1),.7+R()*.2,'h')}}
   for(let k=0;k<NS;k++)dot(R(),R(),base*(.6+R()*.5),.08+R()*.18,R()<.85?'f':'');
-  /* phones only: a very few NEAR lights (owner 2026-12-07: «بعضهم قريب بس مرة قليل»): bigger, softer, dim */
-  if(W<768)for(let k=0;k<3;k++)dot(.08+R()*.84,.1+R()*.8,base*(2.3+R()*.9),.16+R()*.12,'n');
+  /* phones only: a few NEAR lights, bigger and softer: 6 dim + 3 a bit stronger (owner 2026-12-07) */
+  if(W<768)for(let k=0;k<9;k++)dot(.06+R()*.88,.06+R()*.88,base*(2.3+R()*.9),k<6?.14+R()*.1:.34+R()*.12,'n');
   /* colours: [stop, "r,g,b", alpha] = the CSS radial-gradient(closest-side, ...); dark = screen, light mode = only a deeper gold (multiply) */
   const PAL={d:{m:[[0,'255,236,205',.95],[.55,'255,222,168',.9],[.8,'255,208,140',.75],[.93,'255,200,125',.25],[1,'255,200,125',0]],
      h:[[0,'255,252,240',1],[.45,'255,244,220',1],[.75,'255,224,170',.95],[.92,'255,205,135',.4],[1,'255,205,135',0]],
