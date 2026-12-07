@@ -1539,7 +1539,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070531',LOADING={};
+const LANGV='202612070536',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4073,10 +4073,13 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
      separate blurred, blended elements behind the glass). Each light is the same gradient + the same Gaussian blur
      (and glow) the CSS version had, made as a small sprite, then stacked with the same blend. */
   let sd=20261207;const R=()=>{sd|=0;sd=sd+0x6D2B79F5|0;let t=Math.imul(sd^sd>>>15,1|sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-  const W=innerWidth,H=innerHeight,AR=H/W,base=Math.max(11,Math.min(28,W*.0155)),L=[];
+  /* phones (owner 2026-12-07: on the phone it looked «كثيرة مرة ومزعجة وقريبة مرة»): smaller discs (~1.9% of the width, min 7px),
+     blur and glow scaled down with the disc, and fewer groups on a small screen. Desktop (>=768px wide) stays exactly as approved. */
+  const W=innerWidth,H=innerHeight,AR=H/W,base=Math.max(7,Math.min(28,W*(.019-.0035*Math.min(1,Math.max(0,(W-400)/1000))))),
+   KB=Math.min(1,Math.max(.5,base/24)),DENS=W<768?Math.max(.4,Math.min(1,W*H/1.14e6)):1,NG=Math.round(26*DENS),NS=Math.round(45*DENS),L=[];
   const dot=(x,y,d,o,c)=>{L.push([x,y,d,o,c||''])};
   const pts=[],dist=(a,b)=>Math.hypot(a[0]-b[0],(a[1]-b[1])*AR);
-  for(let n=0;n<26;n++){let best=null,bd=-1;for(let c=0;c<10;c++){const p=[R()*1.04-.02,R()*1.04-.02];const m=pts.length?Math.min(...pts.map(q=>dist(p,q))):1;if(m>bd){bd=m;best=p}}pts.push(best)}
+  for(let n=0;n<NG;n++){let best=null,bd=-1;for(let c=0;c<10;c++){const p=[R()*1.04-.02,R()*1.04-.02];const m=pts.length?Math.min(...pts.map(q=>dist(p,q))):1;if(m>bd){bd=m;best=p}}pts.push(best)}
   for(const[cx,cy]of pts){const kind=R(),d=base*(.7+R()*.6),ang=R()*3.14,el=.4+R()*.6,sp=(kind<.35?.07:kind<.75?.04:.02)*(.8+R()*.5);
    const n=kind<.35?14+Math.floor(R()*10):kind<.75?5+Math.floor(R()*5):1+Math.floor(R()*3);
    const subs=[[0,0]];if(n>6&&R()<.7)subs.push([(R()-.5)*sp*2,(R()-.5)*sp*2]);
@@ -4084,7 +4087,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
    for(let k=0;k<n;k++){const s=subs[k%subs.length],a=R()*6.283,q=Math.sqrt(R()),u=Math.cos(a)*q*sp,v=Math.sin(a)*q*sp*el;
     const x=cx+s[0]+u*Math.cos(ang)-v*Math.sin(ang),y=cy+(s[1]+u*Math.sin(ang)+v*Math.cos(ang))/AR*.9,w=R();
     if(w<.6)dot(x,y,d*(.9+R()*.2),.1+R()*.2,'f');else if(w<.88)dot(x,y,d*(.95+R()*.12),.28+R()*.27);else dot(x,y,d*(1+R()*.1),.7+R()*.2,'h')}}
-  for(let k=0;k<45;k++)dot(R(),R(),base*(.6+R()*.5),.08+R()*.18,R()<.85?'f':'');
+  for(let k=0;k<NS;k++)dot(R(),R(),base*(.6+R()*.5),.08+R()*.18,R()<.85?'f':'');
   /* colours: [stop, "r,g,b", alpha] = the CSS radial-gradient(closest-side, ...); dark = screen, light mode = only a deeper gold (multiply) */
   const PAL={d:{m:[[0,'255,236,205',.95],[.55,'255,222,168',.9],[.8,'255,208,140',.75],[.93,'255,200,125',.25],[1,'255,200,125',0]],
      h:[[0,'255,252,240',1],[.45,'255,244,220',1],[.75,'255,224,170',.95],[.92,'255,205,135',.4],[1,'255,205,135',0]],
@@ -4109,9 +4112,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
    b.width=Math.round(cw*dpr);b.height=Math.round(ch*dpr);
    const cache={},g=b.getContext('2d'),P=de.classList.contains('fx-dark')?PAL.d:PAL.l;g.clearRect(0,0,b.width,b.height);g.globalCompositeOperation=P.op;
    for(const[x0,y0,d,o,c]of L){
-    const q=c==='z'?.25:dpr,rad=Math.round(d*q)/2,bl=BLUR[c]*q,glow=c==='h'?(4+3*7)*q:0,pad=Math.ceil(bl*3+glow+2),S=Math.ceil(rad*2)+pad*2,
+    const q=c==='z'?.25:dpr,rad=Math.round(d*q)/2,bl=BLUR[c]*q*KB,glow=c==='h'?(4+3*7)*q*KB:0,pad=Math.ceil(bl*3+glow+2),S=Math.ceil(rad*2)+pad*2,
      key=c+rad;let sp=cache[key];if(!sp){sp=cache[key]=document.createElement('canvas');sp.width=sp.height=S;const s=sp.getContext('2d',{willReadFrequently:true}),m=S/2;
-    if(c==='h'){/* box-shadow: 0 0 14px 4px, outside the disc only */s.save();s.filter='none';s.fillStyle=P.g;s.beginPath();s.arc(m,m,rad+4*q,0,6.2832);s.fill();s.restore();gblur(sp,7*q);
+    if(c==='h'){/* box-shadow: 0 0 14px 4px, outside the disc only */s.save();s.filter='none';s.fillStyle=P.g;s.beginPath();s.arc(m,m,rad+4*q*KB,0,6.2832);s.fill();s.restore();gblur(sp,7*q*KB);
      s.globalCompositeOperation='destination-out';s.beginPath();s.arc(m,m,rad,0,6.2832);s.fill();s.globalCompositeOperation='source-over'}
     const gr=s.createRadialGradient(m,m,0,m,m,rad);for(const[t,col,a]of(c==='h'?P.h:c==='z'?P.z:P.m))gr.addColorStop(t,`rgba(${col},${a})`);
     s.fillStyle=gr;s.beginPath();s.arc(m,m,rad,0,6.2832);s.fill();
