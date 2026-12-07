@@ -1539,7 +1539,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070555',LOADING={};
+const LANGV='202612070601',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4122,6 +4122,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     s.fillStyle=gr;s.beginPath();s.arc(m,m,rad,0,6.2832);s.fill();
     gblur(sp,bl)}
     g.globalAlpha=o;const X=x0*cw*dpr,Y=y0*ch*dpr,DS=S/q*dpr;g.drawImage(sp,X-DS/2,Y-DS/2,DS,DS)}
+   /* Colour glints (owner 2026-12-07: «لمعات الالوان ... ليه شلتها»): in Chrome the lens glass splits the lights into soft
+      red/green/blue glints. Safari (every iPhone) and Firefox have no lens glass, so draw the same kind of glints here. Dark mode only. */
+   if(P.op==='screen'&&!de.classList.contains('lg')){let gs=7;const GR=()=>{gs=gs*16807%2147483647;return gs/2147483647},HUE=['255,60,60','60,255,120','80,130,255'];
+    for(const[x0,y0,d,o,c]of L){if(!(c==='h'||(c==='n'&&o>.3))||GR()>.55)continue;
+     const X=x0*cw*dpr,Y=y0*ch*dpr,dd=d*dpr*(c==='n'?.9:1.6),a=GR()*6.283,sep=dd*.55,ux=Math.cos(a)*sep,uy=Math.sin(a)*sep;
+     for(let j=0;j<3;j++){const gx=X+ux*(j-1),gy=Y+uy*(j-1),gr=g.createRadialGradient(gx,gy,0,gx,gy,dd);
+      gr.addColorStop(0,`rgba(${HUE[j]},${(.16+GR()*.1)*Math.min(1,o+.3)})`);gr.addColorStop(1,`rgba(${HUE[j]},0)`);
+      g.globalAlpha=1;g.fillStyle=gr;g.beginPath();g.arc(gx,gy,dd,0,6.2832);g.fill()}}}
    g.globalAlpha=1};
 
   const s1=document.createElement('div');s1.className='fx-smoke';s1.setAttribute('aria-hidden','true');
