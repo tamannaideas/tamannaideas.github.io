@@ -1223,8 +1223,9 @@ html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(178,200,2
 /* + professional lens blur (shallow depth of field): melting edges, more blur on the big near discs, soft halo */
 .fx-bokeh i{position:absolute;border-radius:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;filter:blur(1px);box-shadow:0 0 10px 2px rgba(255,205,135,.28);background:radial-gradient(closest-side,rgba(255,221,165,.92) 0,rgba(255,218,160,.88) 62%,rgba(255,232,195,.9) 74%,rgba(255,214,150,.35) 88%,rgba(255,214,150,0) 100%)}
 .fx-bokeh i.soft{box-shadow:none;filter:blur(5px);background:radial-gradient(closest-side,rgba(250,212,150,.6) 0,rgba(250,212,150,.56) 76%,rgba(255,228,185,.7) 86%,rgba(250,212,150,0) 100%)}
-:root:not(.fx-dark) .fx-bokeh i{mix-blend-mode:normal;box-shadow:none;background:radial-gradient(closest-side,rgba(205,165,90,.55) 0,rgba(205,165,90,.5) 72%,rgba(190,148,70,.7) 84%,rgba(190,148,70,0) 100%)}
-:root:not(.fx-dark) .fx-bokeh i.soft{background:radial-gradient(closest-side,rgba(205,165,90,.3) 0,rgba(205,165,90,.28) 78%,rgba(190,148,70,0) 100%)}
+/* light mode (owner 2026-12-07): same shape/blur/halo/spread, only a deeper gold so it shows on light */
+:root:not(.fx-dark) .fx-bokeh i{mix-blend-mode:multiply;box-shadow:0 0 10px 2px rgba(190,130,45,.22);background:radial-gradient(closest-side,rgba(205,145,55,.75) 0,rgba(205,145,55,.7) 62%,rgba(185,122,35,.8) 74%,rgba(205,145,55,.3) 88%,rgba(205,145,55,0) 100%)}
+:root:not(.fx-dark) .fx-bokeh i.soft{box-shadow:none;background:radial-gradient(closest-side,rgba(210,155,70,.55) 0,rgba(210,155,70,.5) 76%,rgba(195,135,50,.55) 86%,rgba(210,155,70,0) 100%)}
 </style>
 
 <!-- Liquid glass: the page behind is magnified a little and stretched toward the rim like a lens (refraction), and red/green/blue bend by slightly different amounts (chromatic aberration), like real glass. Chromium browsers only; others keep the plain glass. -->
@@ -1543,7 +1544,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070421',LOADING={};
+const LANGV='202612070428',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
