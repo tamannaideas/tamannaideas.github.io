@@ -1539,7 +1539,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612070550',LOADING={};
+const LANGV='202612070552',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -4107,10 +4107,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
     for(let l=0;l<lines;l++)for(let c=0;c<4;c++){const o=l*ln+c;let acc=0;for(let k=-r;k<=r;k++){const j=Math.min(len-1,Math.max(0,k));acc+=src[o+j*st]}
      for(let i=0;i<len;i++){dst[o+i*st]=acc*iv;const a=Math.min(len-1,i+r+1),b=Math.max(0,i-r);acc+=src[o+a*st]-src[o+b*st]}}};
    for(let p=0;p<3;p++){const r=((p<m?wl:wl+2)-1)>>1;pass(A,B,r,true);pass(B,A,r,false)}
-   for(let i=0;i<n;i++){const a=A[i*4+3];d[i*4+3]=a;if(a>0){const k=255/a;d[i*4]=A[i*4]*k;d[i*4+1]=A[i*4+1]*k;d[i*4+2]=A[i*4+2]*k}}
+   for(let i=0;i<n;i++){const a=A[i*4+3];d[i*4+3]=a>0?a+(Math.random()-.5)*1.8:0;if(a>0){const k=255/a;d[i*4]=A[i*4]*k;d[i*4+1]=A[i*4+1]*k;d[i*4+2]=A[i*4+2]*k}} /* tiny dither: no steps (banding) in big soft lights */
    cx.putImageData(im,0,0)};
   const b=document.createElement('canvas');b.className='fx-bokeh';b.setAttribute('aria-hidden','true');
-  const draw=()=>{const r=b.getBoundingClientRect(),cw=r.width||innerWidth,ch=r.height||innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+  const draw=()=>{const r=b.getBoundingClientRect(),cw=r.width||innerWidth,ch=r.height||innerHeight,dpr=Math.min(3,devicePixelRatio||1);
    b.width=Math.round(cw*dpr);b.height=Math.round(ch*dpr);
    const cache={},g=b.getContext('2d'),P=de.classList.contains('fx-dark')?PAL.d:PAL.l;g.clearRect(0,0,b.width,b.height);g.globalCompositeOperation=P.op;
    for(const[x0,y0,d,o,c]of L){
