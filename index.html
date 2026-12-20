@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tamanna</title>
+<title>Tamanna &#183; Post the product you wish existed</title>
 <meta name="description" content="Post the product you wish existed. People vote, and factories make the most wished-for ideas.">
 <meta property="og:title" content="Tamanna &#183; Post the product you wish existed">
 <meta property="og:description" content="Post the product you wish existed. People vote, and factories make the most wished-for ideas.">
@@ -14,6 +14,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://tamannaideas.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tamanna","alternateName":"تَمَنّى","url":"https://tamannaideas.github.io/"}</script>
 <meta name="theme-color" content="#172325">
 <meta name="darkreader-lock">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -2902,7 +2904,7 @@ id:['Situs kami yang lain','Kontak','Pelajari teori mengemudi Belanda (Theorie) 
 function osHTML(){const t=OS_T[S.me.lang]||OS_T.en,L=S.me.lang;
  return `<h2>${esc(t[5])}</h2><p class="soc" translate="no">${OS_SOC.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</p><h2>${esc(t[0])}</h2><ul>${OS_SITES.map(([n,u,dd])=>`<li><a href="${u}" target="_blank" rel="noopener"><b translate="no" dir="auto">${esc(n)}</b><span>${esc(dd[L]||dd.en)}</span></a></li>`).join('')}</ul><p>${esc(t[1])}: <a class="link" href="mailto:ideastamanna@gmail.com" dir="ltr">ideastamanna@gmail.com</a></p><p><a href="https://fazier.com/launches/tamannaideas.github.io" target="_blank" rel="noopener"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=dark" width="120" alt="Featured on Fazier" loading="lazy" onerror="this.replaceWith('Featured on Fazier')"></a></p>`}
 function renderFoot(){const el=document.getElementById('sfoot');if(el)el.innerHTML=osHTML()}
-function render(){applyTheme();{const e=document.getElementById('btwL');if(e)e.textContent=BTW_L[S.me.lang]||BTW_L.en}document.documentElement.lang=S.me.lang;document.title=S.me.lang==='ar'?'تَمَنّى Tamanna':'Tamanna';document.documentElement.dir=RTL.has(S.me.lang)?'rtl':'ltr';renderChrome();renderView();renderFoot()}
+function render(){applyTheme();{const e=document.getElementById('btwL');if(e)e.textContent=BTW_L[S.me.lang]||BTW_L.en}document.documentElement.lang=S.me.lang;document.title=(window.TTL||(window.TTL={"en":"Tamanna · Post the product you wish existed","ar":"تَمَنّى · انشر المنتج الذي تتمناه","nl":"Tamanna · Plaats het product dat je wenst","zh":"Tamanna · 发布你希望存在的产品","tr":"Tamanna · Var olmasını istediğin ürünü paylaş","ru":"Tamanna · Опубликуйте товар, которого вам не хватает","pl":"Tamanna · Opublikuj produkt, którego Ci brakuje","ur":"تمنّا · وہ پراڈکٹ پوسٹ کریں جس کی آپ کو تمنا ہے","hi":"तमन्ना · वह प्रोडक्ट पोस्ट करें जिसकी आपको तमन्ना है","fil":"Tamanna · I-post ang produktong sana ay meron na","es":"Tamanna · Publica el producto que te gustaría que existiera","de":"Tamanna · Veröffentliche das Produkt, das es geben sollte","vi":"Tamanna · Đăng sản phẩm bạn ước có","id":"Tamanna · Posting produk yang kamu harap ada"}))[S.me.lang]||TTL.en;document.documentElement.dir=RTL.has(S.me.lang)?'rtl':'ltr';renderChrome();renderView();renderFoot()}
 function go(v){const h=v==='feed'?'':'#'+v;if(location.hash!==h){if(h)location.hash=h;else history.replaceState(null,'',location.pathname+location.search)}setView(v);window.scrollTo(0,0)}
 function openCompose(){UI.composeOpen=true;if(UI.view!=='feed')go('feed');else renderView();window.scrollTo(0,0);setTimeout(()=>{const t=$('#c-title');if(t)t.focus()},40)}
 let resetArmed=false;
