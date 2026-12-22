@@ -1541,7 +1541,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612180848',LOADING={};
+const LANGV='202612221719',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -2288,7 +2288,7 @@ function composeHTML(){
  <div class="mkt-s"><span>🔎 ${T('mktSearchL')}</span><button type="button" data-act="mkt-search" data-s="g">Google</button><button type="button" data-act="mkt-search" data-s="a">Amazon</button><button type="button" data-act="mkt-search" data-s="x">AliExpress</button></div>
  <label class="fld">${T('fDesc')}<textarea id="c-desc" name="desc" rows="4" maxlength="2000" placeholder="${T('fDescPh')}">${esc(d.desc)}</textarea></label><p class="muted" style="font-size:12.5px;line-height:1.6;margin-top:-4px">💡 ${T('descTip')}</p>
  <label class="fld diff-f" id="diffF" hidden>${T('diffL')}<textarea id="c-diff" name="diff" rows="2" maxlength="400" placeholder="${T('diffPh')}">${esc(d.diff||'')}</textarea></label>
- <div class="row">${(d.imgs||[]).length<MAX_IMGS?`<label class="upl">${I.img}<span>${T('fImg')}</span><input type="file" id="c-img" accept="image/*" multiple></label>`:''}${(d.imgs||[]).map((u,k)=>`<div class="prev"><img src="${u}" alt=""><button type="button" data-act="img-clear" data-k="${k}" aria-label="${T('cancel')}">×</button></div>`).join('')}</div>
+ <div class="row">${(d.imgs||[]).length<MAX_IMGS?`<label class="upl">${I.img}<span>${T('fImg')}</span><input type="file" id="c-img" accept="image/*" multiple></label>`:''}${(d.imgs||[]).map((u,k)=>`<div class="prev"><img src="${esc(u)}" alt=""><button type="button" data-act="img-clear" data-k="${k}" aria-label="${T('cancel')}">×</button></div>`).join('')}</div>
  <fieldset class="who"><legend>${T('postAs')}</legend><label class="pill"><input type="radio" name="who" value="anon" id="w-anon" ${d.anon?'checked':''}><span>${T('anon')}</span></label><label class="pill"><input type="radio" name="who" value="user" id="w-user" ${d.anon?'':'checked'}><span>${T('username')}</span></label><input class="inp" id="c-name" name="name" placeholder="${T('unamePh')}" maxlength="24" value="${esc(S.me.name)}" ${d.anon?'hidden':''} style="flex:1;min-width:140px" aria-label="${T('username')}"></fieldset>${LIVE&&!OFFICIAL&&!savedAcct()?`<p class="muted" style="font-size:13px;margin:6px 0 0">${T('postLoginHint')} <a href="#" class="link" data-act="acct-open" data-v="login">${T('acctHave')}</a></p>`:''}
  <p class="err" id="c-err" hidden></p>
  <div class="row"><button class="btn pri">${T('publish')}</button><button type="button" class="btn ghost" data-act="compose-cancel">${T('cancel')}</button></div>
@@ -2728,7 +2728,7 @@ function similarTo(i,n){
  return S.ideas.filter(x=>x.id!==i.id).map(x=>{let s=0;(x.tags||[]).forEach(t=>{if(gA.has(t))s+=3});const tB=new Set(tok(both(x.title)+' '+both(x.desc)));tA.forEach(a=>{for(const b of tB){if(a===b||(a.length>4&&b.length>4&&(a.startsWith(b)||b.startsWith(a)))){s+=1;break}}});return [x,s]})
   .sort((a,b)=>(b[1]-a[1])||(yesN(b[0])-yesN(a[0]))).slice(0,n||8).map(a=>a[0]);
 }
-function miniHTML(x){const d=isPublic(x)?discOf(x):null;return `<a class="mini" href="#idea-${x.id}"><span class="mini-img">${x.img?`<img src="${x.img}" alt="" loading="lazy" decoding="async">`:I.bulb}</span><b>${esc(tx(x.title))}</b><small class="tnum">${fmt(yesN(x))} ${T('wishers')}</small>${isPublic(x)?`<span class="badge ver">${I.check}${money(x.product.price)}</span>`:''}${d?`<span class="badge disc">${I.tag}${d.pct}%</span>`:''}</a>`}
+function miniHTML(x){const d=isPublic(x)?discOf(x):null;return `<a class="mini" href="#idea-${x.id}"><span class="mini-img">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">`:I.bulb}</span><b>${esc(tx(x.title))}</b><small class="tnum">${fmt(yesN(x))} ${T('wishers')}</small>${isPublic(x)?`<span class="badge ver">${I.check}${money(x.product.price)}</span>`:''}${d?`<span class="badge disc">${I.tag}${d.pct}%</span>`:''}</a>`}
 function ideaHTML(i){return `<div class="m-card">${cardHTML(i)}</div>${reviewsHTML(i)}${LIVE?badgeNoteHTML(i):''}<section class="sim"><h3>${T('simTitle')}</h3><div class="sim-row">${similarTo(i).map(miniHTML).join('')}</div></section>`}
 function openIdea(i){openModal(ideaHTML(i),'idea');$('.sheet').scrollTop=0}
 /* Two audiences, two explainers: visitors see what matters to them; factory details live inside Factory mode */
