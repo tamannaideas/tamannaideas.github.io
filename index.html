@@ -1213,6 +1213,12 @@ html[data-theme="light"] .card::before{box-shadow:inset 1px 1px 0 rgba(178,200,2
 :root:root[data-theme="dark"]{--bg:#172325!important;--surface:#1C2A2D!important;--surface-2:#233437!important;--line:#33464A!important;--pri-soft:#22302F!important;--wish:#EE8743!important;--wish-ink:#FFBC82!important;--wish-soft:#3A2113!important;--focus:#EE8743!important;--wish-2:#FFB866;--glow-a:rgba(238,130,60,.20)!important;--glow-b:rgba(120,165,165,.14)!important;--glow-c:rgba(214,104,40,.10)!important;--glass:rgba(22,34,37,.50)!important;--pop-glass:rgba(18,28,30,.70)!important;--pop-solid:rgba(20,31,33,.82)!important;--hero-glass:rgba(40,58,60,.40)!important;--glass-warm:rgba(26,38,40,.26)!important;--clear-warm:linear-gradient(160deg,rgba(238,135,67,.12),rgba(238,135,67,.02))!important}
 @media (prefers-color-scheme: light){:root:root:not([data-theme="dark"]){--fg:#13252A!important;--muted:#56686B!important;--pri:#16292D!important;--on-pri:#EEF3F2!important;}}
 :root:root[data-theme="light"]{--fg:#13252A!important;--muted:#56686B!important;--pri:#16292D!important;--on-pri:#EEF3F2!important;}
+/* Easier reading (28 Dec 2026): lighter secondary text in dark mode; shorter welcome on phones */
+@media (prefers-color-scheme: dark){:root:root:not([data-theme="light"]){--muted:#CBC4B8!important}}
+:root:root[data-theme="dark"]{--muted:#CBC4B8!important}
+@media (max-width:760px){.hero .story,.hero-t p.hero-note{display:none!important}}
+.tx-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.tx-line svg{width:15px;height:15px;flex:none}
 .hero h1::after,.av{background:linear-gradient(90deg,var(--wish),var(--wish-2))!important}
 .compose-bar .pl{background:linear-gradient(180deg,var(--wish-2),var(--wish))!important}
 /* Smoke is a small ready-made picture (no live filter, no blending), on its own layer, so phones never redraw it while scrolling */
@@ -1541,7 +1547,7 @@ const LANGS=[['en','English'],['ar','العربية'],['nl','Nederlands'],['zh',
 const LCODE={en:'EN',ar:'ع',nl:'NL',zh:'中',tr:'TR',ru:'RU',pl:'PL',ur:'UR',hi:'हि',fil:'FIL',es:'ES',de:'DE',vi:'VI',id:'ID'};
 /* These languages live in lang/<code>.js and load only when someone picks them (keeps the site light) */
 const LAZY=['ru','pl','ur','hi','fil','es','de','vi','id'];LAZY.forEach(c=>{L[c]=L[c]||{}});
-const LANGV='202612221719',LOADING={};
+const LANGV='202612300537',LOADING={};
 function langReady(l){if(!LAZY.includes(l))return Promise.resolve();if(LOADING[l])return LOADING[l];
  return LOADING[l]=new Promise(res=>{const s=document.createElement('script');s.src=`lang/${l}.js?v=${LANGV}`;s.async=true;
   s.onload=()=>{try{Object.assign(L[l],(window.TM_LANG||{})[l]||{})}catch(e){}res()};s.onerror=()=>{delete LOADING[l];res()};document.head.appendChild(s)})}
@@ -1951,7 +1957,7 @@ function sideHTML(i,own){
  if(isPublic(i)&&!canBuyNow(i)){const p=i.product;return `<span class="chip demo" style="align-self:flex-start">🧪 ${T('demoL')}</span><button class="buy" data-act="buy">${I.cart}<span>${T('demoTry')}</span></button><span class="price tnum">${money(p.price)}<small>+ ${money(p.shipping)} ${T('ship')}</small></span><span class="fac-name">${esc(p.factory)} · ${T('shipsIn')(offerDays(p))}</span>${p.revN?`<button class="fac-name link" data-act="reviews">${starsAvg(p.revAvg,p.revN)}</button>`:''}`}
  if(isPublic(i)){const p=i.product,d=discOf(i);return `<button class="badge ver" data-act="story" title="${T('storyHint')}">${I.mark}<span>${T('verified')}</span>${I.open}</button>${d?`<button class="badge disc" data-act="buy">${I.tag}<span>${T('discBadge')(d.pct)} <small>· ${T('discUntil')(F().d.format(d.until))}</small></span></button>`:''}<button class="buy" data-act="buy">${I.cart}<span>${T('manufactured')}</span></button>${own&&giftOff(i)?`<button class="buy gift" data-act="buy" data-gift="1">${I.gift}<span>${T('useGift')}</span></button>`:''}<span class="price tnum">${money(p.price)}<small>+ ${money(p.shipping)} ${T('ship')}</small></span><span class="fac-name">${facLink(p.fac,p.factory)} · ${T('shipsIn')(offerDays(p))}</span>${p.revN?`<button class="fac-name link" data-act="reviews" title="${T('revNote')}">${starsAvg(p.revAvg,p.revN)}</button>`:''}${liveOffers(i).length>1?`<span class="fac-name">${T('moreSellers')(fmt(liveOffers(i).length-1))}</span>`:''}`}
  if(i.status==='private'&&own){const p=i.product;return `<span class="only-you">${T('onlyYou')}</span><span class="badge priv">${I.factory}${T('privateBadge')}</span><span class="note">${(T('privDetail')||{})[p.mode==='gift'?'gift':'notify']}</span><span class="note muted">“${esc(tx(p.msg))}”</span><span class="fac-name">${esc(p.factory)}</span>${proofHTML(i)}${p.gift&&!p.gift.used?`<button class="buy gift" data-act="buy" data-gift="1">${I.gift}<span>${T('useGift')}</span></button>`:''}`}
- return `<span class="badge open">${i.status==='private'?T('outsidePub'):T('openStatus')}</span><span class="stat-mini"><b class="tnum">${fmt(yesN(i))}</b> ${T('wishers')}</span>`;
+ return `<span class="badge open">${i.status==='private'?T('outsidePub'):T('openStatus')}</span>${yesN(i)?`<span class="stat-mini"><b class="tnum">${fmt(yesN(i))}</b> ${T('wishers')}</span>`:''}`;
 }
 /* Suggestions are private: the creator sees all; everyone else sees published ones plus their own */
 const visComments=(i,own)=>i.comments.filter(c=>!c.dismissed&&(own||c.adopted||c.by===S.me.token));
@@ -2007,23 +2013,30 @@ function drawerHTML(i,own){
  const lists=(pend.length?`${own?`<p class="sec-l">${T('pendingL')(fmt(pend.length))}</p>`:''}<ul class="cms">${pend.map(cm).join('')}</ul>`:'')+(pub.length?`${own||pend.length?`<p class="sec-l">${T('publicL')}</p>`:''}<ul class="cms">${pub.map(cm).join('')}</ul>`:'')||`<ul class="cms"><li class="empty">${T('noSug')}</li></ul>`;
  return `<div class="drawer">${hist}<form class="sug-f" data-form="sug"><input class="inp" name="t" id="s-${i.id}" placeholder="${T('addSug')}" maxlength="300" required autocomplete="off" aria-label="${T('addSug')}"><button class="btn pri sm">${T('send')}</button></form><p class="sug-note">${I.lock}<span>${T(own?'ownerNote':'privNote')}</span></p>${lists}</div>`;
 }
+/* Ready-made translations of ideas (table idea_tx, filled by the "translate" function). The creator always sees their own words. */
+const TX_L={ar:[l=>`مترجم من ${l}`,'عرض الأصل','عرض الترجمة'],en:[l=>`Translated from ${l}`,'Show original','Show translation'],nl:[l=>`Vertaald uit het ${l}`,'Origineel tonen','Vertaling tonen'],zh:[l=>`译自${l}`,'显示原文','显示译文'],tr:[l=>`Çeviri · ${l}`,'Orijinali göster','Çeviriyi göster'],ru:[l=>`Перевод · ${l}`,'Показать оригинал','Показать перевод'],pl:[l=>`Tłumaczenie · ${l}`,'Pokaż oryginał','Pokaż tłumaczenie'],ur:[l=>`${l} سے ترجمہ`,'اصل دکھائیں','ترجمہ دکھائیں'],hi:[l=>`${l} से अनुवादित`,'मूल दिखाएँ','अनुवाद दिखाएँ'],fil:[l=>`Isinalin mula sa ${l}`,'Ipakita ang orihinal','Ipakita ang salin'],es:[l=>`Traducido del ${l}`,'Ver original','Ver traducción'],de:[l=>`Übersetzt aus: ${l}`,'Original anzeigen','Übersetzung anzeigen'],vi:[l=>`Dịch từ ${l}`,'Xem bản gốc','Xem bản dịch'],id:[l=>`Diterjemahkan dari ${l}`,'Lihat asli','Lihat terjemahan']};
+const hasTx=i=>!!(i.tr&&i.tr.l===S.me.lang&&i.lang!==S.me.lang&&!isOwner(i)),onTx=i=>hasTx(i)&&!(UI.orig&&UI.orig.has(i.id));
+const ttOf=i=>onTx(i)?i.tr.t:tx(i.title),tdOf=i=>onTx(i)?i.tr.d:tx(i.desc);
+const txLine=i=>{const w=TX_L[S.me.lang]||TX_L.en,on=onTx(i);return `<p class="tx-line">${I.globe}<span>${w[0](esc(langName(i.lang,S.me.lang)))}</span><button class="link" data-act="tx-orig">${on?w[1]:w[2]}</button></p>`};
 function cardHTML(i){
  const own=isOwner(i),v=vote(i),r=react(i),y=yesN(i),tot=y+noN(i),pct=tot?Math.round(y*100/tot):0;
- const title=esc(tx(i.title)),desc=esc(tx(i.desc)),long=tx(i.desc).length>170,ex=UI.expanded.has(i.id),editing=UI.editing===i.id,openC=UI.openC.has(i.id);
+ const title=esc(ttOf(i)),desc=esc(tdOf(i)),long=tdOf(i).length>170,ex=UI.expanded.has(i.id),editing=UI.editing===i.id,openC=UI.openC.has(i.id);
  const main=editing&&(!own||isMade(i))?(own?addFormHTML(i):fnoteFormHTML(i)):editing?`<form class="edit" data-form="edit"><label class="fld">${T('fTitle')}<input name="title" id="e-t-${i.id}" value="${title}" required minlength="4" maxlength="90"></label><label class="fld">${T('fDesc')}<textarea name="desc" id="e-d-${i.id}" rows="5" required>${desc}</textarea></label><div class="row"><button class="btn pri sm">${T('save')}</button><button type="button" class="btn ghost sm" data-act="edit-cancel">${T('cancel')}</button>${own&&!isMade(i)?`<button type="button" class="btn danger sm" style="margin-inline-start:auto" data-act="del-idea">${T('delIdea')}</button>`:''}</div>${isMade(i)?`<p class="muted" style="font-size:12.5px;line-height:1.6">${T(own?'revWarn':'propWarn')}</p>`:''}</form>`
-  :`<h3 class="c-title"><a href="#idea-${i.id}">${title}</a></h3>${prodPhotosHTML(i)}${galHTML(imgsOf(i).filter(u=>!prodImgs(i).includes(u)))}<p class="c-desc${long&&!ex?' clamp':''}">${desc}</p>${long?`<button class="more" data-act="expand" aria-expanded="${ex}">${ex?T('readLess'):T('readMore')} ${ex?'▴':'▾'}</button>`:''}${addsHTML(i)}${revHTML(i)}${fnoteHTML(i)}${simNoteHTML(i)}${mktHTML(i)}${trHTML('i_'+i.id)}`;
+  :`<h3 class="c-title"><a href="#idea-${i.id}">${title}</a></h3>${prodPhotosHTML(i)}${galHTML(imgsOf(i).filter(u=>!prodImgs(i).includes(u)))}<p class="c-desc${long&&!ex?' clamp':''}">${desc}</p>${long?`<button class="more" data-act="expand" aria-expanded="${ex}">${ex?T('readLess'):T('readMore')} ${ex?'▴':'▾'}</button>`:''}${addsHTML(i)}${revHTML(i)}${fnoteHTML(i)}${simNoteHTML(i)}${mktHTML(i)}${hasTx(i)?txLine(i):trHTML('i_'+i.id)}`;
  return `<article class="card" data-id="${i.id}">
  <div class="c-main"><div class="c-meta"><span class="av">${i.author?esc(i.author[0].toUpperCase()):'?'}</span><b>${whoHTML(i)}</b><span>·</span><time>${ago(i.created)}</time>${i.edited?`<span>· ${T('edited')}</span>`:''}${own?`<span class="chip mine">${T('mine')}</span>`:''}${i.demo?`<span class="chip demo" title="${T('demoHow')}">🧪 ${T('demoL')}</span>`:''}</div>${main}</div>
  <aside class="c-side">${sideHTML(i,own)}</aside>
  <div class="poll${v?' voted':''}"><p class="poll-q">${T('poll')}</p>${v?`<div class="res"><div class="bar"><i style="width:${pct}%"></i></div><div class="res-t tnum"><b>${pct}%</b> ${T('wishPct')} · ${fmt(tot)} ${T('votes')}</div></div>`:''}<div class="poll-btns"><button class="pb y${v==='yes'?' sel':''}" data-act="vote" data-v="yes" aria-pressed="${v==='yes'}">${I.star}${T('yes')}</button><button class="pb n${v==='no'?' sel':''}" data-act="vote" data-v="no" aria-pressed="${v==='no'}">${T('no')}</button></div></div>
- <div class="c-actions"><button class="ab like${r===1?' on':''}" data-act="react" data-v="1" aria-pressed="${r===1}" aria-label="${T('like')}">${I.up}<span class="tnum">${fmt(likeN(i))}</span></button><button class="ab dis${r===-1?' on':''}" data-act="react" data-v="-1" aria-pressed="${r===-1}" aria-label="${T('dislike')}">${I.down}<span class="tnum">${fmt(disN(i))}</span></button><button class="ab" data-act="sug" aria-expanded="${openC}">${I.chat}<span>${T('suggestions')} (${fmt(own?visComments(i,own).length:pubCount(i))})</span>${own&&pendCount(i)?`<span class="badge-n">${fmt(pendCount(i))}</span>`:''}</button><button class="ab" data-act="share" aria-label="${T('share')}">${I.share}<span>${T('share')}</span></button>${canEdit(i)&&!editing?`<button class="ab edit" data-act="edit">${own?I.pen:'🏭'}<span>${T(!own?'fnBtn':isMade(i)?'addBtn':'edit')}</span></button>`:''}${mktAskHTML(i)}</div>
+ <div class="c-actions"><button class="ab like${r===1?' on':''}" data-act="react" data-v="1" aria-pressed="${r===1}" aria-label="${T('like')}">${I.up}${likeN(i)?`<span class="tnum">${fmt(likeN(i))}</span>`:''}</button><button class="ab dis${r===-1?' on':''}" data-act="react" data-v="-1" aria-pressed="${r===-1}" aria-label="${T('dislike')}">${I.down}${disN(i)?`<span class="tnum">${fmt(disN(i))}</span>`:''}</button><button class="ab" data-act="sug" aria-expanded="${openC}">${I.chat}<span>${T('suggestions')}${(n=>n?` (${fmt(n)})`:'')(own?visComments(i,own).length:pubCount(i))}</span>${own&&pendCount(i)?`<span class="badge-n">${fmt(pendCount(i))}</span>`:''}</button><button class="ab" data-act="share" aria-label="${T('share')}">${I.share}<span>${T('share')}</span></button>${canEdit(i)&&!editing?`<button class="ab edit" data-act="edit">${own?I.pen:'🏭'}<span>${T(!own?'fnBtn':isMade(i)?'addBtn':'edit')}</span></button>`:''}${mktAskHTML(i)}</div>
  ${openC?drawerHTML(i,own):''}</article>`;
 }
 function refreshCard(id){const i=byId(id);document.querySelectorAll(`.card[data-id="${id}"]`).forEach(el=>{el.outerHTML=cardHTML(i)});if(UI.view==='factory')refreshFactory()}
 
 /* ---------- feed ---------- */
 /* Live totals come from the database (all ideas), not from the ideas loaded on this page */
-const heroStats=()=>LIVE&&STATS?T('heroStats')(fmt(STATS.ideas),fmt(STATS.wishes),fmt(STATS.made)):T('heroStats')(fmt(S.ideas.length),fmt(S.ideas.reduce((s,i)=>s+yesN(i),0)),fmt(S.ideas.filter(i=>i.status!=='open').length));
+/* Real numbers only: parts that are zero are left out, and until the real numbers arrive (or if they fail) nothing is shown */
+const heroStats=()=>{const l=S.ideas.filter(i=>!i.demo),n=!LIVE?[l.length,l.reduce((s,i)=>s+yesN(i),0),l.filter(i=>i.status!=='open').length]:STATS?[STATS.ideas,STATS.wishes,STATS.made]:null;
+ return n?T('heroStats')(...n.map(x=>fmt(x))).split(' · ').filter((_,k)=>n[k]>0).join(' · ')||'&nbsp;':'&nbsp;'};
 /* The animated 4-step story (idea → post → factory → everyone happy). Shown open at the start of every visit, then folds; also opens the explainer. */
 /* Swap only the hero block, so the composer and feed below keep their state */
 function repaintHero(){const el=document.querySelector('#view .hero, #view .hero-mini');if(el)el.outerHTML=heroHTML()}
@@ -2272,7 +2285,7 @@ function heroType(){clearTimeout(HN.t);const ch=Array.from(HN.text);
 function heroHTML(){
  /* Every visit opens with the full welcome block; it folds into a one-line strip by itself after 15 seconds (or when tapped).
     Tapping the strip opens it again for another 15 seconds. */
- if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);if(UI.exOpen===undefined){UI.exOpen=true;UI.exAuto=true}}
+ if(UI.heroPeek===undefined){UI.heroPeek=true;UI.peekT=setTimeout(autoPeekEnd,PEEK_MS);if(UI.exOpen===undefined){const ph=matchMedia('(max-width:760px)').matches;UI.exOpen=!ph;UI.exAuto=!ph}/* phones: examples stay folded so real ideas show sooner */}
  const ic=[I.bulb,I.phone,I.factory,I.heart];
  if(!UI.heroPeek)return `<div class="hero-mini" data-act="hero-peek" role="button" tabindex="0" aria-label="${T('heroShowL')}"><span class="hm-steps" aria-hidden="true">${ic.map((x,k)=>`<span style="--k:${k}">${x}</span>`).join('<i></i>')}</span><span class="hm-t">${T('miniTag')}<br><span class="hero-stats tnum">${heroStats()}</span></span><button class="link" data-act="how">${T('heroHow')}</button></div>`;
  const anim=UI.heroAnim!==false;UI.heroAnim=false;
@@ -2309,7 +2322,9 @@ function sortedFeed(){let l=S.ideas.filter(i=>!i.demo);const tab=UI.tab==='top'|
  else if(tab==='made')l=l.filter(isMadeIdea).sort((a,b)=>sinkCmp(a,b)||riseTs(b)-riseTs(a));
  else l=l.sort((a,b)=>sinkCmp(a,b)||b.created-a.created);
  /* Live: stop where this list's own pages stopped; ideas below that edge wait for their page */
- const p=LIVE&&PG[tab];if(p&&!p.done&&p.edge!==null)l=l.filter(i=>{if(!i.live)return true;const s=rankOf(i);return s<p.edge.s||(s===p.edge.s&&pgKey[tab](i)>=p.edge.k)});
+ const p=LIVE&&PG[tab];if(p&&!p.done&&p.edge!==null)l=l.filter(i=>{if(!i.live||(tab==='new'&&FRONT.has(i.id)))return true;const s=rankOf(i);return s<p.edge.s||(s===p.edge.s&&pgKey[tab](i)>=p.edge.k)});
+ /* New ideas: the newest few in the visitor's own language come first (after an idea they just posted), then everything by date */
+ if(tab==='new'&&FRONT.size){const f=i=>isOwner(i)&&Date.now()-i.created<864e5?0:FRONT.has(i.id)&&!rankOf(i)?1:2;l=l.map((i,n)=>[f(i),n,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])}
  /* While the site is still young (few real ideas), the example ideas (with real photos) also appear in the list itself,
     only in New ideas, spread out lower down (after the 6th card, then every 4th) so they don't sit right under the examples box.
     Once there are DEMO_FEED_UNTIL real ideas they stay only in the examples box. */
@@ -2378,7 +2393,7 @@ const mktDiffHTML=i=>mktFormHTML(i,'mkt-diff','mktDiffT','mktDiffP',`<label clas
 async function mktCall(route,body,auth){const h={'Content-Type':'application/json',apikey:SB.key};if(auth)h.Authorization='Bearer '+await token();
  const r=await fetch(SB.url+'/functions/v1/market/'+route,{method:'POST',headers:h,body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return j||{}}
 async function mktReload(id){try{await mergeRows(await rowsByIds([id]),false)}catch(e){}renderView()}
-function simNoteHTML(i){const o=olderOf(i);if(!o)return '';return `<p class="sim-note">🔗 ${T('olderSim')} <a href="#idea-${o.id}">${esc(tx(o.title))}</a>${i.diff?`<br><span class="muted">${T('diffShown')} “${esc(i.diff)}”</span>`:''}</p>`}
+function simNoteHTML(i){const o=olderOf(i);if(!o)return '';return `<p class="sim-note">🔗 ${T('olderSim')} <a href="#idea-${o.id}">${esc(ttOf(o))}</a>${i.diff?`<br><span class="muted">${T('diffShown')} “${esc(i.diff)}”</span>`:''}</p>`}
 /* Duplicate guard:compares the draft's title + description with every idea (both languages of seeded ideas).
    >=75% match: can't be posted (vote or suggest instead). 45-75%: allowed only with a written difference; the idea then links to the older one, which keeps priority and credit. */
 const DUP=0.75,SIM=0.45;
@@ -2395,7 +2410,7 @@ const isDup=r=>!!r&&r[2]>=DUP&&tok(UI.draft.desc||'').length>=3;
 function paintSimilar(){
  const box=$('#similar');if(!box)return;
  const res=UI.draft.title.trim().length<4?[]:findSimilar(UI.draft.title,UI.draft.desc),top=res[0],dup=isDup(top);
- box.innerHTML=res.length?`<div class="similar${dup?' dup':''}"><p>${dup?T('dupBlock'):T('similar')}</p><ul>${res.map(([i,s])=>`<li><button type="button" data-act="peek" data-pid="${i.id}">${esc(tx(i.title))}</button> <small class="tnum">· ${T('matchPct')(Math.round(s*100))} · ${fmt(yesN(i))} ${T('wishers')}</small></li>`).join('')}</ul>${top&&isPublicOpen(top[0])?`<button type="button" class="btn sm" data-act="sim-sug" data-pid="${top[0].id}">💡 ${T('simSug')}</button>`:''}</div>`:'';
+ box.innerHTML=res.length?`<div class="similar${dup?' dup':''}"><p>${dup?T('dupBlock'):T('similar')}</p><ul>${res.map(([i,s])=>`<li><button type="button" data-act="peek" data-pid="${i.id}">${esc(ttOf(i))}</button> <small class="tnum">· ${T('matchPct')(Math.round(s*100))}${yesN(i)?` · ${fmt(yesN(i))} ${T('wishers')}`:''}</small></li>`).join('')}</ul>${top&&isPublicOpen(top[0])?`<button type="button" class="btn sm" data-act="sim-sug" data-pid="${top[0].id}">💡 ${T('simSug')}</button>`:''}</div>`:'';
  const df=$('#diffF');if(df)df.hidden=!top}
 const isPublicOpen=i=>!!i&&!isOwner(i);
 function updateSimilar(){
@@ -2728,7 +2743,7 @@ function similarTo(i,n){
  return S.ideas.filter(x=>x.id!==i.id).map(x=>{let s=0;(x.tags||[]).forEach(t=>{if(gA.has(t))s+=3});const tB=new Set(tok(both(x.title)+' '+both(x.desc)));tA.forEach(a=>{for(const b of tB){if(a===b||(a.length>4&&b.length>4&&(a.startsWith(b)||b.startsWith(a)))){s+=1;break}}});return [x,s]})
   .sort((a,b)=>(b[1]-a[1])||(yesN(b[0])-yesN(a[0]))).slice(0,n||8).map(a=>a[0]);
 }
-function miniHTML(x){const d=isPublic(x)?discOf(x):null;return `<a class="mini" href="#idea-${x.id}"><span class="mini-img">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">`:I.bulb}</span><b>${esc(tx(x.title))}</b><small class="tnum">${fmt(yesN(x))} ${T('wishers')}</small>${isPublic(x)?`<span class="badge ver">${I.check}${money(x.product.price)}</span>`:''}${d?`<span class="badge disc">${I.tag}${d.pct}%</span>`:''}</a>`}
+function miniHTML(x){const d=isPublic(x)?discOf(x):null;return `<a class="mini" href="#idea-${x.id}"><span class="mini-img">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">`:I.bulb}</span><b>${esc(ttOf(x))}</b>${yesN(x)?`<small class="tnum">${fmt(yesN(x))} ${T('wishers')}</small>`:''}${isPublic(x)?`<span class="badge ver">${I.check}${money(x.product.price)}</span>`:''}${d?`<span class="badge disc">${I.tag}${d.pct}%</span>`:''}</a>`}
 function ideaHTML(i){return `<div class="m-card">${cardHTML(i)}</div>${reviewsHTML(i)}${LIVE?badgeNoteHTML(i):''}<section class="sim"><h3>${T('simTitle')}</h3><div class="sim-row">${similarTo(i).map(miniHTML).join('')}</div></section>`}
 function openIdea(i){openModal(ideaHTML(i),'idea');$('.sheet').scrollTop=0}
 /* Two audiences, two explainers: visitors see what matters to them; factory details live inside Factory mode */
@@ -2911,7 +2926,7 @@ let resetArmed=false;
 function closeLang(){if(!UI.langOpen)return;UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);if(!S.me.langSeen){S.me.langSeen=true;save()}renderChrome()}
 /* "Match my device": UI uses the device language when the site offers it, else English; AI translation still targets the device language */
 const deviceUiLang=()=>{const a=autoCode(),c=a==='tl'?'fil':a==='in'?'id':a;return L[c]?c:'en'};
-async function setLang(l){if(l==='auto'){S.me.langAuto=true;l=deviceUiLang()}else S.me.langAuto=false;if(!L[l])return;await langReady(l);S.me.lang=l;S.me.langSeen=true;langPing();UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);save();render();if(UI.modal==='more')$('#mc').innerHTML=moreHTML();else if(!$('#modal').hidden){const m=location.hash.match(/^#idea-(.+)$/),i=m&&byId(m[1]);if(i&&UI.modal==='idea')openIdea(i);else closeModal()}}
+async function setLang(l){if(l==='auto'){S.me.langAuto=true;l=deviceUiLang()}else S.me.langAuto=false;if(!L[l])return;await langReady(l);S.me.lang=l;S.me.langSeen=true;langPing();UI.langOpen=false;UI.langWelcome=false;clearTimeout(UI.langT);save();render();langLive();if(UI.modal==='more')$('#mc').innerHTML=moreHTML();else if(!$('#modal').hidden){const m=location.hash.match(/^#idea-(.+)$/),i=m&&byId(m[1]);if(i&&UI.modal==='idea')openIdea(i);else closeModal()}}
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
@@ -2924,6 +2939,7 @@ document.addEventListener('click',async e=>{
  case 'fac-pv':if(!OFFICIAL)break;UI.facPv=el.dataset.v==='1';FAC=UI.facPv?{name:'Tamanna',handle:'@tamanna',preview:true}:null;render();scrollTo(0,0);break;
  case 'tab':if(UI.tab!==el.dataset.v){UI.tab=el.dataset.v;UI.limit=12;renderChrome();renderView();const f=$('#feed');if(f&&window.scrollY>f.offsetTop)window.scrollTo(0,f.offsetTop-110)}break;
  case 'setlang':setLang(el.dataset.l);break;
+ case 'tx-orig':{const c=e.target.closest('.card[data-id]');if(c){const o=UI.orig||(UI.orig=new Set()),k=c.dataset.id;o.has(k)?o.delete(k):o.add(k);refreshCard(k)}break}
  case 'lang-menu':if(UI.langOpen)closeLang();else{UI.langOpen=true;UI.langWelcome=false;renderChrome()}break;
  case 'dismiss':{if(!i||!isOwner(i))break;const c=i.comments.find(x=>x.id===el.dataset.c);if(c){c.dismissed=true;if(LIVE)dbSugStatus(c.id,'dismissed');save();refreshCard(id);toast(T('toastDismissed'))}break}
  case 'ai-tr':aiTranslate(el.dataset.k);break;
@@ -3256,19 +3272,26 @@ const chunks=(a,n)=>{const o=[];for(let k=0;k<a.length;k+=n)o.push(a.slice(k,k+n
 async function restAll(path){let all=[],off=0;for(;;){const r=await rest('GET',`${path}&limit=1000&offset=${off}`)||[];all=all.concat(r);if(r.length<1000)return all;off+=1000}}
 async function rowsByIds(ids){const out=[];for(const c of chunks(ids,IDS_CHUNK))out.push(...(await rest('GET',`ideas?select=${IDEA_COLS}&id=in.(${c.join(',')})`)||[]));return out}
 async function sugsFor(ids){const out=[];for(const c of chunks(ids,IDS_CHUNK))out.push(...await restAll(`suggestions?select=id,idea_id,author_name,body,status,created_at&idea_id=in.(${c.join(',')})&order=created_at.asc`));return out}
+/* Translations into the visitor's language, and the newest ideas written in that language (they open the New list) */
+let TXC={},FRONT=new Set();
+async function txLoad(rows){const l=S.me.lang,ids=rows.filter(r=>r.lang!==l&&!r.demo&&!(TXC[r.id]&&TXC[r.id].l===l)).map(r=>r.id);
+ for(const c of chunks(ids,IDS_CHUNK))try{(await rest('GET',`idea_tx?select=idea_id,title,description&lang=eq.${l}&idea_id=in.(${c.join(',')})`)||[]).forEach(t=>{TXC[t.idea_id]={l,t:t.title,d:t.description}})}catch(e){}}
+const frontRows=()=>rest('GET',`ideas?select=${IDEA_COLS}&demo=is.null&msink=eq.0&sink=eq.0&lang=eq.${S.me.lang}&order=created_at.desc,id.desc&limit=6`).catch(()=>[]);
+async function langLive(){if(!LIVE)return;const l=S.me.lang;try{const f=await frontRows()||[];if(S.me.lang!==l)return;await mergeRows(f);await txLoad(S.ideas.filter(i=>i.live));if(S.me.lang!==l)return;
+ FRONT=new Set(f.map(r=>r.id));S.ideas.forEach(i=>{if(TXC[i.id])i.tr=TXC[i.id]});applyFac();save();if(!UI.editing&&!UI.composeOpen)renderView()}catch(e){}}
 /* Turn database rows into ideas and put them in the cache (keeping what we already know about each) */
 async function mergeRows(rows,withSugs=true){
  rows=(rows||[]).filter(Boolean);if(!rows.length)return [];
- const byIdea=withSugs?grp(await sugsFor(rows.map(r=>r.id)),'idea_id'):{};
+ const [sgs]=await Promise.all([withSugs?sugsFor(rows.map(r=>r.id)):null,txLoad(rows)]),byIdea=withSugs?grp(sgs,'idea_id'):{};
  const old=new Map(S.ideas.map(x=>[x.id,x])),out=[];
  rows.forEach(r=>{const had=old.get(r.id),o=had||{},own=mineSet.has(r.id),v=S.me.votes[r.id],rc=S.me.reacts[r.id]||0;
   const sg=withSugs?(byIdea[r.id]||[]):null;
-  const i=Object.assign(o,{id:r.id,live:true,title:r.title,desc:r.description,official:!!r.official,madeTs:r.made_at?Date.parse(r.made_at):0,img:r.image_url||'',imgs:r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[]),author:r.author_name,owner:own?S.me.token:null,key:S.me.keys[r.id]||o.key||'',
+  const i=Object.assign(o,{id:r.id,live:true,title:r.title,desc:r.description,lang:r.lang||'',official:!!r.official,madeTs:r.made_at?Date.parse(r.made_at):0,img:r.image_url||'',imgs:r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[]),author:r.author_name,owner:own?S.me.token:null,key:S.me.keys[r.id]||o.key||'',
    created:Date.parse(r.created_at),yes:r.yes_count-(v==='yes'?1:0),no:r.no_count-(v==='no'?1:0),likes:r.like_count-(rc===1?1:0),dislikes:r.dislike_count-(rc===-1?1:0),w7:o.w7||0,
    comments:sg?sg.map(s=>({id:s.id,author:s.author_name,by:(s.status==='pending'&&!own)?S.me.token:null,text:s.body,created:Date.parse(s.created_at),adopted:s.status==='adopted',dismissed:s.status==='dismissed'})):(o.comments||[]),
    history:o.history||[],status:r.made_at?(o.status||'private'):'open',product:o.product||null,edited:!!r.edited_at,similarTo:r.similar_to?[r.similar_to]:(o.similarTo||[]),diff:r.diff||o.diff||'',rises:RISEMAP[r.id]||[],modOk:!!r.mod_ok,demo:r.demo||null,mkt:r.market_url?{url:r.market_url,name:r.market_name||'',why:r.market_why||'',diff:r.market_diff||''}:null});
   {const dt=r.demo&&DEMO_TX[r.id];if(dt&&dt.ar===r.title){i.title=Object.assign({ar:r.title},dt.t);i.desc=Object.assign({ar:r.description},dt.d)}}
-  if(!had)S.ideas.push(i);out.push(i)});
+  if(!had)S.ideas.push(i);if(TXC[r.id])i.tr=TXC[r.id];out.push(i)});
  /* The older idea each one links to must be loaded too, so its link shows */
  const need=[...new Set(rows.map(r=>r.similar_to).filter(x=>x&&!byId(x)))];
  if(need.length)try{await mergeRows(await rowsByIds(need),withSugs)}catch(e){}
@@ -3285,16 +3308,16 @@ async function liveLoad(){
  /* Each list reloads as far as the person had already scrolled */
  const want={};Object.keys(PG).forEach(t=>{want[t]=Math.max(PAGE,PG[t].n)});
  const since=new Date(Date.now()-30*864e5).toISOString();
- const [pn,pt,pm,stats,rs,pd]=await Promise.all([pageRows('new',0,want.new),pageRows('top',0,want.top),pageRows('made',0,want.made),rest('POST','rpc/site_stats',{}).catch(()=>null),
+ const [pn,pt,pm,stats,rs,pd,fr]=await Promise.all([pageRows('new',0,want.new),pageRows('top',0,want.top),pageRows('made',0,want.made),rest('POST','rpc/site_stats',{}).catch(()=>null),
   restAll(`rises?select=idea_id,at&at=gte.${since}&order=at`).catch(()=>[]),
-  rest('GET',`ideas?select=${IDEA_COLS}&demo=not.is.null&order=created_at.asc`).catch(()=>[])]);
+  rest('GET',`ideas?select=${IDEA_COLS}&demo=not.is.null&order=created_at.asc`).catch(()=>[]),frontRows()]);FRONT=new Set((fr||[]).map(r=>r.id));
  /* paid rises of the last 30 days (future ones too: each counts once its time comes) */
  RISEMAP={};(rs||[]).forEach(r=>{(RISEMAP[r.idea_id]||(RISEMAP[r.idea_id]=[])).push(Date.parse(r.at))});
  const got=new Set([...pn,...pt,...pm].map(r=>r.id));
  const extra=[...new Set([...mineSet,...Object.keys(S.me.votes),...Object.keys(S.me.reacts).filter(k=>S.me.reacts[k]===1)])].filter(id=>!got.has(id));
  const ex=extra.length?await rowsByIds(extra):[];
  /* Start the cache again from what the database has now (removed ideas disappear), keeping ideas still being saved */
- const all=[...pn,...pt,...pm,...(pd||[]),...ex],seen=new Set(),uniq=all.filter(r=>!seen.has(r.id)&&seen.add(r.id));
+ const all=[...pn,...pt,...pm,...(pd||[]),...(fr||[]),...ex],seen=new Set(),uniq=all.filter(r=>!seen.has(r.id)&&seen.add(r.id));
  S.ideas=S.ideas.filter(i=>seen.has(i.id)||(i.sync&&i.live));S.ideas.forEach(i=>{if(i.sync&&seen.has(i.id))delete i.sync});
  S.ideas.filter(i=>i.sync&&i.live).forEach(i=>setTimeout(()=>dbPost(i,true),0));
  await mergeRows(uniq);
@@ -4031,7 +4054,6 @@ enforce();
 const RECOVERY=(()=>{const h=location.hash.slice(1);if(!/(^|&)(type=recovery|error=)/.test(h))return null;const p=new URLSearchParams(h);history.replaceState(null,'',location.pathname+location.search);return p})();
 const h0=location.hash.slice(1);
 UI.view=VIEWS.includes(h0)?h0:'feed';
-if(!S.me.langSeen){UI.langOpen=true;UI.langWelcome=true;UI.langT=setTimeout(closeLang,5000)}
 if(LIVE){document.body.classList.add('live');if(sess&&sess.uid)S.me.token=sess.uid}
 render();
 if(h0.startsWith('idea-')||h0.startsWith('verify-')||h0.startsWith('paid-')||h0==='team'||h0==='terms')route();
